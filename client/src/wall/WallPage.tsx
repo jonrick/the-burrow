@@ -312,6 +312,10 @@ function WallStage() {
   }), [reader, reload, moments]);
 
   const lost = houseLostLine(heardAt, openedAt, now.getTime());
+  const wallHouseName = panel?.branding?.houseName;
+  useEffect(() => {
+    if (wallHouseName) document.title = wallHouseName;
+  }, [wallHouseName]);
   // The home board's places whose lanes are on, less the dinner on a day with none and the weather
   // while there is no reading to say, the faces until one is chosen, and the countdown on a day with
   // none to come (home/places.ts); wall-places.css makes room only for these,
@@ -344,7 +348,7 @@ function WallStage() {
               onMemories={openMemories}
               onNote={() => setView('note')}
               under={memories !== null}
-              pat={<PatButton />}
+              pat={panel?.pat ? <PatButton /> : null}
               places={placesOn}
             />
           )

@@ -16,7 +16,7 @@ export function Dock({ onDoor, pat }: { onDoor: (door: WallDoor) => void; pat: R
   return (
     <nav className="wall-dock" data-wall-card="dock" aria-label="The wall's doors">
       {WALL_DOCK.map((door) => door.id === 'pat'
-        ? <div key={door.id} className="wall-door-slot wall-door-slot-pat">{pat}</div>
+        ? (pat ? <div key={door.id} className="wall-door-slot wall-door-slot-pat">{pat}</div> : null)
         : (
           <div key={door.id} className="wall-door-slot">
             <button type="button" className="wall-door" data-wall-door={door.id} onClick={() => onDoor(door.id)}>

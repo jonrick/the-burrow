@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { quoteOfTheWeek } from './quotes.ts';
 import { anyoneInAnki, isAnkiOwner, deleteAnkiVerse } from './anki-delete.ts';
 import { studyRoutes } from './study/routes.ts';
 import { ANKI_REFUSAL, ankiDeletionRefusal, ankiMark, requireOldScheduler, usesOldScheduler, oldSchedulerSql, installAnkiFreeze } from './anki-state.ts';
@@ -2632,9 +2633,10 @@ export const scriptorium: BurrowModule = {
   }),
 
   panel: (ctx: ViewCtx) => {
+    const weeklyQuote = quoteOfTheWeek(ctx.today);
     // After the switch the wall reads the new card store only (P10b): no old count, no Anki call.
-    if (studySwitched(ctx.db)) return { people: studyPanel(ctx.db, ctx.today), verse: verseOfTheWeek(ctx.db, ctx.today) };
-    const verse = verseOfTheWeek(ctx.db, ctx.today);
+    if (studySwitched(ctx.db)) return { people: studyPanel(ctx.db, ctx.today), verse: weeklyQuote ?? verseOfTheWeek(ctx.db, ctx.today) };
+    const verse = weeklyQuote ?? verseOfTheWeek(ctx.db, ctx.today);
     const installed = ctx.db.query("SELECT 1 FROM sqlite_master WHERE type='table' AND name='anki_switch'").get();
     if (!installed || !ctx.db.query("SELECT 1 FROM anki_switch WHERE state <> 'off' LIMIT 1").get()) return { people: familyProgress(ctx.db, ctx.today, null), verse };
     return panelProgress(ctx.db, ctx.today).then(people => ({ people, verse }));

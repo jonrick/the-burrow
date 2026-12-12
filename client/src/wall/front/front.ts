@@ -225,9 +225,10 @@ export function captionPeople(slide: PensieveSlide, people: readonly WallPerson[
 export type LeadOrderOptions = { now?: number };
 
 /**
- * The lead photographs in the order the page turns through them: ONLY playable
- * Live Photos from `front.live` whose motion clip is not in cooldown and whose
- * slide resolves to a valid panel Pensieve address (never still photos).
+ * The lead photographs in the order the page turns through them: Live Photos
+ * from `front.live` whose motion clip is not in cooldown first, and otherwise
+ * still `slides` that resolve to a valid panel Pensieve address so albums
+ * without motion clips (e.g. Google Photos) still appear on The Daily.
  * Under system `prefers-reduced-motion`, `LeadClip` suppresses `<video>`
  * playback while keeping the Live Photo's keyframe, headline, and caption.
  */
@@ -235,10 +236,10 @@ export function leadOrder(
   slides: readonly PensieveSlide[],
   front: PensieveFront | undefined,
   options: LeadOrderOptions = {},
-): { slide: PensieveSlide; motion: string }[] {
+): { slide: PensieveSlide; motion: string | null }[] {
   const now = options.now ?? Date.now();
   const bySrc = new Map(slides.map((slide) => [slide.src, slide]));
-  const out: { slide: PensieveSlide; motion: string }[] = [];
+  const out: { slide: PensieveSlide; motion: string | null }[] = [];
   const seen = new Set<string>();
   for (const entry of front?.live ?? []) {
     const motion = entry.motion;
@@ -250,6 +251,14 @@ export function leadOrder(
     if (seen.has(slide.src)) continue;
     seen.add(slide.src);
     out.push({ slide, motion });
+  }
+  if (out.length === 0) {
+    for (const slide of slides) {
+      if (!pensieveSrc(slide.src)?.startsWith('/api/panel/m/pensieve/')) continue;
+      if (seen.has(slide.src)) continue;
+      seen.add(slide.src);
+      out.push({ slide, motion: null });
+    }
   }
   return out;
 }
@@ -277,11 +286,11 @@ export function aheadHeadline(count: number): string {
   return count === 1 ? 'One More Thing Today' : `${title(countWords(count))} More Things Today`;
 }
 
-/** Whether the calendar's news can be printed as today's: it is here, it is today's, and every feed is in step. */
+/** Whether the calendar's news can be printed as today's: it is here, it is today's, and every wired feed is in step. */
 export function calendarHeard(calendar: CalendarDayView | null | undefined, now: Date): boolean {
   if (!calendar || calendar.date !== houseDay(now)) return false;
   const wired = (calendar.feeds ?? []).filter((feed) => feed.state !== 'not_connected');
-  return wired.length > 0 && !calendar.stale && wired.every((feed) => feed.state === 'connected' && !feed.stale);
+  return wired.length > 0 && wired.every((feed) => feed.state === 'connected' && !feed.stale);
 }
 
 /** When the calendar was last heard from, in the house's clock, or null. */

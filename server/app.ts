@@ -230,6 +230,10 @@ async function api(db: DB, req: Request, url: URL, ip: string, secure: boolean):
   const path = url.pathname;
   const body = <T,>(options?: JsonBodyOptions): Promise<T> => readRequestBody<T>(req, options);
 
+  if (path === '/api/branding' && req.method === 'GET') {
+    return json(readBranding());
+  }
+
   if (path === '/api/session' && req.method === 'POST') {
     const b = await body<{ username: string; secret: string }>();
     if (!b?.username || typeof b.secret !== 'string') throw badRequest('username and secret');
@@ -376,7 +380,12 @@ async function api(db: DB, req: Request, url: URL, ip: string, secure: boolean):
     }
     // The wall belongs to the house, not a guest surface: it wears the house season.
     const season = houseSeason(db, { userId: null, family: true, today });
-    return json({ today: today.toISOString(), tz: houseTimeZone(), season, branding: readBranding(), blocks });
+    const patEnabled = Boolean(
+      (process.env.BURROW_PAT_USERNAME?.trim() && process.env.BURROW_PAT_TOKEN_ID?.trim()) ||
+      process.env.BURROW_WALL_PAT === '1' ||
+      process.env.BURROW_WALL_PAT === 'true',
+    );
+    return json({ today: today.toISOString(), tz: houseTimeZone(), season, branding: readBranding(), pat: patEnabled, blocks });
   }
 
   if (path.startsWith('/api/panel/m/')) {

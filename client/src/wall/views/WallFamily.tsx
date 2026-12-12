@@ -21,7 +21,7 @@ import type { WallAutoView } from './auto-view.ts';
 
 export const FAMILY_PAGES: readonly WallPage[] = [
   { id: 'tasks', label: 'Tasks' },
-  { id: 'more', label: 'Verses · typing · TV' },
+  { id: 'more', label: 'Quotes · typing · TV' },
 ];
 
 /**
@@ -49,7 +49,7 @@ function due(p: PanelProgress) {
 
 /** The Remembrall counts the old wall carried: due now, studied today, known by heart, one row per person. */
 export function WallRemembrall({ people }: { people: readonly PanelProgress[] }) {
-  if (people.length === 0) return <p className="wall-pane-empty">Nobody has verses on the wall yet.</p>;
+  if (people.length === 0) return <p className="wall-pane-empty">Nobody has quotes on the wall yet.</p>;
   return (
     <section className="wall-remembrall" aria-label="The Remembrall">
       <p className="label">The Remembrall</p>
@@ -106,6 +106,8 @@ export function WallFamily({
             zone={reader}
             initialAsked={panelAsked}
             focusPerson={focusPerson}
+            houseName={panel.branding?.houseName}
+            coinName={panel.branding?.coinName}
             onTicked={() => { void reload(); }}
             onZoneScreen={setZone}
           />

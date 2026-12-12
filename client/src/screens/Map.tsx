@@ -207,7 +207,7 @@ export type MapDogTarget = MapRoomCoordinates & {
   room: string;
   roomLabel: string;
   floor: 1 | 2;
-  mode: MapLiveState['dogs']['mode'];
+  mode: NonNullable<MapLiveState['dogs']>['mode'];
   sleeping: boolean;
 };
 export type MapDogFloorTransfer = {
@@ -247,6 +247,7 @@ export function resolveMapDogTarget(
   floors: MapLiveState['floors'],
   roomArt: MapLiveState['roomArt'],
 ): MapDogTarget | null {
+  if (!dogs) return null;
   const roomId = dogs.mode === 'den' ? 'living' : dogs.room;
   for (const floor of floors) {
     const room = floor.rooms.find((candidate) => candidate.id === roomId);
@@ -377,6 +378,7 @@ export function MapDogPair({
   floor: 1 | 2;
   compact?: boolean;
 }): ReactElement | null {
+  if (!dogs) return null;
   const target = resolveMapDogTarget(dogs, floors, roomArt);
   const transfer = useMapDogFloorTransfer(target, floor);
 
@@ -577,53 +579,38 @@ const scribbleOpening = (floor: 1 | 2, id: string, dx = 0, dz = 0) => {
   if (!opening) throw new Error(`Missing Map scribble opening: ${id}`);
   return scribbleAt(opening.x + dx, opening.z + dz);
 };
-const scribbleFurniture = (floor: 1 | 2, id: string) => {
-  const furniture = MAP_PLAN.furniture[floor].find((item) => item.id === id);
-  if (!furniture) throw new Error(`Missing Map scribble furniture: ${id}`);
-  return furniture;
-};
 // dx/dz shift a scribble from its room's center in metres; the text starts at
 // its anchor and runs right, so a room name shifts left to sit centred.
 const scribbleRoom = (id: keyof typeof MAP_PLAN.rooms, dx = 0, dz = 0) => ({
   x: MAP_PLAN.rooms[id].center.x + dx * canvas.scale,
   y: MAP_PLAN.rooms[id].center.y + dz * canvas.scale,
 });
-const tvBookcase = scribbleFurniture(1, 'bookcase');
-const coffeeRun = scribbleFurniture(1, 'kitchen-l-counter');
-const diningTable = scribbleFurniture(1, 'dining');
 
 export const MAP_SCRIBBLES: Record<1 | 2, readonly MapScribble[]> = {
   1: [
-    { text: 'Sony TV', ...scribbleAt(tvBookcase.x, tvBookcase.z), rotate: -90 },
-    { text: 'coffee', ...scribbleAt(coffeeRun.x + coffeeRun.w / 2 - .225,
-      coffeeRun.z + coffeeRun.d / 2 - .4) },
-    { text: 'front door', ...scribbleOpening(1, 'front_door', 0, -.45) },
-    { text: 'back door', ...scribbleOpening(1, 'bay_door', 0, .45) },
-    { text: 'garage door', ...scribbleOpening(1, 'garage_doorway', -.45, .4), onParch: true },
-    { text: 'entry', ...scribbleRoom('entry', -.55, -.15), rotate: -3 },
+    { text: 'front door', ...scribbleOpening(1, 'front_door', -0.5, -0.3) },
+    { text: 'garage door', ...scribbleOpening(1, 'garage_doorway', -0.45, 0.4), onParch: true },
+    { text: 'hallway', ...scribbleRoom('hallway', -0.6, -0.15), rotate: -2 },
   ],
-  2: [{ text: 'hallway', ...scribbleRoom('hallway', -.6, -.15), rotate: -2 }],
+  2: [],
 };
 
 // Painted-floor label positions. These move only the printed names; room
 // polygons, device coordinates, crops, and touch regions stay on the plan.
-const labelAt = scribbleAt;
 export const MAP_ROOM_LABEL_OVERRIDES: Record<string, { x: number; y: number; rotate?: number; size?: 'tight' | 'tiny'; lines?: readonly string[] }> = {
-  dining: { ...labelAt(diningTable.x, diningTable.z), size: 'tight' },
+  'dads-room': { ...MAP_PLAN.rooms['dads-room'].center, lines: ["Dad's", 'Room'] },
+  'trader-jons': { ...MAP_PLAN.rooms['trader-jons'].center, lines: ['Trader', "Jon's"] },
   kitchen: { ...MAP_PLAN.rooms.kitchen.center },
-  living: { ...MAP_PLAN.rooms.living.center },
-  study: { ...MAP_PLAN.rooms.study.center },
-  pantry: { ...MAP_PLAN.rooms.pantry.center, size: 'tight' },
-  'guest-bath': { ...MAP_PLAN.rooms['guest-bath'].center, size: 'tiny' },
-  stairs1: { ...MAP_PLAN.rooms.stairs1.center, size: 'tight' },
-  master: { ...MAP_PLAN.rooms.master.center },
-  'master-bath': { ...MAP_PLAN.rooms['master-bath'].center },
-  'kids-1': { ...MAP_PLAN.rooms['kids-1'].center, size: 'tight' },
-  laundry: { ...MAP_PLAN.rooms.laundry.center, size: 'tiny' },
-  bath: { ...MAP_PLAN.rooms.bath.center, size: 'tiny', lines: ['Family', 'Bath'] },
-  playroom: { ...MAP_PLAN.rooms.playroom.center, size: 'tight' },
-  'kids-2': { ...MAP_PLAN.rooms['kids-2'].center },
-  stairs2: { ...MAP_PLAN.rooms.stairs2.center, size: 'tight' },
+  garage: { ...MAP_PLAN.rooms.garage.center },
+  'dads-office': { ...MAP_PLAN.rooms['dads-office'].center, size: 'tiny', lines: ["Dad's", 'Office'] },
+  'dads-bath': { ...MAP_PLAN.rooms['dads-bath'].center, size: 'tiny', lines: ["Dad's", 'Bath'] },
+  'dads-closet': { ...MAP_PLAN.rooms['dads-closet'].center, size: 'tiny', lines: ["Dad's", 'Closet'] },
+  'family-room': { ...MAP_PLAN.rooms['family-room'].center, lines: ['Family', 'Room'] },
+  bathroom: { ...MAP_PLAN.rooms.bathroom.center, size: 'tiny' },
+  'guest-room': { ...MAP_PLAN.rooms['guest-room'].center, lines: ['Guest', 'Room'] },
+  'lizzies-room': { ...MAP_PLAN.rooms['lizzies-room'].center, lines: ["Lizzie's", 'Room'] },
+  living: { ...MAP_PLAN.rooms.living.center, size: 'tight', lines: ['Living', 'Room'] },
+  dining: { ...MAP_PLAN.rooms.dining.center, size: 'tight', lines: ['Dining', 'Room'] },
 };
 
 const position = (x: number, y: number): MapPosition => ({
@@ -2072,11 +2059,13 @@ export function MapPresentation({
       <div className="map-parchment">
         {stickerSpots?.parchment}
         {dinnerControl}
-        <div ref={floorSwitchRef} className="map-floor-switch" role="group" aria-label="Map floor">
-          <button type="button" aria-pressed={selectedFloor === 1} onClick={() => chooseFloor(1)}>First floor</button>
-          <span aria-hidden="true">·</span>
-          <button type="button" aria-pressed={selectedFloor === 2} onClick={() => chooseFloor(2)}>Second floor</button>
-        </div>
+        {floors.length > 1 ? (
+          <div ref={floorSwitchRef} className="map-floor-switch" role="group" aria-label="Map floor">
+            <button type="button" aria-pressed={selectedFloor === 1} onClick={() => chooseFloor(1)}>First floor</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" aria-pressed={selectedFloor === 2} onClick={() => chooseFloor(2)}>Second floor</button>
+          </div>
+        ) : null}
         <div ref={floorsRef} className="map-floors">
           {floors.map((floor) => (
             <div

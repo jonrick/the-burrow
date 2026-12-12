@@ -52,7 +52,9 @@ export function isCalendarDemo(db?: DB): boolean {
       'BURROW_CAL_CLIENT_SECRET',
       'BURROW_CAL_FAMILY_REFRESH_TOKEN',
       'BURROW_CAL_FAMILY_CALENDAR_ID',
+      'BURROW_CAL_FAMILY_ICS_URL',
       'BURROW_CAL_WORK_REFRESH_TOKEN',
+      'BURROW_CAL_WORK_ICS_URL',
       'BURROW_CAL_WALL_REFRESH_TOKEN',
     )
   ) {
@@ -75,10 +77,10 @@ export function isCalendarDemo(db?: DB): boolean {
   return true;
 }
 
-/** Pensieve demo mode is active when demo mode is on and no `BURROW_IMMICH_*` credentials or stored sync exist. */
+/** Pensieve demo mode is active when demo mode is on and no `BURROW_IMMICH_*`, `BURROW_PHOTOS_DIR`, or stored sync exist. */
 export function isPensieveDemo(db?: DB): boolean {
   if (!isDemoMode()) return false;
-  if (hasEnv('BURROW_IMMICH_URL', 'BURROW_IMMICH_KEY')) return false;
+  if (hasEnv('BURROW_IMMICH_URL', 'BURROW_IMMICH_KEY', 'BURROW_PHOTOS_DIR')) return false;
   if (db) {
     try {
       const hasSync = db.query<{ one: number }, []>('SELECT 1 AS one FROM pensieve_sync LIMIT 1').get();
@@ -1159,24 +1161,21 @@ export function demoMapEntities(visibleOnly = false): DemoMapEntityRow[] {
     const norm = (v: string) =>
       v.trim().toLowerCase().replaceAll(/[^a-z0-9]+/g, '_').replaceAll(/^_+|_+$/g, '');
     const AREA_TO_ROOM: Record<string, string> = {
+      dads_room: 'dads-room',
+      trader_jons: 'trader-jons',
       kitchen: 'kitchen',
+      garage: 'garage',
+      dads_office: 'dads-office',
+      dads_bathroom: 'dads-bath',
+      dads_bath: 'dads-bath',
+      dads_closet: 'dads-closet',
+      family_room: 'family-room',
+      hallway: 'hallway',
+      bathroom: 'bathroom',
+      guest_room: 'guest-room',
+      lizzies_room: 'lizzies-room',
       living_room: 'living',
       dining_room: 'dining',
-      entry: 'entry',
-      study: 'study',
-      pantry: 'pantry',
-      guest_bathroom: 'guest-bath',
-      front_porch: 'porch',
-      garage: 'garage',
-      stairs: 'stairs1',
-      upstairs_hall: 'hallway',
-      primary_bedroom: 'master',
-      primary_bath: 'master-bath',
-      kids_room_1: 'kids-1',
-      kids_room_2: 'kids-2',
-      family_bath: 'bath',
-      laundry: 'laundry',
-      playroom: 'playroom',
     };
     for (const [areaName, ids] of Object.entries(areas)) {
       const roomId = AREA_TO_ROOM[norm(areaName)];

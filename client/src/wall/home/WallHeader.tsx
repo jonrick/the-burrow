@@ -10,6 +10,7 @@ import { TimerControl } from '../timer-start/TimerControl.tsx';
 export type WallHeaderProps = {
   now: Date;
   lost: string | null;
+  houseName?: string;
   /** The Map block's weather, for the weather place. */
   weather?: MapWeather;
   /** The board's places that are on. */
@@ -50,7 +51,7 @@ export function WallHeader(props: WallHeaderProps) {
   return <HeaderRoomGate><WallHeaderRow {...props} /></HeaderRoomGate>;
 }
 
-function WallHeaderRow({ now, lost, weather, places = [] }: WallHeaderProps) {
+function WallHeaderRow({ now, lost, houseName = 'The Burrow', weather, places = [] }: WallHeaderProps) {
   const clock = houseClock(now);
   const room = useHeaderRoom();
   const timers = room.timers;
@@ -59,10 +60,10 @@ function WallHeaderRow({ now, lost, weather, places = [] }: WallHeaderProps) {
   return (
     <header className="wall-header" data-wall-card="header">
       <div className="wall-word">
-        THE BURROW
+        {houseName.toUpperCase()}
         {lost
           ? <small className="wall-lost" role="alert"><span className="wall-lost-mark" aria-hidden="true">!</span>{lost}</small>
-          : <small>{dateUnder ? clock.date : 'FAMILY PORTAL'}</small>}
+          : dateUnder ? <small>{clock.date}</small> : null}
       </div>
       {timers ? <TimerPills /> : null}
       {places.includes('timer') ? <div className="wall-place" data-place="timer"><TimerControl /></div> : null}

@@ -1,131 +1,152 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="134 574 320 360">
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="310" viewBox="760 140 240 310" pointer-events="none">
 <rect x="0" y="0" width="1067" height="1067" fill="#f7f1e6"/>
+<g fill="none" stroke="#625647" stroke-width="1.25" opacity="0.72">
+  <rect x="70" y="205" width="115" height="95" rx="3"/>
+  <rect x="78" y="212" width="22" height="38" rx="2"/>
+  <rect x="70" y="163" width="25" height="32" rx="1"/>
+  <rect x="340" y="277" width="110" height="32" rx="2"/>
+  <circle cx="380" cy="201" r="35"/>
+  <rect x="598" y="168" width="45" height="90" rx="2"/>
+  <rect x="685" y="151" width="34" height="24" rx="2"/>
+  <circle cx="702" cy="163" r="3"/>
+  <rect x="726" y="210" width="28" height="44" rx="2"/>
+  <circle cx="735" cy="222" r="5"/>
+  <circle cx="747" cy="222" r="5"/>
+  <circle cx="735" cy="240" r="5"/>
+  <circle cx="747" cy="240" r="5"/>
+  <rect x="873" y="152" width="114" height="28" rx="2"/>
+  <rect x="905" y="260" width="84" height="165" rx="10"/>
+  <ellipse cx="142" cy="433" rx="14" ry="11"/>
+  <path d="M232 410L232 585"/>
+  <path d="M298 410L298 585"/>
+  <rect x="68" y="633" width="44" height="22" rx="2"/>
+  <ellipse cx="80" cy="605" rx="14" ry="11"/>
+  <rect x="115" y="790" width="105" height="120" rx="3"/>
+  <rect x="122" y="878" width="40" height="22" rx="2"/>
+  <rect x="172" y="878" width="40" height="22" rx="2"/>
+  <rect x="85" y="885" width="22" height="24" rx="1"/>
+  <rect x="440" y="705" width="65" height="155" rx="3"/>
+  <rect x="448" y="711" width="47" height="24" rx="2"/>
+  <rect x="303" y="861" width="22" height="49" rx="1"/>
+  <rect x="332" y="880" width="63" height="30" rx="2"/>
+  <rect x="578" y="775" width="42" height="25" rx="2"/>
+  <circle cx="662" cy="712" r="8"/>
+  <circle cx="662" cy="760" r="8"/>
+  <circle cx="737" cy="712" r="8"/>
+  <circle cx="737" cy="760" r="8"/>
+  <rect x="300" y="740" width="30" height="110" rx="2"/>
+  <rect x="915" y="505" width="35" height="75" rx="2"/>
+  <rect x="680" y="685" width="45" height="95" rx="2"/>
+  <rect x="650" y="140" width="20" height="145" rx="2"/>
+  <rect x="670" y="140" width="90" height="40" rx="2"/>
+  <rect x="720" y="180" width="40" height="145" rx="2"/>
+  <rect x="335" y="405" width="35" height="185" rx="2"/>
+  <rect x="370" y="405" width="130" height="30" rx="2"/>
+  <rect x="570" y="530" width="65" height="60" rx="2"/>
+  <rect x="70" y="405" width="25" height="55" rx="2"/>
+  <rect x="65" y="480" width="90" height="30" rx="2"/>
+  <rect x="70" y="525" width="80" height="40" rx="2"/>
+  <rect x="78" y="257" width="22" height="38" rx="2"/>
+  <rect x="70" y="308" width="25" height="32" rx="1"/>
+  <rect x="454" y="278" width="32" height="110" rx="2"/>
+  <rect x="225" y="885" width="22" height="24" rx="1"/>
+  <rect x="915" y="615" width="30" height="20" rx="3"/>
+  <ellipse cx="965" cy="525" rx="10" ry="10"/>
+  <circle cx="702" cy="795" r="8"/>
+  <circle cx="702" cy="670" r="8"/>
+  <rect x="568" y="610" width="77" height="30" rx="2"/>
+  <ellipse cx="485" cy="890" rx="15" ry="15"/>
+  <rect x="720" y="415" width="30" height="140" rx="3"/>
+  <rect x="720" y="565" width="30" height="45" rx="3"/>
+</g>
 <g fill="none" stroke="#2d2923" stroke-width="5" stroke-linecap="square">
-<path data-wall="f1-north-dining-a" d="M134 134L210 134"/>
-<path data-wall="f1-north-dining-b" d="M298 134L374 134"/>
-<path data-wall="f1-north-kitchen-a" d="M374 134L472 134"/>
-<path data-wall="f1-north-kitchen-b" d="M516 134L654 134"/>
-<path data-wall="f1-north-living-a" d="M654 134L746 134"/>
-<path data-wall="f1-north-living-b" d="M842 134L934 134"/>
-<path data-wall="f1-east-living-a" d="M934 134L934 306"/>
-<path data-wall="f1-east-living-b" d="M934 402L934 574"/>
-<path data-wall="f1-east-stairs" d="M934 574L934 694"/>
-<path data-wall="f1-east-study" d="M934 694L934 934"/>
-<path data-wall="f1-front-study-a" d="M654 934L754 934"/>
-<path data-wall="f1-front-study-b" d="M834 934L934 934"/>
-<path data-wall="f1-front-entry-a" d="M454 934L530 934"/>
-<path data-wall="f1-front-entry-b" d="M578 934L654 934"/>
-<path data-wall="f1-front-garage-a" d="M134 934L198 934"/>
-<path data-wall="f1-front-garage-b" d="M390 934L454 934"/>
-<path data-wall="f1-west-dining" d="M134 134L134 414"/>
-<path data-wall="f1-west-pantry" d="M134 414L134 574"/>
-<path data-wall="f1-west-garage" d="M134 574L134 934"/>
-<path data-wall="f1-dining-east" d="M374 134L374 414"/>
-<path data-wall="f1-pantry-north-a" d="M134 414L196 414"/>
-<path data-wall="f1-pantry-north-b" d="M232 414L454 414"/>
-<path data-wall="f1-pantry-east" d="M294 414L294 574"/>
-<path data-wall="f1-pantry-south" d="M134 574L454 574"/>
-<path data-wall="f1-bath-east-a" d="M454 414L454 476"/>
-<path data-wall="f1-bath-east-b" d="M454 512L454 574"/>
-<path data-wall="f1-garage-east-a" d="M454 574L454 714"/>
-<path data-wall="f1-garage-east-b" d="M454 754L454 934"/>
-<path data-wall="f1-living-west" d="M654 134L654 454"/>
-<path data-wall="f1-living-south" d="M654 574L934 574"/>
-<path data-wall="f1-stairs-south" d="M654 694L934 694"/>
-<path data-wall="f1-study-west-a" d="M654 694L654 794"/>
-<path data-wall="f1-study-west-b" d="M654 834L654 934"/>
-</g>
-<g data-railing="porch_west" fill="none" stroke="#625647" stroke-width="1.25">
-<path data-rail-center="porch_west" d="M454 934L454 1014"/>
-<path d="M451.5 934L451.5 1014"/>
-<rect x="451.917" y="931.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="451.917" y="971.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="451.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-</g>
-<g data-railing="porch_east" fill="none" stroke="#625647" stroke-width="1.25">
-<path data-rail-center="porch_east" d="M934 934L934 1014"/>
-<path d="M931.5 934L931.5 1014"/>
-<rect x="931.917" y="931.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="931.917" y="971.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="931.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-</g>
-<g data-railing="porch_front_west" fill="none" stroke="#625647" stroke-width="1.25">
-<path data-rail-center="porch_front_west" d="M454 1014L518 1014"/>
-<path d="M454 1016.5L518 1016.5"/>
-<rect x="451.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="483.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="515.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-</g>
-<g data-railing="porch_front_east" fill="none" stroke="#625647" stroke-width="1.25">
-<path data-rail-center="porch_front_east" d="M590 1014L934 1014"/>
-<path d="M590 1016.5L934 1016.5"/>
-<rect x="587.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="630.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="673.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="716.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="759.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="802.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="845.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="888.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
-<rect x="931.917" y="1011.917" width="4.167" height="4.167" fill="#625647"/>
+  <path data-wall="f1-north" d="M60 140L1000 140"/>
+  <path data-wall="f1-west" d="M60 140L60 920"/>
+  <path data-wall="f1-south-bedrooms" d="M60 920L510 920"/>
+  <path data-wall="f1-living-west-a" d="M510 660L510 915"/>
+  <path data-wall="f1-living-west-b" d="M510 800L510 810"/>
+  <path data-wall="f1-south-living-dining" d="M555 810L760 810"/>
+  <path data-wall="f1-east-dining" d="M760 580L760 810"/>
+  <path data-wall="f1-south-garage" d="M760 450L1000 450"/>
+  <path data-wall="f1-east-garage" d="M1000 140L1000 450"/>
+  <path data-wall="f1-dads-office-1" d="M910 500L1005 500"/>
+  <path data-wall="f1-dads-office-2" d="M1005 540L1005 640"/>
+  <path data-wall="f1-dads-office-3" d="M1005 640L910 640"/>
+  <path data-wall="f1-dads-office-4" d="M910 640L910 500"/>
+  <path data-wall="f1-dads-room-east" d="M310 140L310 390"/>
+  <path data-wall="f1-trader-east-a" d="M650 140L650 290"/>
+  <path data-wall="f1-trader-east-b" d="M650 330L650 390"/>
+  <path data-wall="f1-garage-west-a" d="M760 140L760 340"/>
+  <path data-wall="f1-garage-west-b" d="M760 385L760 580"/>
+  <path data-wall="f1-dads-bath-north" d="M120 390L155 390"/>
+  <path data-wall="f1-closet-north-a" d="M220 390L245 390"/>
+  <path data-wall="f1-closet-north-b" d="M285 390L650 390"/>
+  <path data-wall="f1-dads-bath-east-a" d="M160 390L160 525"/>
+  <path data-wall="f1-bath-divider" d="M60 515L160 515"/>
+  <path data-wall="f1-bath-east-a" d="M160 515L160 610"/>
+  <path data-wall="f1-bath-east-b" d="M160 650L160 660"/>
+  <path data-wall="f1-closet-west" d="M220 390L220 600"/>
+  <path data-wall="f1-closet-east" d="M310 390L310 600"/>
+  <path data-wall="f1-family-east-a" d="M650 390L650 460"/>
+  <path data-wall="f1-family-east-b" d="M650 530L650 600"/>
+  <path data-wall="f1-family-south-a" d="M220 600L510 600"/>
+  <path data-wall="f1-family-south-b" d="M560 600L650 600"/>
+  <path data-wall="f1-guest-north-a" d="M60 660L235 660"/>
+  <path data-wall="f1-guest-north-b" d="M275 660L305 660"/>
+  <path data-wall="f1-lizzies-north-b" d="M345 660L450 660"/>
+  <path data-wall="f1-guest-lizzies-divider" d="M290 660L290 920"/>
+  <path data-wall="wall-36" d="M60 390L90 390"/>
+  <path data-wall="wall-37" d="M350 695L350 660"/>
+  <path data-wall="wall-37-copy" d="M435 690L435 660"/>
+  <path data-wall="f1-lizzies-north-b-copy" d="M435 695L510 695"/>
+  <path data-wall="wall-40" d="M510 660L490 660"/>
+  <path data-wall="wall-41" d="M200 705L200 660"/>
 </g>
 <g fill="none" stroke="#625647" stroke-width="1.667">
-<g data-opening="front_door" data-kind="door">
-<path data-door-leaf="front_door" d="M530 934L530 982" stroke-width="2.083"/>
-<path data-door-swing="front_door" d="M578 934A48 48 0 0 1 530 982" stroke-width="0.917"/>
-<circle cx="530" cy="934" r="1.417" fill="#625647"/>
-</g>
-<g data-opening="bay_door" data-kind="door">
-<path data-door-leaf="bay_door" d="M472 134L472 178" stroke-width="2.083"/>
-<path data-door-swing="bay_door" d="M516 134A44 44 0 0 1 472 178" stroke-width="0.917"/>
-<circle cx="472" cy="134" r="1.417" fill="#625647"/>
+<g data-opening="trader_jons_door" data-kind="door">
+  <path data-door-leaf="trader_jons_door" d="M650 290L610 290" stroke-width="2.083"/>
+  <path data-door-swing="trader_jons_door" d="M650 330A40 40 0 0 1 610 290" stroke-width="0.917"/>
+  <circle cx="650" cy="290" r="1.417" fill="#625647"/>
 </g>
 <g data-opening="garage_doorway" data-kind="door">
-<path data-door-leaf="garage_doorway" d="M454 754L494 754" stroke-width="2.083"/>
-<path data-door-swing="garage_doorway" d="M454 714A40 40 0 0 1 494 754" stroke-width="0.917"/>
-<circle cx="454" cy="754" r="1.417" fill="#625647"/>
+  <path data-door-leaf="garage_doorway" d="M760 340L715 340" stroke-width="2.083"/>
+  <path data-door-swing="garage_doorway" d="M760 385A45 45 0 0 1 715 340" stroke-width="0.917"/>
+  <circle cx="760" cy="340" r="1.417" fill="#625647"/>
 </g>
-<g data-opening="pantry_door" data-kind="door">
-<path data-door-leaf="pantry_door" d="M196 414L196 450" stroke-width="2.083"/>
-<path data-door-swing="pantry_door" d="M232 414A36 36 0 0 1 196 450" stroke-width="0.917"/>
-<circle cx="196" cy="414" r="1.417" fill="#625647"/>
+<g data-opening="dads_closet_door" data-kind="door">
+  <path data-door-leaf="dads_closet_door" d="M245 390L245 430" stroke-width="2.083"/>
+  <path data-door-swing="dads_closet_door" d="M285 390A40 40 0 0 1 245 430" stroke-width="0.917"/>
+  <circle cx="245" cy="390" r="1.417" fill="#625647"/>
 </g>
-<g data-opening="guest_bath_open_door" data-kind="door">
-<path data-door-leaf="guest_bath_open_door" d="M454 512L490 512" stroke-width="2.083"/>
-<path data-door-swing="guest_bath_open_door" d="M454 476A36 36 0 0 1 490 512" stroke-width="0.917"/>
-<circle cx="454" cy="512" r="1.417" fill="#625647"/>
+<g data-opening="guest_room_door" data-kind="door">
+  <path data-door-leaf="guest_room_door" d="M275 660L275 700" stroke-width="2.083"/>
+  <path data-door-swing="guest_room_door" d="M235 660A40 40 0 0 0 275 700" stroke-width="0.917"/>
+  <circle cx="275" cy="660" r="1.417" fill="#625647"/>
 </g>
-<g data-opening="study_door" data-kind="door">
-<path data-door-leaf="study_door" d="M654 834L694 834" stroke-width="2.083"/>
-<path data-door-swing="study_door" d="M654 794A40 40 0 0 1 694 834" stroke-width="0.917"/>
-<circle cx="654" cy="834" r="1.417" fill="#625647"/>
+<g data-opening="lizzies_room_door" data-kind="door">
+  <path data-door-leaf="lizzies_room_door" d="M305 660L305 700" stroke-width="2.083"/>
+  <path data-door-swing="lizzies_room_door" d="M345 660A40 40 0 0 1 305 700" stroke-width="0.917"/>
+  <circle cx="305" cy="660" r="1.417" fill="#625647"/>
 </g>
-<path data-opening="garage_overhead" data-kind="overhead" d="M198 934L390 934M198 929.833L390 929.833"/>
-<g data-opening="porch_steps" data-kind="steps" stroke-width="1.25">
-<path d="M518 1020.667L590 1020.667"/>
-<path d="M518 1027.334L590 1027.334"/>
-<path d="M518 1034.001L590 1034.001"/>
+<g data-opening="front_door" data-kind="door">
+  <path data-door-leaf="front_door" d="M515 810L515 770" stroke-width="2.083"/>
+  <path data-door-swing="front_door" d="M555 810A40 40 0 0 0 515 770" stroke-width="0.917"/>
+  <circle cx="515" cy="810" r="1.417" fill="#625647"/>
 </g>
-<path data-opening="dining_window" data-kind="window" d="M210 134L298 134" stroke="#567e86" stroke-width="2.5"/>
-<path data-opening="living_window_north" data-kind="window" d="M746 134L842 134" stroke="#567e86" stroke-width="2.5"/>
-<path data-opening="living_window_east" data-kind="window" d="M934 402L934 306" stroke="#567e86" stroke-width="2.5"/>
-<path data-opening="study_window" data-kind="window" d="M754 934L834 934" stroke="#567e86" stroke-width="2.5"/>
+<g data-opening="bathroom_door" data-kind="door">
+  <path data-door-leaf="bathroom_door" d="M160 650L120 650" stroke-width="2.083"/>
+  <path data-door-swing="bathroom_door" d="M160 610A40 40 0 0 0 120 650" stroke-width="0.917"/>
+  <circle cx="160" cy="650" r="1.417" fill="#625647"/>
 </g>
-<g data-furniture="dining" data-kind="roundtable" data-facing="0" transform="translate(254 274) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="dining" x="-50" y="-50" width="100" height="100" fill="none" stroke="none"/><circle data-table-diameter="1.5" cx="0" cy="0" r="30"/><g data-symbol-part="roundtable"><circle cx="0" cy="0" r="27"/><rect data-chair="1" x="-7" y="-48" width="14" height="12" rx="2" transform="rotate(0 0 -42)"/><path d="M-7 -46L7 -46" transform="rotate(0 0 -42)"/><rect data-chair="2" x="22.698" y="-35.698" width="14" height="12" rx="2" transform="rotate(45 29.698 -29.698)"/><path d="M22.698 -33.698L36.698 -33.698" transform="rotate(45 29.698 -29.698)"/><rect data-chair="3" x="35" y="-6" width="14" height="12" rx="2" transform="rotate(90 42 0)"/><path d="M35 -4L49 -4" transform="rotate(90 42 0)"/><rect data-chair="4" x="22.698" y="23.698" width="14" height="12" rx="2" transform="rotate(135 29.698 29.698)"/><path d="M22.698 25.698L36.698 25.698" transform="rotate(135 29.698 29.698)"/><rect data-chair="5" x="-7" y="36" width="14" height="12" rx="2" transform="rotate(180 0 42)"/><path d="M-7 38L7 38" transform="rotate(180 0 42)"/><rect data-chair="6" x="-36.698" y="23.698" width="14" height="12" rx="2" transform="rotate(225 -29.698 29.698)"/><path d="M-36.698 25.698L-22.698 25.698" transform="rotate(225 -29.698 29.698)"/><rect data-chair="7" x="-49" y="-6" width="14" height="12" rx="2" transform="rotate(270 -42 0)"/><path d="M-49 -4L-35 -4" transform="rotate(270 -42 0)"/><rect data-chair="8" x="-36.698" y="-35.698" width="14" height="12" rx="2" transform="rotate(315 -29.698 -29.698)"/><path d="M-36.698 -33.698L-22.698 -33.698" transform="rotate(315 -29.698 -29.698)"/></g></g>
-<g data-furniture="kitchen-l-counter" data-kind="l-counter" data-facing="0" transform="translate(474 234) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="kitchen-l-counter" x="-64" y="-52" width="128" height="104" fill="none" stroke="none"/><g data-symbol-part="l-counter"><path data-counter-outline="kitchen-l-counter" d="M-64 -52L-30 -52L-30 18L64 18L64 52L-64 52Z"/><circle data-burner="1" cx="-54" cy="-18" r="3.6"/><circle data-burner="2" cx="-54" cy="18" r="3.6"/><circle data-burner="3" cx="-38" cy="-18" r="3.6"/><circle data-burner="4" cx="-38" cy="18" r="3.6"/><path data-coffee-end="kitchen-l-counter" d="M50 45.2L60 45.2"/></g></g>
-<g data-furniture="kitchen-island" data-kind="island" data-facing="0" transform="translate(542 314) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="kitchen-island" x="-44" y="-22" width="88" height="44" fill="none" stroke="none"/><rect x="-44" y="-22" width="88" height="44"/><g data-symbol-part="island"><rect x="-37.84" y="-17.6" width="75.68" height="35.2" rx="1.32"/><path d="M-32.56 -13.2L32.56 -13.2"/></g></g>
-<g data-furniture="fridge" data-kind="fridge" data-facing="0" transform="translate(618 182) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="fridge" x="-18" y="-17" width="36" height="34" fill="none" stroke="none"/><rect x="-18" y="-17" width="36" height="34"/><g data-symbol-part="fridge"><path d="M0 -14.28L0 14.28"/><path d="M-2.88 -5.1L-2.88 5.1"/><path d="M2.88 -5.1L2.88 5.1"/></g></g>
-<g data-furniture="bookcase" data-kind="bookcase" data-facing="0" transform="translate(910 354) rotate(90)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="bookcase" x="-90" y="-14" width="180" height="28" fill="none" stroke="none"/><rect x="-90" y="-14" width="180" height="28"/><g data-symbol-part="bookcase"><rect x="-75.6" y="-11.76" width="151.2" height="23.52"/><path data-shelf-division="bookcase" d="M-72 -11.2L-72 11.2"/><path data-shelf-division="bookcase" d="M-54 -11.2L-54 11.2"/><path data-shelf-division="bookcase" d="M-36 -11.2L-36 11.2"/><path data-shelf-division="bookcase" d="M-18 -11.2L-18 11.2"/><path data-shelf-division="bookcase" d="M18 -11.2L18 11.2"/><path data-shelf-division="bookcase" d="M36 -11.2L36 11.2"/><path data-shelf-division="bookcase" d="M54 -11.2L54 11.2"/><path data-shelf-division="bookcase" d="M72 -11.2L72 11.2"/><rect data-wall-tv="bookcase" x="-30" y="0.56" width="60" height="5.6"/><path data-tv-screen="bookcase" d="M-27.3 4.48L27.3 4.48"/></g></g>
-<g data-furniture="living-sofa" data-kind="sofa" data-facing="0" transform="translate(782 354) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="living-sofa" x="-20" y="-48" width="40" height="96" fill="none" stroke="none"/><rect x="-20" y="-48" width="40" height="96"/><g data-symbol-part="sofa"><rect x="-16.8" y="-38.4" width="4" height="76.8"/><rect x="-8.8" y="-35.52" width="18" height="71.04" rx="3.2"/><rect x="-14" y="-44.16" width="28" height="9.6"/><rect x="-14" y="34.56" width="28" height="9.6"/><path d="M-8 0L8.8 0"/></g></g>
-<g data-furniture="living-armchair" data-kind="armchair" data-facing="0" transform="translate(794 234) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="living-armchair" x="-18" y="-18" width="36" height="36" fill="none" stroke="none"/><rect x="-18" y="-18" width="36" height="36"/><g data-symbol-part="armchair"><rect x="-9.72" y="-9.36" width="19.44" height="19.44" rx="3.6"/><rect x="-10.8" y="-14.4" width="21.6" height="4.32"/><rect x="-14.4" y="-9.36" width="4.32" height="19.44"/><rect x="10.08" y="-9.36" width="4.32" height="19.44"/></g></g>
-<g data-furniture="living-table" data-kind="table" data-facing="0" transform="translate(834 354) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="living-table" x="-16" y="-28" width="32" height="56" fill="none" stroke="none"/><rect x="-16" y="-28" width="32" height="56"/><g data-symbol-part="table"><rect x="-11.84" y="-21.28" width="23.68" height="42.56" rx="2.56"/><path d="M-14.72 -11.2L-12.16 -11.2"/><path d="M12.16 -11.2L14.72 -11.2"/><path d="M-14.72 11.2L-12.16 11.2"/><path d="M12.16 11.2L14.72 11.2"/><path d="M-2.56 -25.76L2.56 -25.76"/><path d="M-2.56 25.76L2.56 25.76"/></g></g>
-<g data-furniture="pantry_shelves" data-kind="pantry" data-facing="0" transform="translate(182 494) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="pantry_shelves" x="-24" y="-48" width="48" height="96" fill="none" stroke="none"/><rect x="-24" y="-48" width="48" height="96"/><g data-symbol-part="pantry"><rect x="-20.16" y="-40.32" width="40.32" height="80.64"/><path d="M-19.2 -23.04L19.2 -23.04"/><path d="M-19.2 0L19.2 0"/><path d="M-19.2 23.04L19.2 23.04"/><rect x="-16.8" y="-33.6" width="6.72" height="13.44"/><rect x="3.84" y="7.68" width="6.72" height="13.44"/></g></g>
-<g data-furniture="guest-toilet" data-kind="toilet" data-facing="0" transform="translate(326 446) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="guest-toilet" x="-13" y="-13" width="26" height="26" fill="none" stroke="none"/><rect x="-13" y="-13" width="26" height="26"/><g data-symbol-part="toilet"><rect x="-7.8" y="-10.92" width="15.6" height="4.68" rx="1.56"/><ellipse cx="0" cy="0" rx="8.06" ry="7.28"/><ellipse cx="0" cy="0" rx="4.94" ry="4.42"/></g></g>
-<g data-furniture="guest-sink" data-kind="pedestal-sink" data-facing="0" transform="translate(394 446) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="guest-sink" x="-13" y="-11" width="26" height="22" fill="none" stroke="none"/><rect x="-13" y="-11" width="26" height="22"/><g data-symbol-part="pedestal-sink"><ellipse cx="0" cy="-2.64" rx="9.1" ry="6.82"/><ellipse cx="0" cy="-2.64" rx="5.72" ry="4.4"/><rect x="-2.86" y="3.3" width="5.72" height="5.06" rx="1.32"/></g></g>
-<g data-furniture="entry-bench" data-kind="entrybench" data-facing="0" transform="translate(482 834) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="entry-bench" x="-12" y="-32" width="24" height="64" fill="none" stroke="none"/><rect x="-12" y="-32" width="24" height="64"/><g data-symbol-part="entrybench"><rect x="-10.08" y="-16.64" width="20.16" height="33.28" rx="1.2"/><path d="M-7.92 16.64L-7.92 26.24"/><path d="M7.92 16.64L7.92 26.24"/><path d="M-9.6 -14.08L9.6 -14.08"/></g></g>
-<g data-furniture="study-desk" data-kind="desk" data-facing="0" transform="translate(794 874) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="study-desk" x="-32" y="-16" width="64" height="32" fill="none" stroke="none"/><rect x="-32" y="-16" width="64" height="32"/><g data-symbol-part="desk"><rect x="-27.52" y="-13.44" width="55.04" height="17.6" rx="0.96"/><circle cx="0" cy="9.28" r="4.16"/></g></g>
-<g data-furniture="study-chair" data-kind="chair" data-facing="0" transform="translate(794 830) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="study-chair" x="-12" y="-12" width="24" height="24" fill="none" stroke="none"/><rect x="-12" y="-12" width="24" height="24"/><g data-symbol-part="chair"><rect x="-6.48" y="-6.24" width="12.96" height="12.96" rx="1.68"/><rect x="-7.2" y="-9.84" width="14.4" height="2.88"/></g></g>
-<g data-furniture="study-shelf" data-kind="shelf" data-facing="0" transform="translate(902 814) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="study-shelf" x="-12" y="-44" width="24" height="88" fill="none" stroke="none"/><rect x="-12" y="-44" width="24" height="88"/><g data-symbol-part="shelf"><rect x="-10.08" y="-36.96" width="20.16" height="73.92"/><path d="M-9.6 -21.12L9.6 -21.12"/><path d="M-9.6 0L9.6 0"/><path d="M-9.6 21.12L9.6 21.12"/></g></g>
-<g data-furniture="stairs" data-kind="stairs" data-facing="0" transform="translate(774 634) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="stairs" x="-70" y="-24" width="140" height="48" fill="none" stroke="none"/><g data-symbol-part="stairs"><path d="M-56 -20.16L-56 20.16"/><path d="M-42 -20.16L-42 20.16"/><path d="M-28 -20.16L-28 20.16"/><path d="M-14 -20.16L-14 20.16"/><path d="M0 -20.16L0 20.16"/><path d="M14 -20.16L14 20.16"/><path d="M28 -20.16L28 20.16"/><path d="M42 -20.16L42 20.16"/><path d="M56 -20.16L56 20.16"/></g></g>
-<g data-furniture="stair_landing" data-kind="landing" data-facing="0" transform="translate(878 634) rotate(0)" fill="none" stroke="#766d60" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect data-footprint="stair_landing" x="-24" y="-24" width="48" height="48" fill="none" stroke="none"/><g data-symbol-part="landing"><path d="M-12 -20.16L-12 20.16"/><path d="M0 -20.16L0 20.16"/><path d="M12 -20.16L12 20.16"/></g></g>
+<g data-opening="office_door" data-kind="door">
+  <path data-door-leaf="office_door" d="M1005 540L1045 540" stroke-width="2.083"/>
+  <path data-door-swing="office_door" d="M1005 500A40 40 0 0 1 1045 540" stroke-width="0.917"/>
+  <circle cx="1005" cy="540" r="1.417" fill="#625647"/>
+</g>
+<g data-opening="door_9" data-kind="door">
+  <path data-door-leaf="door_9" d="M450 660L450 620" stroke-width="2.083"/>
+  <path data-door-swing="door_9" d="M490 660A40 40 0 0 0 450 620" stroke-width="0.917"/>
+  <circle cx="450" cy="660" r="1.417" fill="#625647"/>
+</g>
+</g>
 </svg>

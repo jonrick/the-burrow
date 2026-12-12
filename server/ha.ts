@@ -443,6 +443,13 @@ export class HomeAssistantClient {
       body: JSON.stringify({ ...opts?.data, entity_id: entityId }),
       signal: AbortSignal.timeout(8_000),
     });
+    if (response.status === 400) {
+      return {
+        ok: false,
+        reason: 'not_allowed',
+        message: 'That command is not available.',
+      };
+    }
     if (!response.ok) throw new Error(`Home Assistant service call failed (${response.status})`);
     if (momentary) return { ok: true, state: stateBefore };
     try {
@@ -581,6 +588,11 @@ export class HomeAssistantClient {
       }
       const pairs = new Map<string, string>();
       for (const id of MUSIC_SONOS_SPEAKERS) {
+        const directMa = entities.find(e => e.entity_id === id && e.platform === 'music_assistant');
+        if (directMa) {
+          pairs.set(id, directMa.entity_id);
+          continue;
+        }
         const room = entities.find(e => e.entity_id === id && e.platform === 'sonos');
         const rings = identifiers.get(room?.device_id) ?? [];
         const candidates = entities.filter(e => e.platform === 'music_assistant' && /^media_player\.[a-z0-9_]+$/.test(e.entity_id) && (identifiers.get(e.device_id) ?? []).some(r => rings.includes(r)));

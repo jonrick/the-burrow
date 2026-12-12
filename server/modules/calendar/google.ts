@@ -385,3 +385,51 @@ export async function listEvents(
 
   throw new GoogleError('other', 'Google kept paging past the page ceiling');
 }
+
+/** Fetch a read-only iCalendar (`.ics`) document using the module's single GET transport. */
+export async function fetchIcsText(url: string): Promise<string> {
+  const controller = new AbortController();
+  const budget = requestTimeout;
+  const started = Date.now();
+  let response: Response;
+  try {
+    response = await withDeadline(
+      calendarFetch(url, {
+        method: 'GET',
+        headers: { accept: 'text/calendar, text/plain;q=0.9, */*;q=0.1' },
+        signal: controller.signal,
+      }),
+      budget,
+      () => controller.abort(),
+    );
+  } catch (error) {
+    throw new GoogleError(
+      'retry',
+      error instanceof Error && error.name === 'AbortError'
+        ? 'iCal feed did not answer in time'
+        : 'could not reach iCal feed',
+    );
+  }
+
+  if (!response.ok) {
+    if (response.status === 401 || response.status === 403 || response.status === 404) {
+      throw new GoogleError('auth', `iCal feed returned HTTP ${response.status}`, response.status);
+    }
+    throw new GoogleError('retry', `iCal feed returned HTTP ${response.status}`, response.status);
+  }
+
+  try {
+    return await withDeadline(
+      response.text(),
+      Math.max(1, budget - (Date.now() - started)),
+      () => controller.abort(),
+    );
+  } catch (error) {
+    throw new GoogleError(
+      'retry',
+      error instanceof Error && error.name === 'AbortError'
+        ? 'iCal feed did not answer in time'
+        : 'could not read iCal feed',
+    );
+  }
+}

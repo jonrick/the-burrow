@@ -57,6 +57,7 @@ import { roomsWithSomeone } from './presence.ts';
 import { AREAS, ROOMS } from './rooms.ts';
 import {
   houseDisplayName,
+  liveMapSeedAreas,
   mapSeedAreas,
   seedMapEntities,
 } from './seed.ts';
@@ -66,24 +67,22 @@ const FLOORS = ([1, 2] as const).map((floor) => ({
   rooms: ROOMS.filter((room) => room.floor === floor).map(
     ({ floor: _floor, ...room }) => room,
   ),
-}));
+})).filter((f) => f.rooms.length > 0);
 
 const MOTION_RECENT_MS = 30_000;
 const DOG_RESTING_MS = 20 * 60 * 1_000;
 export const DOG_SENSOR_ROOMS = {
   dining: 'dining',
   dining2: 'dining',
-  front_door: 'entry',
+  front_door: 'living',
   backyard: null,
-  stairs: 'stairs1',
   hallway_1: 'hallway',
   hallway_2: 'hallway',
-  littles_room: 'kids-1',
-  kids_room_1: 'kids-1',
-  kids_room_2: 'kids-2',
+  lizzies_room: 'lizzies-room',
+  guest_room: 'guest-room',
   kitchen: 'kitchen',
-  playroom: 'playroom',
-  study: 'study',
+  family_room: 'family-room',
+  dads_office: 'dads-office',
 } as const satisfies Record<string, string | null>;
 const PANEL_ACTOR = {
   kind: 'agent',
@@ -575,11 +574,15 @@ function restoreMap(db: DB, files: readonly ExportFile[]): void {
   }).immediate();
 }
 
+const dogsEnabled = (): boolean =>
+  process.env.BURROW_MAP_DOGS === '1' || process.env.BURROW_MAP_DOGS === 'true';
+
 function dogPresence(
   db: DB,
   client: HomeAssistantClient | undefined,
   at: Date,
-): { room: string; at: string | null; mode: 'awake' | 'resting' | 'den' } {
+): { room: string; at: string | null; mode: 'awake' | 'resting' | 'den' } | null {
+  if (!dogsEnabled()) return null;
   const seenAt = at.toISOString();
   const activeRooms = new Set(
     Object.entries(DOG_SENSOR_ROOMS).flatMap(([camera, room]) =>
@@ -1108,6 +1111,14 @@ async function toggle(
   return mapCommandResult(row, result);
 }
 
+const MEDIA_REQUIRED_FEATURE = {
+  play: 16384,
+  pause: 1,
+  next: 32,
+  volume_up: 4,
+  volume_down: 4,
+} as const;
+
 async function media(
   db: DB,
   actor: string,
@@ -1132,6 +1143,19 @@ async function media(
   const targets = rawMembers === undefined ? [row.entity_id] : sonosMembers(current);
   if (!targets) throw badRequest('that speaker group is not available');
   authorizeDeviceCommand(db, ownership, targets);
+  const supported = current?.attributes.supported_features;
+  const requiredBit = MEDIA_REQUIRED_FEATURE[action];
+  if (
+    typeof supported === 'number'
+    && Number.isFinite(supported)
+    && (supported & requiredBit) === 0
+  ) {
+    return {
+      ok: false,
+      reason: 'not_allowed',
+      message: 'That command is not available.',
+    };
+  }
   let result: HACommandResult;
   if (action === 'play' || action === 'pause') {
     result = await ha.callService(
@@ -1428,7 +1452,8 @@ async function refreshMapping(db: DB): Promise<MapRefreshReport> {
   const states = client.getStates();
   if (!states.length) throw badRequest('the house has nothing to report');
 
-  const seeded = seedMapEntities(db, states, mapSeedAreas());
+  const areas = isMapDemo() ? mapSeedAreas() : await liveMapSeedAreas();
+  const seeded = seedMapEntities(db, states, areas);
   const byId = new Map(states.map((state) => [state.entity_id, state]));
   const rows = db
     .query<{ entity_id: string; display_name: string; named_by: string | null }, []>(

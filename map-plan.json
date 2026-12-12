@@ -1,0 +1,1396 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 1067,
+    "height": 1067,
+    "scale": 40,
+    "minX": -13.35,
+    "minZ": -13.35
+  },
+  "rooms": [
+    {
+      "id": "dads-room",
+      "label": "Dad's Room",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 60,
+          "y": 140
+        },
+        {
+          "x": 310,
+          "y": 140
+        },
+        {
+          "x": 310,
+          "y": 390
+        },
+        {
+          "x": 60,
+          "y": 390
+        }
+      ],
+      "center": {
+        "x": 185,
+        "y": 265
+      },
+      "crop": {
+        "x": 60,
+        "y": 140,
+        "w": 250,
+        "h": 250
+      }
+    },
+    {
+      "id": "trader-jons",
+      "label": "Trader Jon's",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 310,
+          "y": 140
+        },
+        {
+          "x": 610,
+          "y": 140
+        },
+        {
+          "x": 610,
+          "y": 390
+        },
+        {
+          "x": 310,
+          "y": 390
+        }
+      ],
+      "center": {
+        "x": 460,
+        "y": 265
+      },
+      "crop": {
+        "x": 310,
+        "y": 140,
+        "w": 300,
+        "h": 250
+      }
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 610,
+          "y": 140
+        },
+        {
+          "x": 760,
+          "y": 140
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 610,
+          "y": 600
+        }
+      ],
+      "center": {
+        "x": 685,
+        "y": 370
+      },
+      "crop": {
+        "x": 610,
+        "y": 140,
+        "w": 150,
+        "h": 460
+      }
+    },
+    {
+      "id": "garage",
+      "label": "Garage",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 760,
+          "y": 140
+        },
+        {
+          "x": 910,
+          "y": 140
+        },
+        {
+          "x": 910,
+          "y": 580
+        },
+        {
+          "x": 760,
+          "y": 580
+        }
+      ],
+      "center": {
+        "x": 835,
+        "y": 360
+      },
+      "crop": {
+        "x": 760,
+        "y": 140,
+        "w": 150,
+        "h": 440
+      }
+    },
+    {
+      "id": "dads-office",
+      "label": "Dad's Office",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 935,
+          "y": 330
+        },
+        {
+          "x": 1015,
+          "y": 330
+        },
+        {
+          "x": 1015,
+          "y": 470
+        },
+        {
+          "x": 935,
+          "y": 470
+        }
+      ],
+      "center": {
+        "x": 975,
+        "y": 400
+      },
+      "crop": {
+        "x": 935,
+        "y": 330,
+        "w": 80,
+        "h": 140
+      }
+    },
+    {
+      "id": "dads-bath",
+      "label": "Dad's Bathroom",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 60,
+          "y": 390
+        },
+        {
+          "x": 160,
+          "y": 390
+        },
+        {
+          "x": 160,
+          "y": 515
+        },
+        {
+          "x": 60,
+          "y": 515
+        }
+      ],
+      "center": {
+        "x": 110,
+        "y": 452
+      },
+      "crop": {
+        "x": 60,
+        "y": 390,
+        "w": 100,
+        "h": 125
+      }
+    },
+    {
+      "id": "dads-closet",
+      "label": "Dad's Closet",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 220,
+          "y": 390
+        },
+        {
+          "x": 310,
+          "y": 390
+        },
+        {
+          "x": 310,
+          "y": 600
+        },
+        {
+          "x": 220,
+          "y": 600
+        }
+      ],
+      "center": {
+        "x": 265,
+        "y": 495
+      },
+      "crop": {
+        "x": 220,
+        "y": 390,
+        "w": 90,
+        "h": 210
+      }
+    },
+    {
+      "id": "family-room",
+      "label": "Family Room",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 310,
+          "y": 390
+        },
+        {
+          "x": 610,
+          "y": 390
+        },
+        {
+          "x": 610,
+          "y": 600
+        },
+        {
+          "x": 310,
+          "y": 600
+        }
+      ],
+      "center": {
+        "x": 460,
+        "y": 495
+      },
+      "crop": {
+        "x": 310,
+        "y": 390,
+        "w": 300,
+        "h": 210
+      }
+    },
+    {
+      "id": "hallway",
+      "label": "Hallway",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 160,
+          "y": 390
+        },
+        {
+          "x": 220,
+          "y": 390
+        },
+        {
+          "x": 220,
+          "y": 600
+        },
+        {
+          "x": 510,
+          "y": 600
+        },
+        {
+          "x": 510,
+          "y": 660
+        },
+        {
+          "x": 160,
+          "y": 660
+        }
+      ],
+      "center": {
+        "x": 200,
+        "y": 630
+      },
+      "crop": {
+        "x": 160,
+        "y": 390,
+        "w": 350,
+        "h": 270
+      }
+    },
+    {
+      "id": "bathroom",
+      "label": "Bathroom",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 60,
+          "y": 515
+        },
+        {
+          "x": 160,
+          "y": 515
+        },
+        {
+          "x": 160,
+          "y": 660
+        },
+        {
+          "x": 60,
+          "y": 660
+        }
+      ],
+      "center": {
+        "x": 110,
+        "y": 588
+      },
+      "crop": {
+        "x": 60,
+        "y": 515,
+        "w": 100,
+        "h": 145
+      }
+    },
+    {
+      "id": "guest-room",
+      "label": "Guest Room",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 60,
+          "y": 660
+        },
+        {
+          "x": 290,
+          "y": 660
+        },
+        {
+          "x": 290,
+          "y": 920
+        },
+        {
+          "x": 60,
+          "y": 920
+        }
+      ],
+      "center": {
+        "x": 175,
+        "y": 790
+      },
+      "crop": {
+        "x": 60,
+        "y": 660,
+        "w": 230,
+        "h": 260
+      }
+    },
+    {
+      "id": "lizzies-room",
+      "label": "Lizzie's Room",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 290,
+          "y": 660
+        },
+        {
+          "x": 510,
+          "y": 660
+        },
+        {
+          "x": 510,
+          "y": 920
+        },
+        {
+          "x": 290,
+          "y": 920
+        }
+      ],
+      "center": {
+        "x": 400,
+        "y": 790
+      },
+      "crop": {
+        "x": 290,
+        "y": 660,
+        "w": 220,
+        "h": 260
+      }
+    },
+    {
+      "id": "living",
+      "label": "Living Room",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 510,
+          "y": 600
+        },
+        {
+          "x": 635,
+          "y": 600
+        },
+        {
+          "x": 635,
+          "y": 810
+        },
+        {
+          "x": 510,
+          "y": 810
+        }
+      ],
+      "center": {
+        "x": 572,
+        "y": 705
+      },
+      "crop": {
+        "x": 510,
+        "y": 600,
+        "w": 125,
+        "h": 210
+      }
+    },
+    {
+      "id": "dining",
+      "label": "Dining Room",
+      "floor": 1,
+      "polygon": [
+        {
+          "x": 635,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 810
+        },
+        {
+          "x": 635,
+          "y": 810
+        }
+      ],
+      "center": {
+        "x": 698,
+        "y": 705
+      },
+      "crop": {
+        "x": 635,
+        "y": 600,
+        "w": 125,
+        "h": 210
+      }
+    }
+  ],
+  "walls": [
+    {
+      "id": "f1-north",
+      "x1": 60,
+      "y1": 140,
+      "x2": 910,
+      "y2": 140
+    },
+    {
+      "id": "f1-west",
+      "x1": 60,
+      "y1": 140,
+      "x2": 60,
+      "y2": 920
+    },
+    {
+      "id": "f1-south-bedrooms",
+      "x1": 60,
+      "y1": 920,
+      "x2": 510,
+      "y2": 920
+    },
+    {
+      "id": "f1-living-west-a",
+      "x1": 510,
+      "y1": 660,
+      "x2": 510,
+      "y2": 915
+    },
+    {
+      "id": "f1-living-west-b",
+      "x1": 510,
+      "y1": 800,
+      "x2": 510,
+      "y2": 810
+    },
+    {
+      "id": "f1-south-living-dining",
+      "x1": 555,
+      "y1": 810,
+      "x2": 760,
+      "y2": 810
+    },
+    {
+      "id": "f1-east-dining",
+      "x1": 760,
+      "y1": 580,
+      "x2": 760,
+      "y2": 810
+    },
+    {
+      "id": "f1-south-garage",
+      "x1": 760,
+      "y1": 580,
+      "x2": 910,
+      "y2": 580
+    },
+    {
+      "id": "f1-east-garage",
+      "x1": 910,
+      "y1": 140,
+      "x2": 910,
+      "y2": 580
+    },
+    {
+      "id": "f1-dads-office-1",
+      "x1": 935,
+      "y1": 330,
+      "x2": 1015,
+      "y2": 330
+    },
+    {
+      "id": "f1-dads-office-2",
+      "x1": 1015,
+      "y1": 370,
+      "x2": 1015,
+      "y2": 470
+    },
+    {
+      "id": "f1-dads-office-3",
+      "x1": 1015,
+      "y1": 470,
+      "x2": 935,
+      "y2": 470
+    },
+    {
+      "id": "f1-dads-office-4",
+      "x1": 935,
+      "y1": 470,
+      "x2": 935,
+      "y2": 330
+    },
+    {
+      "id": "f1-dads-room-east",
+      "x1": 310,
+      "y1": 140,
+      "x2": 310,
+      "y2": 390
+    },
+    {
+      "id": "f1-trader-east-a",
+      "x1": 610,
+      "y1": 140,
+      "x2": 610,
+      "y2": 290
+    },
+    {
+      "id": "f1-trader-east-b",
+      "x1": 610,
+      "y1": 330,
+      "x2": 610,
+      "y2": 390
+    },
+    {
+      "id": "f1-garage-west-a",
+      "x1": 760,
+      "y1": 140,
+      "x2": 760,
+      "y2": 340
+    },
+    {
+      "id": "f1-garage-west-b",
+      "x1": 760,
+      "y1": 385,
+      "x2": 760,
+      "y2": 580
+    },
+    {
+      "id": "f1-dads-bath-north",
+      "x1": 60,
+      "y1": 390,
+      "x2": 160,
+      "y2": 390
+    },
+    {
+      "id": "f1-closet-north-a",
+      "x1": 220,
+      "y1": 390,
+      "x2": 245,
+      "y2": 390
+    },
+    {
+      "id": "f1-closet-north-b",
+      "x1": 285,
+      "y1": 390,
+      "x2": 610,
+      "y2": 390
+    },
+    {
+      "id": "f1-dads-bath-east-a",
+      "x1": 160,
+      "y1": 390,
+      "x2": 160,
+      "y2": 435
+    },
+    {
+      "id": "f1-dads-bath-east-b",
+      "x1": 160,
+      "y1": 470,
+      "x2": 160,
+      "y2": 515
+    },
+    {
+      "id": "f1-bath-divider",
+      "x1": 60,
+      "y1": 515,
+      "x2": 160,
+      "y2": 515
+    },
+    {
+      "id": "f1-bath-east-a",
+      "x1": 160,
+      "y1": 515,
+      "x2": 160,
+      "y2": 610
+    },
+    {
+      "id": "f1-bath-east-b",
+      "x1": 160,
+      "y1": 650,
+      "x2": 160,
+      "y2": 660
+    },
+    {
+      "id": "f1-closet-west",
+      "x1": 220,
+      "y1": 390,
+      "x2": 220,
+      "y2": 600
+    },
+    {
+      "id": "f1-closet-east",
+      "x1": 310,
+      "y1": 390,
+      "x2": 310,
+      "y2": 600
+    },
+    {
+      "id": "f1-family-east-a",
+      "x1": 610,
+      "y1": 390,
+      "x2": 610,
+      "y2": 475
+    },
+    {
+      "id": "f1-family-east-b",
+      "x1": 610,
+      "y1": 555,
+      "x2": 610,
+      "y2": 600
+    },
+    {
+      "id": "f1-family-south-a",
+      "x1": 220,
+      "y1": 600,
+      "x2": 400,
+      "y2": 600
+    },
+    {
+      "id": "f1-family-south-b",
+      "x1": 500,
+      "y1": 600,
+      "x2": 610,
+      "y2": 600
+    },
+    {
+      "id": "f1-guest-north-a",
+      "x1": 60,
+      "y1": 660,
+      "x2": 235,
+      "y2": 660
+    },
+    {
+      "id": "f1-guest-north-b",
+      "x1": 275,
+      "y1": 660,
+      "x2": 305,
+      "y2": 660
+    },
+    {
+      "id": "f1-lizzies-north-b",
+      "x1": 345,
+      "y1": 660,
+      "x2": 510,
+      "y2": 660
+    },
+    {
+      "id": "f1-guest-lizzies-divider",
+      "x1": 290,
+      "y1": 660,
+      "x2": 290,
+      "y2": 920
+    }
+  ],
+  "doors": [
+    {
+      "id": "trader_jons_door",
+      "hx": 610,
+      "hy": 290,
+      "lx": 570,
+      "ly": 290,
+      "sx": 610,
+      "sy": 330,
+      "sweep": 1
+    },
+    {
+      "id": "garage_doorway",
+      "hx": 760,
+      "hy": 340,
+      "lx": 715,
+      "ly": 340,
+      "sx": 760,
+      "sy": 385,
+      "sweep": 1
+    },
+    {
+      "id": "dads_closet_door",
+      "hx": 245,
+      "hy": 390,
+      "lx": 245,
+      "ly": 430,
+      "sx": 285,
+      "sy": 390,
+      "sweep": 1
+    },
+    {
+      "id": "guest_room_door",
+      "hx": 275,
+      "hy": 660,
+      "lx": 275,
+      "ly": 700,
+      "sx": 235,
+      "sy": 660,
+      "sweep": 0
+    },
+    {
+      "id": "lizzies_room_door",
+      "hx": 305,
+      "hy": 660,
+      "lx": 305,
+      "ly": 700,
+      "sx": 345,
+      "sy": 660,
+      "sweep": 1
+    },
+    {
+      "id": "front_door",
+      "hx": 515,
+      "hy": 810,
+      "lx": 515,
+      "ly": 850,
+      "sx": 555,
+      "sy": 810,
+      "sweep": 1
+    },
+    {
+      "id": "bathroom_door",
+      "hx": 160,
+      "hy": 650,
+      "lx": 120,
+      "ly": 650,
+      "sx": 160,
+      "sy": 610,
+      "sweep": 0
+    },
+    {
+      "id": "office_door",
+      "hx": 1015,
+      "hy": 370,
+      "lx": 1055,
+      "ly": 370,
+      "sx": 1015,
+      "sy": 330,
+      "sweep": 1
+    }
+  ],
+  "furniture": [
+    {
+      "tag": "rect",
+      "x": 85,
+      "y": 165,
+      "width": 95,
+      "height": 115,
+      "rx": 3,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 165
+    },
+    {
+      "tag": "rect",
+      "x": 92,
+      "y": 170,
+      "width": 38,
+      "height": 22,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 170
+    },
+    {
+      "tag": "rect",
+      "x": 135,
+      "y": 170,
+      "width": 38,
+      "height": 22,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 170
+    },
+    {
+      "tag": "path",
+      "d": "M85 205L180 205",
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 205
+    },
+    {
+      "tag": "rect",
+      "x": 65,
+      "y": 168,
+      "width": 16,
+      "height": 22,
+      "rx": 1,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 168
+    },
+    {
+      "tag": "rect",
+      "x": 184,
+      "y": 168,
+      "width": 16,
+      "height": 22,
+      "rx": 1,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 168
+    },
+    {
+      "tag": "rect",
+      "x": 330,
+      "y": 152,
+      "width": 110,
+      "height": 32,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 152
+    },
+    {
+      "tag": "circle",
+      "cx": 385,
+      "cy": 196,
+      "r": 10,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 186
+    },
+    {
+      "tag": "rect",
+      "x": 520,
+      "y": 152,
+      "width": 76,
+      "height": 26,
+      "rx": 1,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 152
+    },
+    {
+      "tag": "rect",
+      "x": 335,
+      "y": 315,
+      "width": 90,
+      "height": 45,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 315
+    },
+    {
+      "tag": "path",
+      "d": "M620 150L748 150L748 310L712 310L712 186L620 186Z",
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 150
+    },
+    {
+      "tag": "rect",
+      "x": 635,
+      "y": 156,
+      "width": 34,
+      "height": 24,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 156
+    },
+    {
+      "tag": "circle",
+      "cx": 652,
+      "cy": 168,
+      "r": 3,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 165
+    },
+    {
+      "tag": "rect",
+      "x": 716,
+      "y": 210,
+      "width": 28,
+      "height": 44,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 210
+    },
+    {
+      "tag": "circle",
+      "cx": 725,
+      "cy": 222,
+      "r": 5,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 217
+    },
+    {
+      "tag": "circle",
+      "cx": 737,
+      "cy": 222,
+      "r": 5,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 217
+    },
+    {
+      "tag": "circle",
+      "cx": 725,
+      "cy": 240,
+      "r": 5,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 235
+    },
+    {
+      "tag": "circle",
+      "cx": 737,
+      "cy": 240,
+      "r": 5,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 235
+    },
+    {
+      "tag": "rect",
+      "x": 620,
+      "y": 215,
+      "width": 34,
+      "height": 38,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 215
+    },
+    {
+      "tag": "rect",
+      "x": 778,
+      "y": 152,
+      "width": 114,
+      "height": 28,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 152
+    },
+    {
+      "tag": "rect",
+      "x": 795,
+      "y": 220,
+      "width": 84,
+      "height": 165,
+      "rx": 10,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 220
+    },
+    {
+      "tag": "rect",
+      "x": 805,
+      "y": 248,
+      "width": 64,
+      "height": 92,
+      "rx": 4,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 248
+    },
+    {
+      "tag": "rect",
+      "x": 68,
+      "y": 398,
+      "width": 50,
+      "height": 22,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 398
+    },
+    {
+      "tag": "ellipse",
+      "cx": 93,
+      "cy": 409,
+      "rx": 10,
+      "ry": 6,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 403
+    },
+    {
+      "tag": "rect",
+      "x": 68,
+      "y": 458,
+      "width": 36,
+      "height": 48,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 458
+    },
+    {
+      "tag": "ellipse",
+      "cx": 132,
+      "cy": 488,
+      "rx": 11,
+      "ry": 14,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 474
+    },
+    {
+      "tag": "path",
+      "d": "M232 410L232 585",
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 410
+    },
+    {
+      "tag": "path",
+      "d": "M298 410L298 585",
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 410
+    },
+    {
+      "tag": "rect",
+      "x": 355,
+      "y": 404,
+      "width": 140,
+      "height": 42,
+      "rx": 4,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 404
+    },
+    {
+      "tag": "rect",
+      "x": 385,
+      "y": 465,
+      "width": 80,
+      "height": 36,
+      "rx": 3,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 465
+    },
+    {
+      "tag": "rect",
+      "x": 375,
+      "y": 566,
+      "width": 110,
+      "height": 22,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 566
+    },
+    {
+      "tag": "rect",
+      "x": 68,
+      "y": 523,
+      "width": 38,
+      "height": 72,
+      "rx": 6,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 523
+    },
+    {
+      "tag": "rect",
+      "x": 74,
+      "y": 530,
+      "width": 26,
+      "height": 58,
+      "rx": 5,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 530
+    },
+    {
+      "tag": "rect",
+      "x": 68,
+      "y": 618,
+      "width": 44,
+      "height": 22,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 618
+    },
+    {
+      "tag": "ellipse",
+      "cx": 135,
+      "cy": 560,
+      "rx": 11,
+      "ry": 14,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 546
+    },
+    {
+      "tag": "rect",
+      "x": 115,
+      "y": 765,
+      "width": 105,
+      "height": 120,
+      "rx": 3,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 765
+    },
+    {
+      "tag": "rect",
+      "x": 122,
+      "y": 858,
+      "width": 40,
+      "height": 22,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 858
+    },
+    {
+      "tag": "rect",
+      "x": 172,
+      "y": 858,
+      "width": 40,
+      "height": 22,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 858
+    },
+    {
+      "tag": "rect",
+      "x": 85,
+      "y": 855,
+      "width": 22,
+      "height": 24,
+      "rx": 1,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 855
+    },
+    {
+      "tag": "rect",
+      "x": 315,
+      "y": 790,
+      "width": 76,
+      "height": 115,
+      "rx": 3,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 790
+    },
+    {
+      "tag": "rect",
+      "x": 323,
+      "y": 876,
+      "width": 60,
+      "height": 22,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 876
+    },
+    {
+      "tag": "rect",
+      "x": 398,
+      "y": 876,
+      "width": 22,
+      "height": 24,
+      "rx": 1,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 876
+    },
+    {
+      "tag": "rect",
+      "x": 442,
+      "y": 720,
+      "width": 52,
+      "height": 30,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 720
+    },
+    {
+      "tag": "rect",
+      "x": 528,
+      "y": 625,
+      "width": 85,
+      "height": 34,
+      "rx": 4,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 625
+    },
+    {
+      "tag": "rect",
+      "x": 548,
+      "y": 675,
+      "width": 46,
+      "height": 28,
+      "rx": 2,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 675
+    },
+    {
+      "tag": "rect",
+      "x": 662,
+      "y": 648,
+      "width": 70,
+      "height": 96,
+      "rx": 4,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 648
+    },
+    {
+      "tag": "circle",
+      "cx": 652,
+      "cy": 672,
+      "r": 8,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 664
+    },
+    {
+      "tag": "circle",
+      "cx": 652,
+      "cy": 720,
+      "r": 8,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 712
+    },
+    {
+      "tag": "circle",
+      "cx": 742,
+      "cy": 672,
+      "r": 8,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 664
+    },
+    {
+      "tag": "circle",
+      "cx": 742,
+      "cy": 720,
+      "r": 8,
+      "tone": "furniture",
+      "w": 1.25,
+      "at": 712
+    }
+  ],
+  "openings": [
+    {
+      "id": "front_door",
+      "kind": "door",
+      "x": -0.1,
+      "z": 6.9,
+      "w": 1.1,
+      "yaw": 90,
+      "wall": "f1-living-west"
+    },
+    {
+      "id": "garage_doorway",
+      "kind": "door",
+      "x": 5.65,
+      "z": -3.1,
+      "w": 1,
+      "yaw": 90,
+      "wall": "f1-garage-west"
+    },
+    {
+      "id": "trader_jons_door",
+      "kind": "door",
+      "x": 1.9,
+      "z": -5.6,
+      "w": 1,
+      "yaw": 90,
+      "wall": "f1-trader-east"
+    },
+    {
+      "id": "dads_closet_door",
+      "kind": "door",
+      "x": -6.725,
+      "z": -3.6,
+      "w": 0.9,
+      "yaw": 0,
+      "wall": "f1-closet-north"
+    },
+    {
+      "id": "bathroom_door",
+      "kind": "door",
+      "x": -9.35,
+      "z": 1.5,
+      "w": 0.9,
+      "yaw": 90,
+      "wall": "f1-bath-east"
+    },
+    {
+      "id": "guest_room_door",
+      "kind": "door",
+      "x": -7.1,
+      "z": 3.15,
+      "w": 0.9,
+      "yaw": 0,
+      "wall": "f1-guest-north"
+    },
+    {
+      "id": "lizzies_room_door",
+      "kind": "door",
+      "x": -5.1,
+      "z": 3.15,
+      "w": 0.9,
+      "yaw": 0,
+      "wall": "f1-lizzies-north"
+    }
+  ]
+}

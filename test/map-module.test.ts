@@ -115,18 +115,25 @@ afterAll(() => {
 });
 
 const EXPECTED_ROOMS = ([
-  ['kitchen', 'Kitchen', 1], ['living', 'Living Room', 1], ['dining', 'Dining Room', 1],
-  ['entry', 'Entry', 1], ['study', 'Study', 1], ['pantry', 'Pantry', 1],
-  ['guest-bath', 'Guest Bath', 1], ['porch', 'Front Porch', 1], ['garage', 'Garage', 1],
-  ['stairs1', 'Stairs', 1],
-  ['hallway', 'Upstairs Hall', 2], ['master', 'Primary Bedroom', 2], ['master-bath', 'Primary Bath', 2],
-  ['kids-1', 'Kids Room 1', 2], ['kids-2', 'Kids Room 2', 2], ['bath', 'Family Bath', 2],
-  ['laundry', 'Laundry', 2], ['playroom', 'Playroom', 2], ['stairs2', 'Stairs', 2],
+  ['dads-room', "Dad's Room", 1],
+  ['trader-jons', "Trader Jon's", 1],
+  ['kitchen', 'Kitchen', 1],
+  ['garage', 'Garage', 1],
+  ['dads-office', "Dad's Office", 1],
+  ['dads-bath', "Dad's Bathroom", 1],
+  ['dads-closet', "Dad's Closet", 1],
+  ['family-room', 'Family Room', 1],
+  ['hallway', 'Hallway', 1],
+  ['bathroom', 'Bathroom', 1],
+  ['guest-room', 'Guest Room', 1],
+  ['lizzies-room', "Lizzie's Room", 1],
+  ['living', 'Living Room', 1],
+  ['dining', 'Dining Room', 1],
 ] as const).map(([id, label, floor]) => ({ id, label, floor,
   cx: MAP_PLAN.rooms[id].center.x / MAP_PLAN.canvas.width * 100,
   cy: MAP_PLAN.rooms[id].center.y / MAP_PLAN.canvas.height * 100 }));
 
-const EXPECTED_FLOORS = [1, 2].map((floor) => ({
+const EXPECTED_FLOORS = [1].map((floor) => ({
   floor,
   rooms: EXPECTED_ROOMS.filter((room) => room.floor === floor).map(
     ({ floor: _floor, ...room }) => room,

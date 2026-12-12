@@ -1,112 +1,66 @@
 {
   "areas": {
+    "Dad's Room": [
+      "light.dads_room_main",
+      "light.dads_bedside_lamp",
+      "media_player.starter_primary_bedroom"
+    ],
+    "Trader Jon's": [
+      "light.trader_jons_main",
+      "switch.trader_jons_sign"
+    ],
     "Kitchen": [
       "light.kitchen_main",
       "light.kitchen_island",
       "media_player.starter_kitchen",
-      "camera.starter_kitchen",
-      "binary_sensor.starter_kitchen_motion",
-      "binary_sensor.kitchen_pet_occupancy",
       "sensor.kitchen_temperature"
-    ],
-    "Living Room": [
-      "light.living_room_main",
-      "light.living_room_lamp",
-      "media_player.starter_living",
-      "media_player.starter_living_tv",
-      "remote.starter_living_tv",
-      "binary_sensor.living_room_motion",
-      "sensor.living_room_temperature",
-      "scene.movie_time"
-    ],
-    "Dining Room": [
-      "light.dining_room_chandelier",
-      "light.starter_patio",
-      "media_player.starter_dining_room",
-      "camera.starter_dining",
-      "binary_sensor.back_door_opening"
-    ],
-    "Entry": [
-      "light.starter_entry",
-      "light.entry_pendant",
-      "camera.starter_entry",
-      "binary_sensor.front_door_opening"
-    ],
-    "Study": [
-      "light.study_desk_lamp",
-      "switch.study_fan"
-    ],
-    "Pantry": [
-      "light.starter_pantry_ceiling",
-      "binary_sensor.starter_pantry_motion",
-      "sensor.starter_pantry_temperature"
-    ],
-    "Guest Bathroom": [
-      "light.guest_bath_vanity",
-      "binary_sensor.starter_guest_bath_motion",
-      "sensor.starter_guest_bath_temperature"
-    ],
-    "Front Porch": [
-      "light.starter_porch",
-      "switch.porch_string_lights",
-      "camera.starter_porch"
     ],
     "Garage": [
       "light.starter_garage",
       "binary_sensor.garage_door_opening"
     ],
-    "Stairs": [
-      "light.starter_stairs_lower",
-      "camera.starter_stairs",
-      "binary_sensor.starter_stairs_occupancy"
+    "Dad's Office": [
+      "light.dads_office_overhead",
+      "light.dads_office_desk_lamp",
+      "switch.dads_office_fan"
     ],
-    "Upstairs Hall": [
-      "light.starter_hall_north",
-      "light.starter_hall_south",
-      "light.starter_stairs_upper",
-      "camera.starter_hallway"
+    "Dad's Bathroom": [
+      "light.dads_bath_vanity"
     ],
-    "Primary Bedroom": [
-      "light.primary_bedroom_main",
-      "light.primary_bed_north",
-      "light.primary_bed_south",
-      "media_player.starter_primary_bedroom",
-      "sensor.master_bedroom_temperature",
-      "script.goodnight_house"
+    "Dad's Closet": [
+      "light.dads_closet_ceiling"
     ],
-    "Primary Bath": [
-      "light.primary_bath_vanity",
-      "media_player.starter_primary_bath",
-      "binary_sensor.starter_primary_bath_motion",
-      "sensor.starter_primary_bath_temperature"
+    "Family Room": [
+      "light.family_room_main",
+      "media_player.starter_living_tv",
+      "remote.starter_living_tv"
     ],
-    "Kids Room 1": [
-      "light.kids_room_1_1",
-      "light.kids_room_1_2",
-      "media_player.starter_kids_1",
-      "camera.kids_room_1",
-      "sensor.kids_room_1_temperature"
+    "Hallway": [
+      "light.hallway_main"
     ],
-    "Kids Room 2": [
-      "light.kids_room_2_1",
-      "light.kids_room_2_2",
-      "media_player.starter_kids_2",
-      "sensor.kids_room_2_temperature"
+    "Bathroom": [
+      "light.bathroom_vanity"
     ],
-    "Family Bath": [
-      "light.family_bath_1",
-      "light.family_bath_2"
+    "Guest Room": [
+      "light.guest_room_main",
+      "light.guest_room_lamp"
     ],
-    "Laundry": [
-      "light.laundry_ceiling"
+    "Lizzie's Room": [
+      "light.lizzies_room_main",
+      "light.lizzies_reading_lamp",
+      "media_player.starter_kids_1"
     ],
-    "Playroom": [
-      "light.playroom_ceiling",
-      "switch.playroom_fan",
-      "media_player.starter_playroom",
-      "camera.playroom",
-      "binary_sensor.playroom_motion",
-      "sensor.playroom_temperature"
+    "Living Room": [
+      "light.living_room_main",
+      "light.living_room_lamp",
+      "media_player.starter_living",
+      "binary_sensor.front_door_opening",
+      "sensor.living_room_temperature",
+      "scene.movie_time"
+    ],
+    "Dining Room": [
+      "light.dining_room_chandelier",
+      "media_player.starter_dining_room"
     ]
   }
 }

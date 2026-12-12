@@ -18,6 +18,8 @@ import { ImmichError, immichConfig, listPeople, searchMetadataAll, timelineBucke
 import { assetPeople, rankImages, rankYear, storedItems, type PensieveStatus, type StoredItem, type StoredPerson } from './items.ts';
 import { sweepOrphans } from './cache.ts';
 import { isPensieveDemo } from '../../demo/index.ts';
+import { buildLocalTodayPayload, localPhotosDir } from './local.ts';
+import { buildGooglePhotosTodayPayload, googlePhotosAlbumUrl } from './google-photos.ts';
 
 const syncListeners: Array<(db: DB) => void> = [];
 
@@ -84,7 +86,7 @@ export function storedPeople(db: DB): { asOf: string; people: StoredPerson[] } |
 
 /** The contract's status in one place, so every surface answers the same. */
 export function statusOf(asOf: string | null, at: number): PensieveStatus {
-  if (!immichConfig() && !isPensieveDemo()) return 'not_connected';
+  if (!immichConfig() && !localPhotosDir() && !googlePhotosAlbumUrl() && !isPensieveDemo()) return 'not_connected';
   if (!asOf) return 'offline';
   const stamp = Date.parse(asOf);
   return Number.isNaN(stamp) || at - stamp > STALE_AFTER_MS ? 'stale' : 'ok';
@@ -233,8 +235,31 @@ export function syncPensieve(db: DB, at = Date.now()): Promise<SyncOutcome> {
   if (rt.flight) return rt.flight;
   const flight = (async (): Promise<SyncOutcome> => {
     const cfg = immichConfig();
-    if (!cfg) return { result: 'dormant' };
+    const localDir = localPhotosDir();
+    const gphotosUrl = googlePhotosAlbumUrl();
+    if (!cfg && !localDir && !gphotosUrl) return { result: 'dormant' };
     const day = dayOf(at, tz());
+    if (!cfg && localDir) {
+      const people: StoredPerson[] = [];
+      recordGood(db, 'people', null, people, at);
+      const payload = buildLocalTodayPayload(localDir, day);
+      recordGood(db, 'today', day, payload, at);
+      return { result: 'synced', day, years: payload.years.length, total: payload.total, people: 0 };
+    }
+    if (!cfg && gphotosUrl) {
+      try {
+        const people: StoredPerson[] = [];
+        recordGood(db, 'people', null, people, at);
+        const payload = await buildGooglePhotosTodayPayload(gphotosUrl, day);
+        recordGood(db, 'today', day, payload, at);
+        return { result: 'synced', day, years: payload.years.length, total: payload.total, people: 0 };
+      } catch (e) {
+        const message = e instanceof Error ? e.message : 'Pensieve could not read Google Photos album';
+        recordFailure(db, 'today', message, at);
+        return { result: 'failed', day, error: message };
+      }
+    }
+    if (!cfg) return { result: 'dormant' };
     let people: StoredPerson[] | null = null;
     let error: string | undefined;
     try {
@@ -280,8 +305,11 @@ function logOutcome(outcome: SyncOutcome): void {
  * finds the new date, so the set rolls within one poll (C13).
  */
 export function startPensieve(db: DB): void {
-  if (!immichConfig()) {
-    console.log('Pensieve is dormant: BURROW_IMMICH_URL and BURROW_IMMICH_KEY are not both set');
+  const cfg = immichConfig();
+  const localDir = localPhotosDir();
+  const gphotosUrl = googlePhotosAlbumUrl();
+  if (!cfg && !localDir && !gphotosUrl) {
+    console.log('Pensieve is dormant: BURROW_IMMICH_URL/KEY, BURROW_PHOTOS_DIR, and BURROW_GOOGLE_PHOTOS_ALBUM_URL are not set');
     return;
   }
   const rt = runtime(db);
@@ -306,7 +334,13 @@ export function startPensieve(db: DB): void {
   run();
   rt.timer = setInterval(run, pollMs());
   (rt.timer as unknown as { unref?: () => void }).unref?.();
-  console.log(`Pensieve is reading the house Immich every ${Math.round(pollMs() / 1000)}s`);
+  console.log(
+    cfg
+      ? `Pensieve is reading the house Immich every ${Math.round(pollMs() / 1000)}s`
+      : localDir
+        ? `Pensieve is reading local photos in ${localDir} every ${Math.round(pollMs() / 1000)}s`
+        : `Pensieve is reading Google Photos album every ${Math.round(pollMs() / 1000)}s`,
+  );
 }
 
 /** Tests only: stop the lane a test started. */

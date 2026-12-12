@@ -19,15 +19,15 @@ export function Corners() {
   );
 }
 
-export function Masthead({ title, sub, small }: { title?: ReactNode; sub?: string; small?: boolean }) {
+export function Masthead({ title, houseName = 'The Burrow', sub, small }: { title?: ReactNode; houseName?: string; sub?: string; small?: boolean }) {
   return (
     <div className="masthead">
       <p className="wordmark" style={small ? { fontSize: 15 } : undefined}>
-        {title ?? (
+        {title ?? (houseName === 'The Burrow' ? (
           <>
             The <span className="drop">Burrow</span>
           </>
-        )}
+        ) : houseName)}
       </p>
       {sub ? <p className="subline">{sub}</p> : null}
       <div className="rule" />

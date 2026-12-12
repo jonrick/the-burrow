@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Floorplan Editor — The Burrow</title>
+  <style>
+    :root {
+      --bg: #181d1a;
+      --panel: #222925;
+      --panel-2: #2a332e;
+      --border: #3a4640;
+      --ink: #2d2923;
+      --ink-muted: #625647;
+      --parchment: #f7f1e6;
+      --gold: #d6a954;
+      --accent: #e08a3c;
+      --text: #f3ede2;
+      --text-muted: #b0a99b;
+      --ok: #8fd1a6;
+      --danger: #d96b6b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .app {
+      display: grid;
+      grid-template-rows: 52px auto 1fr;
+      grid-template-columns: 1fr 330px;
+      height: 100vh;
+    }
+    header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    header h1 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 6px 0 0;
+      color: var(--gold);
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .subbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      min-height: 36px;
+      flex-wrap: wrap;
+    }
+    .subbar:empty { display: none; }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding-right: 8px;
+      border-right: 1px solid var(--border);
+    }
+    .tool-group:last-child { border-right: 0; margin-left: auto; padding-right: 0; }
+
+    button, label.btn, select {
+      background: #303a35;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      transition: background 0.1s ease, border-color 0.1s ease;
+    }
+    button:hover, label.btn:hover { background: #3c4842; }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
+    button.active {
+      background: var(--gold);
+      color: #1c1914;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    button.primary {
+      background: #477457;
+      border-color: #5e9471;
+      font-weight: 600;
+    }
+    button.primary:hover { background: #538665; }
+    button.danger {
+      background: #5c2b2b;
+      border-color: #823d3d;
+    }
+    button.danger:hover { background: #733535; }
+    button.icon-btn {
+      padding: 3px 7px;
+      font-size: 12px;
+      min-width: 28px;
+      text-align: center;
+    }
+    button.icon-btn.is-locked {
+      background: #594425;
+      border-color: #9e7a3d;
+      color: #f7d996;
+    }
+    button.icon-btn.is-hidden {
+      opacity: 0.5;
+    }
+    input[type="file"] { display: none; }
+
+    .stage-wrap {
+      position: relative;
+      display: flex;
+      padding: 20px;
+      overflow: auto;
+      background: #131715;
+    }
+    .stage-wrap.is-panning { cursor: grabbing !important; }
+    .stage-wrap.is-dragover::after {
+      content: "Drop map-plan.json to load";
+      position: fixed;
+      inset: 52px 330px 0 0;
+      background: rgba(24, 29, 26, 0.82);
+      border: 3px dashed var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gold);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .canvas-box {
+      position: relative;
+      margin: auto;
+      aspect-ratio: 1 / 1;
+      box-shadow: 0 16px 44px rgba(0,0,0,0.5);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--parchment);
+      flex: none;
+    }
+    svg#board {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    svg#board.tool-select { cursor: default; }
+
+    .empty-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      padding: 24px;
+    }
+    .empty-card {
+      pointer-events: auto;
+      background: rgba(247, 241, 230, 0.96);
+      color: var(--ink);
+      border: 2px solid #c9bba1;
+      border-radius: 12px;
+      padding: 22px 26px;
+      max-width: 390px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    }
+    .empty-card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .empty-card p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .empty-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hud-bottom {
+      position: fixed;
+      left: 14px;
+      bottom: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .pill {
+      background: rgba(26, 32, 29, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: var(--text-muted);
+    }
+
+    aside {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .layer-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 0;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .layer-row:last-child { border-bottom: 0; }
+    .layer-count {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      min-width: 24px;
+      text-align: right;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    .row label { color: var(--text-muted); flex: none; min-width: 54px; }
+    .row input[type="text"], .row input[type="number"] {
+      width: 100%;
+      background: #161b18;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-size: 12.5px;
+    }
+    .row input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+    .hint {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    code {
+      background: #141916;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #e7d9b9;
+    }
+    .status {
+      font-size: 12px;
+      color: var(--ok);
+      min-height: 16px;
+      margin-top: 6px;
+    }
+    .file-badge {
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Burrow Map Editor</h1>
+    <div class="tool-group">
+      <button type="button" data-tool="select" class="active" title="Select, drag, resize (V)">Select</button>
+      <button type="button" data-tool="wall" title="Click & drag to draw a wall (W)">+ Wall</button>
+      <button type="button" data-tool="door" title="Click to place a door (D)">+ Door</button>
+      <button type="button" data-tool="room" title="Click & drag to draw a room box (R)">+ Room</button>
+      <button type="button" data-tool="furniture" title="Click & drag to add furniture (F)">+ Furniture</button>
+    </div>
+    <div class="tool-group">
+      <button type="button" id="undoBtn" title="Undo (Ctrl+Z)">Undo</button>
+      <button type="button" id="redoBtn" title="Redo (Ctrl+Y)">Redo</button>
+      <button type="button" id="dupBtn" title="Duplicate selected (Ctrl+D)" disabled>Duplicate</button>
+    </div>
+    <div class="tool-group">
+      <button type="button" id="snapBtn" title="Cycle grid snap size">Snap: 5px</button>
+      <button type="button" id="orthoBtn" class="active" title="Lock walls to horizontal/vertical (hold Shift to override)">Ortho: ON</button>
+      <button type="button" id="gridBtn" class="active" title="Toggle grid lines">Grid</button>
+    </div>
+    <div class="tool-group">
+      <button type="button" id="zoomOutBtn" title="Zoom out (-)">-</button>
+      <button type="button" id="zoomResetBtn" title="Fit / 100% (0)">100%</button>
+      <button type="button" id="zoomInBtn" title="Zoom in (+)">+</button>
+    </div>
+    <div class="tool-group">
+      <span class="file-badge" id="fileNameBadge" title="Current plan">Blank slate</span>
+      <label class="btn" for="loadFile" title="Load a map-plan.json file">Load JSON</label>
+      <input id="loadFile" type="file" accept=".json,application/json" />
+      <button type="button" id="clearBtn" title="Clear canvas to blank slate">Clear</button>
+      <button type="button" id="exportBtn" class="primary" title="Download map-plan.json (Ctrl+S)">Export JSON</button>
+    </div>
+  </header>
+
+  <div class="subbar" id="subbar"></div>
+
+  <main class="stage-wrap" id="stageWrap">
+    <div class="canvas-box" id="canvasBox">
+      <svg id="board" class="tool-select" viewBox="0 0 1067 1067" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="empty-overlay" id="emptyOverlay">
+        <div class="empty-card">
+          <h2>Blank Floorplan Canvas</h2>
+          <p>Start by loading your existing <code>map-plan.json</code> (click below or drag &amp; drop the file anywhere), or pick a tool above to draw from scratch.</p>
+          <div class="empty-actions">
+            <label class="btn primary" for="loadFile" style="background:#477457;color:#fff;border-color:#5e9471;">Load JSON File</label>
+            <button type="button" id="startDrawBtn" style="background:#e9decb;color:#2d2923;border-color:#b9aa8f;">Start Drawing</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="hud-bottom">
+    <div class="pill" id="coords">x: 0, y: 0</div>
+    <div class="pill">Space+Drag: Pan • Ctrl+Wheel: Zoom • Arrows: Nudge</div>
+  </div>
+
+  <aside>
+    <div class="card">
+      <h2>
+        <span>Layers</span>
+        <span style="font-weight:400;font-size:10.5px;color:var(--text-muted);">Show / Lock</span>
+      </h2>
+      <div id="layersPanel"></div>
+    </div>
+
+    <div class="card" id="inspector">
+      <h2>Selection</h2>
+      <p class="hint">Click any unlocked item to edit, drag, or resize it. Lock layers above so you can see them without clicking them.</p>
+    </div>
+
+    <div class="card">
+      <h2>Apply to The Burrow</h2>
+      <p class="hint">
+        1. Click <strong>Export JSON</strong> (downloads <code>map-plan.json</code>).<br />
+        2. Run in <code>d:\github\the-burrow</code>:<br />
+        <code>bun tools/apply-map-plan.ts path\to\map-plan.json</code><br />
+        3. Run <code>bun run build</code> and refresh!
+      </p>
+      <div class="status" id="status"></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const BLANK_PLAN = () => ({
+    version: 1,
+    canvas: { width: 1067, height: 1067, scale: 40, minX: -13.35, minZ: -13.35 },
+    rooms: [],
+    walls: [],
+    doors: [],
+    furniture: [],
+    openings: [],
+  });
+
+  let plan = BLANK_PLAN();
+  let hideEmptyOverlay = false;
+  const undoStack = [];
+  const redoStack = [];
+  let tool = 'select';
+  let furnShape = 'rect'; // 'rect' | 'circle' | 'ellipse'
+  let defaultRectRx = 3;
+  let snapStep = 5;
+  let ortho = true;
+  let showGrid = true;
+  let zoom = 1;
+  let spaceDown = false;
+  let selection = null; // { kind: 'wall'|'door'|'room'|'furniture', index: number }
+  let drag = null;
+
+  const layers = {
+    rooms: { label: 'Rooms', visible: true, locked: false },
+    walls: { label: 'Walls', visible: true, locked: false },
+    doors: { label: 'Doors', visible: true, locked: false },
+    furniture: { label: 'Furniture', visible: true, locked: false },
+  };
+
+  const stageWrap = document.getElementById('stageWrap');
+  const canvasBox = document.getElementById('canvasBox');
+  const svg = document.getElementById('board');
+  const emptyOverlay = document.getElementById('emptyOverlay');
+  const subbar = document.getElementById('subbar');
+  const layersPanel = document.getElementById('layersPanel');
+  const inspectorEl = document.getElementById('inspector');
+  const coordsEl = document.getElementById('coords');
+  const statusEl = document.getElementById('status');
+  const zoomResetBtn = document.getElementById('zoomResetBtn');
+  const undoBtn = document.getElementById('undoBtn');
+  const redoBtn = document.getElementById('redoBtn');
+  const dupBtn = document.getElementById('dupBtn');
+  const fileNameBadge = document.getElementById('fileNameBadge');
+
+  function setStatus(msg) {
+    statusEl.textContent = msg;
+    if (msg) setTimeout(() => { if (statusEl.textContent === msg) statusEl.textContent = ''; }, 4500);
+  }
+
+  function isPlanEmpty() {
+    return plan.rooms.length === 0 && plan.walls.length === 0 && plan.doors.length === 0 && plan.furniture.length === 0;
+  }
+
+  function pushUndo() {
+    undoStack.push(JSON.stringify(plan));
+    if (undoStack.length > 100) undoStack.shift();
+    redoStack.length = 0;
+    updateHistoryButtons();
+  }
+
+  function updateHistoryButtons() {
+    undoBtn.disabled = undoStack.length === 0;
+    redoBtn.disabled = redoStack.length === 0;
+    dupBtn.disabled = !selection;
+  }
+
+  function snap(v) {
+    return snapStep ? Math.round(v / snapStep) * snapStep : Math.round(v);
+  }
+
+  function svgPoint(evt, useSnap = true) {
+    const rect = svg.getBoundingClientRect();
+    const rawX = ((evt.clientX - rect.left) / rect.width) * 1067;
+    const rawY = ((evt.clientY - rect.top) / rect.height) * 1067;
+    const x = useSnap ? snap(rawX) : Math.round(rawX);
+    const y = useSnap ? snap(rawY) : Math.round(rawY);
+    return { x: Math.max(0, Math.min(1067, x)), y: Math.max(0, Math.min(1067, y)) };
+  }
+
+  function applyZoom(nextZoom) {
+    zoom = Math.max(0.4, Math.min(4, Math.round(nextZoom * 100) / 100));
+    const base = Math.min(
+      Math.max(360, stageWrap.clientWidth - 44),
+      Math.max(360, stageWrap.clientHeight - 44),
+      1067,
+    );
+    const size = Math.round(base * zoom);
+    canvasBox.style.width = size + 'px';
+    canvasBox.style.height = size + 'px';
+    zoomResetBtn.textContent = Math.round(zoom * 100) + '%';
+  }
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function doorLength(d) {
+    return Math.max(10, Math.round(Math.hypot(d.lx - d.hx, d.ly - d.hy)));
+  }
+
+  function rotateDoor(d) {
+    const dx = d.lx - d.hx, dy = d.ly - d.hy;
+    const sx = d.sx - d.hx, sy = d.sy - d.hy;
+    d.lx = Math.round(d.hx - dy);
+    d.ly = Math.round(d.hy + dx);
+    d.sx = Math.round(d.hx - sy);
+    d.sy = Math.round(d.hy + sx);
+  }
+
+  function flipDoorSwing(d) {
+    const dx = d.lx - d.hx, dy = d.ly - d.hy;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len;
+    const sx = d.sx - d.hx, sy = d.sy - d.hy;
+    const dot = sx * ux + sy * uy;
+    d.sx = Math.round(d.hx + 2 * dot * ux - sx);
+    d.sy = Math.round(d.hy + 2 * dot * uy - sy);
+    d.sweep = d.sweep === 1 ? 0 : 1;
+  }
+
+  function swapDoorHinge(d) {
+    const oldHx = d.hx, oldHy = d.hy;
+    const vx = d.lx - d.hx, vy = d.ly - d.hy;
+    d.hx = d.sx;
+    d.hy = d.sy;
+    d.sx = oldHx;
+    d.sy = oldHy;
+    d.lx = Math.round(d.hx + vx);
+    d.ly = Math.round(d.hy + vy);
+    d.sweep = d.sweep === 1 ? 0 : 1;
+  }
+
+  function translatePathD(d, dx, dy) {
+    let idx = 0;
+    return d.replace(/-?\d+(?:\.\d+)?/g, (num) => {
+      const val = Number(num) + (idx % 2 === 0 ? dx : dy);
+      idx++;
+      return String(Math.round(val * 100) / 100);
+    });
+  }
+
+  function roomBounds(r) {
+    const xs = r.polygon.map((p) => p.x);
+    const ys = r.polygon.map((p) => p.y);
+    const minX = Math.min(...xs), maxX = Math.max(...xs);
+    const minY = Math.min(...ys), maxY = Math.max(...ys);
+    return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+  }
+
+  function renderSubbar() {
+    if (tool === 'furniture') {
+      subbar.innerHTML = `
+        <strong style="color:var(--gold)">Furniture Shape:</strong>
+        <button type="button" data-fshape="rect" class="${furnShape === 'rect' ? 'active' : ''}">Rectangle</button>
+        <button type="button" data-fshape="circle" class="${furnShape === 'circle' ? 'active' : ''}">Circle</button>
+        <button type="button" data-fshape="ellipse" class="${furnShape === 'ellipse' ? 'active' : ''}">Ellipse</button>
+        ${furnShape === 'rect' ? `
+          <span style="margin-left:8px;color:var(--text-muted)">Roundness:</span>
+          <input type="range" id="subRxRange" min="0" max="30" value="${defaultRectRx}" style="width:90px;accent-color:var(--gold)" />
+          <span id="subRxVal" style="min-width:30px">${defaultRectRx}px</span>
+        ` : ''}
+        <span style="margin-left:8px;color:var(--text-muted)">Presets:</span>
+        <button type="button" data-preset="bed">Bed</button>
+        <button type="button" data-preset="sofa">Sofa</button>
+        <button type="button" data-preset="table">Round Table</button>
+        <button type="button" data-preset="desk">Desk</button>
+        <button type="button" data-preset="toilet">Toilet</button>
+      `;
+      subbar.querySelectorAll('[data-fshape]').forEach((b) => {
+        b.addEventListener('click', () => { furnShape = b.dataset.fshape; renderSubbar(); });
+      });
+      const rxRange = subbar.querySelector('#subRxRange');
+      if (rxRange) {
+        rxRange.addEventListener('input', (e) => {
+          defaultRectRx = Number(e.target.value);
+          subbar.querySelector('#subRxVal').textContent = defaultRectRx + 'px';
+        });
+      }
+      subbar.querySelectorAll('[data-preset]').forEach((b) => {
+        b.addEventListener('click', () => addFurniturePreset(b.dataset.preset));
+      });
+    } else if (tool === 'wall') {
+      subbar.innerHTML = '<span style="color:var(--text-muted)">Click &amp; drag to draw a wall. Hold <code>Shift</code> to temporarily unlock angle from Ortho.</span>';
+    } else if (tool === 'door') {
+      subbar.innerHTML = '<span style="color:var(--text-muted)">Click anywhere on the plan to place a door, then Rotate / Flip Swing / Drag in Select mode.</span>';
+    } else if (tool === 'room') {
+      subbar.innerHTML = '<span style="color:var(--text-muted)">Click &amp; drag to draw a room boundary box. Edit its Label &amp; ID in the right panel.</span>';
+    } else {
+      subbar.innerHTML = '';
+    }
+  }
+
+  function addFurniturePreset(kind) {
+    if (layers.furniture.locked) {
+      layers.furniture.locked = false;
+      renderLayers();
+    }
+    pushUndo();
+    const cx = 530, cy = 530;
+    let item;
+    if (kind === 'bed') item = { tag: 'rect', x: cx - 45, y: cy - 55, width: 90, height: 110, rx: 4, tone: 'furniture', w: 1.25, at: cy - 55 };
+    else if (kind === 'sofa') item = { tag: 'rect', x: cx - 60, y: cy - 22, width: 120, height: 44, rx: 6, tone: 'furniture', w: 1.25, at: cy - 22 };
+    else if (kind === 'table') item = { tag: 'circle', cx, cy, r: 30, tone: 'furniture', w: 1.25, at: cy - 30 };
+    else if (kind === 'desk') item = { tag: 'rect', x: cx - 45, y: cy - 18, width: 90, height: 36, rx: 2, tone: 'furniture', w: 1.25, at: cy - 18 };
+    else item = { tag: 'ellipse', cx, cy, rx: 11, ry: 15, tone: 'furniture', w: 1.25, at: cy - 15 };
+    plan.furniture.push(item);
+    selection = { kind: 'furniture', index: plan.furniture.length - 1 };
+    tool = 'select';
+    updateToolButtons();
+    render();
+    renderInspector();
+    setStatus('Added ' + kind + ' preset near center (drag to place)');
+  }
+
+  function renderLayers() {
+    const counts = {
+      rooms: plan.rooms.length,
+      walls: plan.walls.length,
+      doors: plan.doors.length,
+      furniture: plan.furniture.length,
+    };
+    layersPanel.innerHTML = '';
+    for (const [key, cfg] of Object.entries(layers)) {
+      const row = document.createElement('div');
+      row.className = 'layer-row';
+      row.innerHTML = `
+        <span>${cfg.label}</span>
+        <span class="layer-count">${counts[key]}</span>
+        <button type="button" class="icon-btn ${cfg.visible ? '' : 'is-hidden'}" title="Toggle visibility">${cfg.visible ? '👁' : '🚫'}</button>
+        <button type="button" class="icon-btn ${cfg.locked ? 'is-locked' : ''}" title="${cfg.locked ? 'Unlock layer' : 'Lock layer (visible, unclickable)'}">${cfg.locked ? '🔒' : '🔓'}</button>
+      `;
+      const [visBtn, lockBtn] = row.querySelectorAll('button');
+      visBtn.addEventListener('click', () => {
+        cfg.visible = !cfg.visible;
+        if (!cfg.visible && selection?.kind === keyMapSingular(key)) {
+          selection = null;
+          renderInspector();
+        }
+        renderLayers();
+        render();
+      });
+      lockBtn.addEventListener('click', () => {
+        cfg.locked = !cfg.locked;
+        if (cfg.locked && selection?.kind === keyMapSingular(key)) {
+          selection = null;
+          renderInspector();
+        }
+        renderLayers();
+        render();
+      });
+      layersPanel.appendChild(row);
+    }
+  }
+
+  function keyMapSingular(layerKey) {
+    if (layerKey === 'rooms') return 'room';
+    if (layerKey === 'walls') return 'wall';
+    if (layerKey === 'doors') return 'door';
+    return 'furniture';
+  }
+
+  function render() {
+    emptyOverlay.style.display = (isPlanEmpty() && !hideEmptyOverlay) ? 'flex' : 'none';
+    svg.innerHTML = '';
+    el('rect', { x: 0, y: 0, width: 1067, height: 1067, fill: '#f7f1e6' }, svg);
+
+    if (showGrid) {
+      const gGrid = el('g', { stroke: '#e6decb', 'stroke-width': 0.7, style: 'pointer-events:none' }, svg);
+      for (let i = 50; i < 1067; i += 50) {
+        const major = i % 100 === 0;
+        el('line', { x1: i, y1: 0, x2: i, y2: 1067, stroke: major ? '#d8ccb4' : '#ebe3d3', 'stroke-width': major ? 1 : 0.6 }, gGrid);
+        el('line', { x1: 0, y1: i, x2: 1067, y2: i, stroke: major ? '#d8ccb4' : '#ebe3d3', 'stroke-width': major ? 1 : 0.6 }, gGrid);
+      }
+    }
+
+    if (layers.rooms.visible) {
+      const gRooms = el('g', { style: layers.rooms.locked ? 'pointer-events:none' : undefined }, svg);
+      plan.rooms.forEach((r, idx) => {
+        const sel = selection?.kind === 'room' && selection.index === idx;
+        const pts = r.polygon.map((p) => p.x + ',' + p.y).join(' ');
+        const poly = el('polygon', {
+          points: pts,
+          fill: sel ? 'rgba(214, 169, 84, 0.28)' : 'rgba(98, 86, 71, 0.06)',
+          stroke: sel ? '#c86a1c' : '#b8ad99',
+          'stroke-width': sel ? 2 : 1,
+          'stroke-dasharray': sel ? undefined : '4 3',
+          style: layers.rooms.locked ? 'pointer-events:none' : 'cursor:pointer',
+        }, gRooms);
+        poly.addEventListener('pointerdown', (e) => onItemDown(e, 'room', idx));
+
+        const txt = el('text', {
+          x: r.center.x,
+          y: r.center.y,
+          'text-anchor': 'middle',
+          'dominant-baseline': 'middle',
+          fill: sel ? '#7b4f08' : '#625647',
+          'font-size': 13,
+          'font-family': 'Georgia, serif',
+          style: 'pointer-events:none',
+        }, gRooms);
+        txt.textContent = r.label;
+
+        if (sel && !layers.rooms.locked) {
+          // Center label handle
+          const ch = el('circle', {
+            cx: r.center.x, cy: r.center.y + 14, r: 5,
+            fill: '#d6a954', stroke: '#2d2923', 'stroke-width': 1.5, style: 'cursor:move',
+          }, gRooms);
+          ch.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            pushUndo();
+            drag = { kind: 'room-center', index: idx };
+          });
+          // Corner resize handles for rectangular rooms
+          if (r.polygon.length === 4) {
+            const b = roomBounds(r);
+            const corners = [
+              { id: 'nw', x: b.x, y: b.y, cursor: 'nwse-resize' },
+              { id: 'ne', x: b.x + b.w, y: b.y, cursor: 'nesw-resize' },
+              { id: 'se', x: b.x + b.w, y: b.y + b.h, cursor: 'nwse-resize' },
+              { id: 'sw', x: b.x, y: b.y + b.h, cursor: 'nesw-resize' },
+            ];
+            for (const c of corners) {
+              const h = el('rect', {
+                x: c.x - 5, y: c.y - 5, width: 10, height: 10,
+                fill: '#fff', stroke: '#c86a1c', 'stroke-width': 2, style: 'cursor:' + c.cursor,
+              }, gRooms);
+              h.addEventListener('pointerdown', (e) => {
+                e.stopPropagation();
+                pushUndo();
+                drag = { kind: 'resize-room', index: idx, corner: c.id, orig: { ...b } };
+              });
+            }
+          }
+        }
+      });
+    }
+
+    if (layers.furniture.visible) {
+      const gFurn = el('g', { fill: 'none', style: layers.furniture.locked ? 'pointer-events:none' : undefined }, svg);
+      plan.furniture.forEach((f, idx) => {
+        const sel = selection?.kind === 'furniture' && selection.index === idx;
+        const attrs = {
+          stroke: sel ? '#c86a1c' : '#625647',
+          'stroke-width': sel ? 2.4 : 1.25,
+          opacity: sel ? 1 : 0.78,
+          fill: sel ? 'rgba(214, 169, 84, 0.14)' : 'transparent',
+          style: layers.furniture.locked ? 'pointer-events:none' : 'cursor:move',
+        };
+        let node;
+        if (f.tag === 'path') node = el('path', { ...attrs, d: f.d }, gFurn);
+        else if (f.tag === 'rect') node = el('rect', { ...attrs, x: f.x, y: f.y, width: f.width, height: f.height, rx: f.rx ?? 0 }, gFurn);
+        else if (f.tag === 'circle') node = el('circle', { ...attrs, cx: f.cx, cy: f.cy, r: f.r }, gFurn);
+        else node = el('ellipse', { ...attrs, cx: f.cx, cy: f.cy, rx: f.rx, ry: f.ry }, gFurn);
+        node.addEventListener('pointerdown', (e) => onItemDown(e, 'furniture', idx));
+
+        if (sel && !layers.furniture.locked) {
+          if (f.tag === 'rect') {
+            const h = el('rect', {
+              x: f.x + f.width - 5, y: f.y + f.height - 5, width: 10, height: 10,
+              fill: '#fff', stroke: '#c86a1c', 'stroke-width': 2, style: 'cursor:nwse-resize',
+            }, gFurn);
+            h.addEventListener('pointerdown', (e) => {
+              e.stopPropagation();
+              pushUndo();
+              drag = { kind: 'resize-furn-rect', index: idx };
+            });
+          } else if (f.tag === 'circle') {
+            const h = el('circle', {
+              cx: f.cx + f.r, cy: f.cy, r: 5.5,
+              fill: '#fff', stroke: '#c86a1c', 'stroke-width': 2, style: 'cursor:ew-resize',
+            }, gFurn);
+            h.addEventListener('pointerdown', (e) => {
+              e.stopPropagation();
+              pushUndo();
+              drag = { kind: 'resize-furn-circle', index: idx };
+            });
+          } else if (f.tag === 'ellipse') {
+            const hx = el('circle', {
+              cx: f.cx + f.rx, cy: f.cy, r: 5.5,
+              fill: '#fff', stroke: '#c86a1c', 'stroke-width': 2, style: 'cursor:ew-resize',
+            }, gFurn);
+            hx.addEventListener('pointerdown', (e) => {
+              e.stopPropagation();
+              pushUndo();
+              drag = { kind: 'resize-furn-ellipse', index: idx, axis: 'x' };
+            });
+            const hy = el('circle', {
+              cx: f.cx, cy: f.cy + f.ry, r: 5.5,
+              fill: '#fff', stroke: '#c86a1c', 'stroke-width': 2, style: 'cursor:ns-resize',
+            }, gFurn);
+            hy.addEventListener('pointerdown', (e) => {
+              e.stopPropagation();
+              pushUndo();
+              drag = { kind: 'resize-furn-ellipse', index: idx, axis: 'y' };
+            });
+          }
+        }
+      });
+    }
+
+    if (layers.walls.visible) {
+      const gWalls = el('g', { fill: 'none', 'stroke-linecap': 'square', style: layers.walls.locked ? 'pointer-events:none' : undefined }, svg);
+      plan.walls.forEach((w, idx) => {
+        const sel = selection?.kind === 'wall' && selection.index === idx;
+        const hit = el('line', {
+          x1: w.x1, y1: w.y1, x2: w.x2, y2: w.y2,
+          stroke: 'transparent', 'stroke-width': 14,
+          style: layers.walls.locked ? 'pointer-events:none' : 'cursor:pointer',
+        }, gWalls);
+        hit.addEventListener('pointerdown', (e) => onItemDown(e, 'wall', idx));
+        el('line', {
+          x1: w.x1, y1: w.y1, x2: w.x2, y2: w.y2,
+          stroke: sel ? '#c86a1c' : '#2d2923',
+          'stroke-width': sel ? 6.5 : 5,
+          style: 'pointer-events:none',
+        }, gWalls);
+        if (sel && !layers.walls.locked) {
+          for (const pt of ['1', '2']) {
+            const h = el('circle', {
+              cx: w['x' + pt], cy: w['y' + pt], r: 6,
+              fill: '#fff', stroke: '#c86a1c', 'stroke-width': 2.5, style: 'cursor:grab',
+            }, gWalls);
+            h.addEventListener('pointerdown', (e) => {
+              e.stopPropagation();
+              pushUndo();
+              drag = { kind: 'wall-end', index: idx, end: pt };
+            });
+          }
+        }
+      });
+    }
+
+    if (layers.doors.visible) {
+      const gDoors = el('g', { fill: 'none', style: layers.doors.locked ? 'pointer-events:none' : undefined }, svg);
+      plan.doors.forEach((d, idx) => {
+        const sel = selection?.kind === 'door' && selection.index === idx;
+        const r = doorLength(d);
+        const grp = el('g', { style: layers.doors.locked ? 'pointer-events:none' : 'cursor:grab' }, gDoors);
+        grp.addEventListener('pointerdown', (e) => onItemDown(e, 'door', idx));
+        el('circle', {
+          cx: (d.hx + d.sx) / 2, cy: (d.hy + d.sy) / 2, r: Math.max(18, r / 2),
+          fill: sel ? 'rgba(214, 169, 84, 0.26)' : 'transparent',
+        }, grp);
+        el('path', {
+          d: 'M' + d.hx + ' ' + d.hy + 'L' + d.lx + ' ' + d.ly,
+          stroke: sel ? '#c86a1c' : '#625647', 'stroke-width': sel ? 3 : 2.1,
+        }, grp);
+        el('path', {
+          d: 'M' + d.sx + ' ' + d.sy + 'A' + r + ' ' + r + ' 0 0 ' + d.sweep + ' ' + d.lx + ' ' + d.ly,
+          stroke: sel ? '#c86a1c' : '#625647', 'stroke-width': sel ? 1.5 : 1,
+        }, grp);
+        el('circle', { cx: d.hx, cy: d.hy, r: 2.5, fill: sel ? '#c86a1c' : '#625647' }, grp);
+      });
+    }
+
+    if (drag?.preview) {
+      const p = drag.preview;
+      if (drag.kind === 'draw-wall') {
+        el('line', { x1: p.x1, y1: p.y1, x2: p.x2, y2: p.y2, stroke: '#c86a1c', 'stroke-width': 5, 'stroke-dasharray': '6 4' }, svg);
+      } else if (drag.kind === 'draw-box') {
+        if (drag.boxKind === 'furniture' && furnShape === 'circle') {
+          el('circle', { cx: p.cx, cy: p.cy, r: p.r, fill: 'rgba(214,169,84,0.2)', stroke: '#c86a1c', 'stroke-width': 2, 'stroke-dasharray': '5 3' }, svg);
+        } else if (drag.boxKind === 'furniture' && furnShape === 'ellipse') {
+          el('ellipse', { cx: p.cx, cy: p.cy, rx: p.rx, ry: p.ry, fill: 'rgba(214,169,84,0.2)', stroke: '#c86a1c', 'stroke-width': 2, 'stroke-dasharray': '5 3' }, svg);
+        } else {
+          el('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: drag.boxKind === 'furniture' ? defaultRectRx : 0, fill: 'rgba(214,169,84,0.2)', stroke: '#c86a1c', 'stroke-width': 2, 'stroke-dasharray': '5 3' }, svg);
+        }
+      }
+    }
+    updateHistoryButtons();
+  }
+
+  function layerForKind(kind) {
+    if (kind === 'room') return layers.rooms;
+    if (kind === 'wall') return layers.walls;
+    if (kind === 'door') return layers.doors;
+    return layers.furniture;
+  }
+
+  function onItemDown(e, kind, index) {
+    if (spaceDown || e.button === 1) return;
+    if (tool !== 'select' || layerForKind(kind).locked) return;
+    e.stopPropagation();
+    selection = { kind, index };
+    const pt = svgPoint(e);
+    pushUndo();
+    if (kind === 'wall') {
+      drag = { kind: 'move-wall', index, start: pt, orig: { ...plan.walls[index] } };
+    } else if (kind === 'door') {
+      drag = { kind: 'move-door', index, start: pt, orig: { ...plan.doors[index] } };
+    } else if (kind === 'room') {
+      drag = { kind: 'move-room', index, start: pt, orig: structuredClone(plan.rooms[index]) };
+    } else if (kind === 'furniture') {
+      drag = { kind: 'move-furn', index, start: pt, orig: structuredClone(plan.furniture[index]) };
+    }
+    render();
+    renderInspector();
+  }
+
+  svg.addEventListener('pointerdown', (e) => {
+    if (spaceDown || e.button === 1) return;
+    const pt = svgPoint(e);
+    if (tool === 'select') {
+      selection = null;
+      render();
+      renderInspector();
+      return;
+    }
+    hideEmptyOverlay = true;
+    if (tool === 'wall') {
+      if (layers.walls.locked) { setStatus('Walls layer is locked'); return; }
+      drag = { kind: 'draw-wall', start: pt, preview: { x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y } };
+      render();
+    } else if (tool === 'door') {
+      if (layers.doors.locked) { setStatus('Doors layer is locked'); return; }
+      pushUndo();
+      const d = { id: 'door_' + (plan.doors.length + 1), hx: pt.x, hy: pt.y, lx: pt.x, ly: pt.y + 40, sx: pt.x + 40, sy: pt.y, sweep: 1 };
+      plan.doors.push(d);
+      selection = { kind: 'door', index: plan.doors.length - 1 };
+      tool = 'select';
+      updateToolButtons();
+      renderLayers();
+      render();
+      renderInspector();
+    } else if (tool === 'room' || tool === 'furniture') {
+      const targetLayer = tool === 'room' ? layers.rooms : layers.furniture;
+      if (targetLayer.locked) { setStatus(targetLayer.label + ' layer is locked'); return; }
+      drag = { kind: 'draw-box', boxKind: tool, start: pt, preview: { x: pt.x, y: pt.y, w: 0, h: 0, cx: pt.x, cy: pt.y, r: 0, rx: 0, ry: 0 } };
+      render();
+    }
+  });
+
+  stageWrap.addEventListener('pointerdown', (e) => {
+    if (spaceDown || e.button === 1) {
+      e.preventDefault();
+      stageWrap.classList.add('is-panning');
+      drag = { kind: 'pan', x: e.clientX, y: e.clientY, sl: stageWrap.scrollLeft, st: stageWrap.scrollTop };
+    }
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (drag?.kind === 'pan') {
+      stageWrap.scrollLeft = drag.sl - (e.clientX - drag.x);
+      stageWrap.scrollTop = drag.st - (e.clientY - drag.y);
+      return;
+    }
+    const pt = svgPoint(e);
+    coordsEl.textContent = 'x: ' + pt.x + ', y: ' + pt.y;
+    if (!drag) return;
+    if (drag.kind === 'draw-wall') {
+      let x2 = pt.x, y2 = pt.y;
+      if (ortho && !e.shiftKey) {
+        if (Math.abs(x2 - drag.start.x) >= Math.abs(y2 - drag.start.y)) y2 = drag.start.y;
+        else x2 = drag.start.x;
+      }
+      drag.preview = { x1: drag.start.x, y1: drag.start.y, x2, y2 };
+    } else if (drag.kind === 'draw-box') {
+      const x = Math.min(drag.start.x, pt.x);
+      const y = Math.min(drag.start.y, pt.y);
+      const w = Math.abs(pt.x - drag.start.x);
+      const h = Math.abs(pt.y - drag.start.y);
+      const r = Math.round(Math.hypot(pt.x - drag.start.x, pt.y - drag.start.y));
+      drag.preview = {
+        x, y, w, h,
+        cx: drag.start.x, cy: drag.start.y, r,
+        rx: Math.max(4, Math.round(w / 2)),
+        ry: Math.max(4, Math.round(h / 2)),
+      };
+      if (drag.boxKind === 'furniture' && furnShape === 'ellipse') {
+        drag.preview.cx = Math.round(x + w / 2);
+        drag.preview.cy = Math.round(y + h / 2);
+      }
+    } else if (drag.kind === 'wall-end') {
+      const w = plan.walls[drag.index];
+      w['x' + drag.end] = pt.x;
+      w['y' + drag.end] = pt.y;
+      renderInspector();
+    } else if (drag.kind === 'move-wall') {
+      const dx = pt.x - drag.start.x, dy = pt.y - drag.start.y;
+      const w = plan.walls[drag.index];
+      w.x1 = drag.orig.x1 + dx; w.y1 = drag.orig.y1 + dy;
+      w.x2 = drag.orig.x2 + dx; w.y2 = drag.orig.y2 + dy;
+      renderInspector();
+    } else if (drag.kind === 'move-door') {
+      const dx = pt.x - drag.start.x, dy = pt.y - drag.start.y;
+      const d = plan.doors[drag.index];
+      d.hx = drag.orig.hx + dx; d.hy = drag.orig.hy + dy;
+      d.lx = drag.orig.lx + dx; d.ly = drag.orig.ly + dy;
+      d.sx = drag.orig.sx + dx; d.sy = drag.orig.sy + dy;
+      renderInspector();
+    } else if (drag.kind === 'move-room') {
+      const dx = pt.x - drag.start.x, dy = pt.y - drag.start.y;
+      const r = plan.rooms[drag.index];
+      r.polygon = drag.orig.polygon.map((p) => ({ x: p.x + dx, y: p.y + dy }));
+      r.center = { x: drag.orig.center.x + dx, y: drag.orig.center.y + dy };
+      r.crop = { ...drag.orig.crop, x: drag.orig.crop.x + dx, y: drag.orig.crop.y + dy };
+      renderInspector();
+    } else if (drag.kind === 'room-center') {
+      const r = plan.rooms[drag.index];
+      r.center = { x: pt.x, y: pt.y };
+      renderInspector();
+    } else if (drag.kind === 'resize-room') {
+      const r = plan.rooms[drag.index];
+      const o = drag.orig;
+      let left = o.x, top = o.y, right = o.x + o.w, bottom = o.y + o.h;
+      if (drag.corner.includes('w')) left = Math.min(pt.x, right - 20);
+      if (drag.corner.includes('e')) right = Math.max(pt.x, left + 20);
+      if (drag.corner.includes('n')) top = Math.min(pt.y, bottom - 20);
+      if (drag.corner.includes('s')) bottom = Math.max(pt.y, top + 20);
+      r.polygon = [
+        { x: left, y: top }, { x: right, y: top },
+        { x: right, y: bottom }, { x: left, y: bottom },
+      ];
+      r.crop = { x: left, y: top, w: right - left, h: bottom - top };
+      r.center = { x: Math.round((left + right) / 2), y: Math.round((top + bottom) / 2) };
+      renderInspector();
+    } else if (drag.kind === 'move-furn') {
+      const dx = pt.x - drag.start.x, dy = pt.y - drag.start.y;
+      const f = plan.furniture[drag.index];
+      if (f.tag === 'rect') {
+        f.x = drag.orig.x + dx; f.y = drag.orig.y + dy; f.at = f.y;
+      } else if (f.tag === 'circle') {
+        f.cx = drag.orig.cx + dx; f.cy = drag.orig.cy + dy; f.at = f.cy - f.r;
+      } else if (f.tag === 'ellipse') {
+        f.cx = drag.orig.cx + dx; f.cy = drag.orig.cy + dy; f.at = f.cy - f.ry;
+      } else if (f.tag === 'path') {
+        f.d = translatePathD(drag.orig.d, dx, dy);
+        f.at = (drag.orig.at ?? 0) + dy;
+      }
+      renderInspector();
+    } else if (drag.kind === 'resize-furn-rect') {
+      const f = plan.furniture[drag.index];
+      f.width = Math.max(8, pt.x - f.x);
+      f.height = Math.max(8, pt.y - f.y);
+      renderInspector();
+    } else if (drag.kind === 'resize-furn-circle') {
+      const f = plan.furniture[drag.index];
+      f.r = Math.max(4, Math.round(Math.hypot(pt.x - f.cx, pt.y - f.cy)));
+      f.at = f.cy - f.r;
+      renderInspector();
+    } else if (drag.kind === 'resize-furn-ellipse') {
+      const f = plan.furniture[drag.index];
+      if (drag.axis === 'x') f.rx = Math.max(4, Math.abs(pt.x - f.cx));
+      else { f.ry = Math.max(4, Math.abs(pt.y - f.cy)); f.at = f.cy - f.ry; }
+      renderInspector();
+    }
+    render();
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!drag) return;
+    if (drag.kind === 'pan') {
+      stageWrap.classList.remove('is-panning');
+      drag = null;
+      return;
+    }
+    if (drag.kind === 'draw-wall') {
+      const p = drag.preview;
+      if (Math.hypot(p.x2 - p.x1, p.y2 - p.y1) >= 10) {
+        pushUndo();
+        plan.walls.push({ id: 'wall-' + (plan.walls.length + 1), ...p });
+        selection = { kind: 'wall', index: plan.walls.length - 1 };
+      }
+    } else if (drag.kind === 'draw-box') {
+      const p = drag.preview;
+      if (drag.boxKind === 'room') {
+        if (p.w >= 20 && p.h >= 20) {
+          pushUndo();
+          const n = plan.rooms.length + 1;
+          plan.rooms.push({
+            id: 'room-' + n,
+            label: 'Room ' + n,
+            floor: 1,
+            polygon: [
+              { x: p.x, y: p.y }, { x: p.x + p.w, y: p.y },
+              { x: p.x + p.w, y: p.y + p.h }, { x: p.x, y: p.y + p.h },
+            ],
+            center: { x: Math.round(p.x + p.w / 2), y: Math.round(p.y + p.h / 2) },
+            crop: { x: p.x, y: p.y, w: p.w, h: p.h },
+          });
+          selection = { kind: 'room', index: plan.rooms.length - 1 };
+          tool = 'select';
+          updateToolButtons();
+        }
+      } else if (drag.boxKind === 'furniture') {
+        let item = null;
+        if (furnShape === 'circle' && p.r >= 5) {
+          item = { tag: 'circle', cx: p.cx, cy: p.cy, r: p.r, tone: 'furniture', w: 1.25, at: p.cy - p.r };
+        } else if (furnShape === 'ellipse' && p.w >= 8 && p.h >= 8) {
+          item = { tag: 'ellipse', cx: p.cx, cy: p.cy, rx: p.rx, ry: p.ry, tone: 'furniture', w: 1.25, at: p.cy - p.ry };
+        } else if (furnShape === 'rect' && p.w >= 8 && p.h >= 8) {
+          item = { tag: 'rect', x: p.x, y: p.y, width: p.w, height: p.h, rx: defaultRectRx, tone: 'furniture', w: 1.25, at: p.y };
+        }
+        if (item) {
+          pushUndo();
+          plan.furniture.push(item);
+          selection = { kind: 'furniture', index: plan.furniture.length - 1 };
+          tool = 'select';
+          updateToolButtons();
+        }
+      }
+    }
+    drag = null;
+    renderLayers();
+    render();
+    renderInspector();
+  });
+
+  function deleteSelection() {
+    if (!selection) return;
+    pushUndo();
+    if (selection.kind === 'wall') plan.walls.splice(selection.index, 1);
+    else if (selection.kind === 'door') plan.doors.splice(selection.index, 1);
+    else if (selection.kind === 'room') plan.rooms.splice(selection.index, 1);
+    else if (selection.kind === 'furniture') plan.furniture.splice(selection.index, 1);
+    selection = null;
+    renderLayers();
+    render();
+    renderInspector();
+  }
+
+  function duplicateSelection() {
+    if (!selection) return;
+    pushUndo();
+    const { kind, index } = selection;
+    const offset = 15;
+    if (kind === 'wall') {
+      const w = structuredClone(plan.walls[index]);
+      w.id = w.id + '-copy';
+      w.x1 += offset; w.y1 += offset; w.x2 += offset; w.y2 += offset;
+      plan.walls.push(w);
+      selection = { kind: 'wall', index: plan.walls.length - 1 };
+    } else if (kind === 'door') {
+      const d = structuredClone(plan.doors[index]);
+      d.id = d.id + '_copy';
+      d.hx += offset; d.hy += offset; d.lx += offset; d.ly += offset; d.sx += offset; d.sy += offset;
+      plan.doors.push(d);
+      selection = { kind: 'door', index: plan.doors.length - 1 };
+    } else if (kind === 'furniture') {
+      const f = structuredClone(plan.furniture[index]);
+      if (f.tag === 'rect') { f.x += offset; f.y += offset; f.at = f.y; }
+      else if (f.tag === 'circle') { f.cx += offset; f.cy += offset; f.at = f.cy - f.r; }
+      else if (f.tag === 'ellipse') { f.cx += offset; f.cy += offset; f.at = f.cy - f.ry; }
+      else if (f.tag === 'path') { f.d = translatePathD(f.d, offset, offset); f.at = (f.at ?? 0) + offset; }
+      plan.furniture.push(f);
+      selection = { kind: 'furniture', index: plan.furniture.length - 1 };
+    } else if (kind === 'room') {
+      const r = structuredClone(plan.rooms[index]);
+      r.id = r.id + '-copy';
+      r.label = r.label + ' Copy';
+      r.polygon = r.polygon.map((p) => ({ x: p.x + offset, y: p.y + offset }));
+      r.center = { x: r.center.x + offset, y: r.center.y + offset };
+      r.crop = { ...r.crop, x: r.crop.x + offset, y: r.crop.y + offset };
+      plan.rooms.push(r);
+      selection = { kind: 'room', index: plan.rooms.length - 1 };
+    }
+    renderLayers();
+    render();
+    renderInspector();
+  }
+
+  function nudgeSelection(dx, dy) {
+    if (!selection) return;
+    const { kind, index } = selection;
+    if (layerForKind(kind).locked) return;
+    pushUndo();
+    if (kind === 'wall') {
+      const w = plan.walls[index];
+      w.x1 += dx; w.y1 += dy; w.x2 += dx; w.y2 += dy;
+    } else if (kind === 'door') {
+      const d = plan.doors[index];
+      d.hx += dx; d.hy += dy; d.lx += dx; d.ly += dy; d.sx += dx; d.sy += dy;
+    } else if (kind === 'room') {
+      const r = plan.rooms[index];
+      r.polygon = r.polygon.map((p) => ({ x: p.x + dx, y: p.y + dy }));
+      r.center = { x: r.center.x + dx, y: r.center.y + dy };
+      r.crop = { ...r.crop, x: r.crop.x + dx, y: r.crop.y + dy };
+    } else if (kind === 'furniture') {
+      const f = plan.furniture[index];
+      if (f.tag === 'rect') { f.x += dx; f.y += dy; f.at = f.y; }
+      else if (f.tag === 'circle') { f.cx += dx; f.cy += dy; f.at = f.cy - f.r; }
+      else if (f.tag === 'ellipse') { f.cx += dx; f.cy += dy; f.at = f.cy - f.ry; }
+      else if (f.tag === 'path') { f.d = translatePathD(f.d, dx, dy); f.at = (f.at ?? 0) + dy; }
+    }
+    render();
+    renderInspector();
+  }
+
+  function renderInspector() {
+    if (!selection) {
+      inspectorEl.innerHTML = '<h2>Selection</h2><p class="hint">Click any unlocked item to edit, drag, or resize it. Lock layers above so you can see them without clicking them.</p>';
+      return;
+    }
+    const { kind, index } = selection;
+    if (kind === 'door') {
+      const d = plan.doors[index];
+      const len = doorLength(d);
+      inspectorEl.innerHTML = `
+        <h2>Door</h2>
+        <div class="row"><label>ID</label><input type="text" id="fId" value="${d.id}" /></div>
+        <div class="row"><label>Width</label><input type="number" id="dWidth" value="${len}" min="15" max="120" /></div>
+        <div class="grid2" style="margin-bottom:6px;">
+          <button type="button" id="rotDoorBtn">Rotate 90°</button>
+          <button type="button" id="flipDoorBtn">Flip Swing</button>
+        </div>
+        <div class="grid3">
+          <button type="button" id="swapDoorBtn">Hinge</button>
+          <button type="button" id="dupSelBtn">Copy</button>
+          <button type="button" class="danger" id="delBtn">Delete</button>
+        </div>
+      `;
+      inspectorEl.querySelector('#fId').addEventListener('change', (e) => { pushUndo(); d.id = e.target.value; });
+      inspectorEl.querySelector('#dWidth').addEventListener('change', (e) => {
+        pushUndo();
+        const w = Math.max(15, Number(e.target.value) || 40);
+        const scale = w / doorLength(d);
+        d.lx = Math.round(d.hx + (d.lx - d.hx) * scale);
+        d.ly = Math.round(d.hy + (d.ly - d.hy) * scale);
+        d.sx = Math.round(d.hx + (d.sx - d.hx) * scale);
+        d.sy = Math.round(d.hy + (d.sy - d.hy) * scale);
+        render();
+      });
+      inspectorEl.querySelector('#rotDoorBtn').addEventListener('click', () => { pushUndo(); rotateDoor(d); render(); });
+      inspectorEl.querySelector('#flipDoorBtn').addEventListener('click', () => { pushUndo(); flipDoorSwing(d); render(); });
+      inspectorEl.querySelector('#swapDoorBtn').addEventListener('click', () => { pushUndo(); swapDoorHinge(d); render(); });
+      inspectorEl.querySelector('#dupSelBtn').addEventListener('click', duplicateSelection);
+      inspectorEl.querySelector('#delBtn').addEventListener('click', deleteSelection);
+    } else if (kind === 'wall') {
+      const w = plan.walls[index];
+      const len = Math.round(Math.hypot(w.x2 - w.x1, w.y2 - w.y1));
+      inspectorEl.innerHTML = `
+        <h2><span>Wall</span><span style="font-weight:400;color:var(--text-muted)">${len}px</span></h2>
+        <div class="row"><label>ID</label><input type="text" id="fId" value="${w.id}" /></div>
+        <div class="grid2" style="margin-bottom:8px;">
+          <div class="row"><label>x1</label><input type="number" id="wx1" value="${w.x1}" /></div>
+          <div class="row"><label>y1</label><input type="number" id="wy1" value="${w.y1}" /></div>
+          <div class="row"><label>x2</label><input type="number" id="wx2" value="${w.x2}" /></div>
+          <div class="row"><label>y2</label><input type="number" id="wy2" value="${w.y2}" /></div>
+        </div>
+        <div class="grid3">
+          <button type="button" id="splitWallBtn" title="Split wall in half">Split</button>
+          <button type="button" id="dupSelBtn">Copy</button>
+          <button type="button" class="danger" id="delBtn">Delete</button>
+        </div>
+      `;
+      inspectorEl.querySelector('#fId').addEventListener('change', (e) => { pushUndo(); w.id = e.target.value; });
+      for (const k of ['x1', 'y1', 'x2', 'y2']) {
+        inspectorEl.querySelector('#w' + k).addEventListener('change', (e) => {
+          pushUndo();
+          w[k] = Number(e.target.value) || 0;
+          render();
+        });
+      }
+      inspectorEl.querySelector('#splitWallBtn').addEventListener('click', () => {
+        pushUndo();
+        const mx = Math.round((w.x1 + w.x2) / 2);
+        const my = Math.round((w.y1 + w.y2) / 2);
+        const w2 = { id: w.id + '-b', x1: mx, y1: my, x2: w.x2, y2: w.y2 };
+        w.x2 = mx; w.y2 = my;
+        plan.walls.splice(index + 1, 0, w2);
+        renderLayers();
+        render();
+        renderInspector();
+      });
+      inspectorEl.querySelector('#dupSelBtn').addEventListener('click', duplicateSelection);
+      inspectorEl.querySelector('#delBtn').addEventListener('click', deleteSelection);
+    } else if (kind === 'room') {
+      const r = plan.rooms[index];
+      inspectorEl.innerHTML = `
+        <h2>Room</h2>
+        <div class="row"><label>Label</label><input type="text" id="rLabel" value="${r.label}" /></div>
+        <div class="row"><label>ID</label><input type="text" id="rId" value="${r.id}" /></div>
+        <div class="grid2" style="margin-bottom:8px;">
+          <div class="row"><label>cx</label><input type="number" id="rcx" value="${r.center.x}" /></div>
+          <div class="row"><label>cy</label><input type="number" id="rcy" value="${r.center.y}" /></div>
+        </div>
+        <div class="grid2">
+          <button type="button" id="dupSelBtn">Copy</button>
+          <button type="button" class="danger" id="delBtn">Delete</button>
+        </div>
+      `;
+      inspectorEl.querySelector('#rLabel').addEventListener('input', (e) => { r.label = e.target.value; render(); });
+      inspectorEl.querySelector('#rId').addEventListener('change', (e) => { pushUndo(); r.id = e.target.value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-'); });
+      inspectorEl.querySelector('#rcx').addEventListener('change', (e) => { pushUndo(); r.center.x = Number(e.target.value) || 0; render(); });
+      inspectorEl.querySelector('#rcy').addEventListener('change', (e) => { pushUndo(); r.center.y = Number(e.target.value) || 0; render(); });
+      inspectorEl.querySelector('#dupSelBtn').addEventListener('click', duplicateSelection);
+      inspectorEl.querySelector('#delBtn').addEventListener('click', deleteSelection);
+    } else if (kind === 'furniture') {
+      const f = plan.furniture[index];
+      if (f.tag === 'rect') {
+        const maxRx = Math.max(0, Math.floor(Math.min(f.width, f.height) / 2));
+        const rx = Math.min(maxRx, f.rx ?? 0);
+        inspectorEl.innerHTML = `
+          <h2>Furniture (Rectangle)</h2>
+          <div class="grid2" style="margin-bottom:6px;">
+            <div class="row"><label>x</label><input type="number" id="fx" value="${f.x}" /></div>
+            <div class="row"><label>y</label><input type="number" id="fy" value="${f.y}" /></div>
+            <div class="row"><label>W</label><input type="number" id="fw" value="${f.width}" min="4" /></div>
+            <div class="row"><label>H</label><input type="number" id="fh" value="${f.height}" min="4" /></div>
+          </div>
+          <div class="row">
+            <label>Round</label>
+            <input type="range" id="frxRange" min="0" max="${maxRx}" value="${rx}" />
+            <input type="number" id="frxNum" min="0" max="${maxRx}" value="${rx}" style="width:62px" />
+          </div>
+          <div class="grid3">
+            <button type="button" id="rotFurnBtn">Rotate 90°</button>
+            <button type="button" id="dupSelBtn">Copy</button>
+            <button type="button" class="danger" id="delBtn">Delete</button>
+          </div>
+        `;
+        for (const [elId, key] of [['#fx', 'x'], ['#fy', 'y'], ['#fw', 'width'], ['#fh', 'height']]) {
+          inspectorEl.querySelector(elId).addEventListener('change', (e) => {
+            pushUndo();
+            f[key] = Math.max(key === 'width' || key === 'height' ? 4 : 0, Number(e.target.value) || 0);
+            f.at = f.y;
+            render();
+            renderInspector();
+          });
+        }
+        const rxRange = inspectorEl.querySelector('#frxRange');
+        const rxNum = inspectorEl.querySelector('#frxNum');
+        rxRange.addEventListener('input', (e) => {
+          f.rx = Number(e.target.value);
+          rxNum.value = String(f.rx);
+          render();
+        });
+        rxNum.addEventListener('change', (e) => {
+          pushUndo();
+          f.rx = Math.max(0, Math.min(maxRx, Number(e.target.value) || 0));
+          rxRange.value = String(f.rx);
+          render();
+        });
+        inspectorEl.querySelector('#rotFurnBtn').addEventListener('click', () => {
+          pushUndo();
+          const cx = f.x + f.width / 2, cy = f.y + f.height / 2;
+          const nw = f.height, nh = f.width;
+          f.width = nw; f.height = nh;
+          f.x = Math.round(cx - nw / 2); f.y = Math.round(cy - nh / 2);
+          f.at = f.y;
+          render();
+          renderInspector();
+        });
+      } else if (f.tag === 'circle') {
+        inspectorEl.innerHTML = `
+          <h2>Furniture (Circle)</h2>
+          <div class="grid2" style="margin-bottom:6px;">
+            <div class="row"><label>cx</label><input type="number" id="fcx" value="${f.cx}" /></div>
+            <div class="row"><label>cy</label><input type="number" id="fcy" value="${f.cy}" /></div>
+          </div>
+          <div class="row">
+            <label>Radius</label>
+            <input type="range" id="frRange" min="4" max="150" value="${f.r}" />
+            <input type="number" id="frNum" min="4" max="200" value="${f.r}" style="width:62px" />
+          </div>
+          <div class="grid2">
+            <button type="button" id="dupSelBtn">Copy</button>
+            <button type="button" class="danger" id="delBtn">Delete</button>
+          </div>
+        `;
+        inspectorEl.querySelector('#fcx').addEventListener('change', (e) => { pushUndo(); f.cx = Number(e.target.value) || 0; render(); });
+        inspectorEl.querySelector('#fcy').addEventListener('change', (e) => { pushUndo(); f.cy = Number(e.target.value) || 0; f.at = f.cy - f.r; render(); });
+        const frRange = inspectorEl.querySelector('#frRange');
+        const frNum = inspectorEl.querySelector('#frNum');
+        frRange.addEventListener('input', (e) => { f.r = Number(e.target.value); f.at = f.cy - f.r; frNum.value = String(f.r); render(); });
+        frNum.addEventListener('change', (e) => { pushUndo(); f.r = Math.max(4, Number(e.target.value) || 4); f.at = f.cy - f.r; frRange.value = String(f.r); render(); });
+      } else if (f.tag === 'ellipse') {
+        inspectorEl.innerHTML = `
+          <h2>Furniture (Ellipse)</h2>
+          <div class="grid2" style="margin-bottom:6px;">
+            <div class="row"><label>cx</label><input type="number" id="fcx" value="${f.cx}" /></div>
+            <div class="row"><label>cy</label><input type="number" id="fcy" value="${f.cy}" /></div>
+            <div class="row"><label>rx</label><input type="number" id="frx" value="${f.rx}" min="4" /></div>
+            <div class="row"><label>ry</label><input type="number" id="fry" value="${f.ry}" min="4" /></div>
+          </div>
+          <div class="grid3">
+            <button type="button" id="rotFurnBtn">Rotate 90°</button>
+            <button type="button" id="dupSelBtn">Copy</button>
+            <button type="button" class="danger" id="delBtn">Delete</button>
+          </div>
+        `;
+        for (const [elId, key] of [['#fcx', 'cx'], ['#fcy', 'cy'], ['#frx', 'rx'], ['#fry', 'ry']]) {
+          inspectorEl.querySelector(elId).addEventListener('change', (e) => {
+            pushUndo();
+            f[key] = Math.max(key === 'rx' || key === 'ry' ? 4 : 0, Number(e.target.value) || 0);
+            f.at = f.cy - f.ry;
+            render();
+          });
+        }
+        inspectorEl.querySelector('#rotFurnBtn').addEventListener('click', () => {
+          pushUndo();
+          const t = f.rx; f.rx = f.ry; f.ry = t; f.at = f.cy - f.ry;
+          render();
+          renderInspector();
+        });
+      } else {
+        inspectorEl.innerHTML = `
+          <h2>Furniture (Path)</h2>
+          <p class="hint" style="margin-bottom:8px;">Drag on canvas or use Arrow keys to move.</p>
+          <div class="grid2">
+            <button type="button" id="dupSelBtn">Copy</button>
+            <button type="button" class="danger" id="delBtn">Delete</button>
+          </div>
+        `;
+      }
+      inspectorEl.querySelector('#dupSelBtn').addEventListener('click', duplicateSelection);
+      inspectorEl.querySelector('#delBtn').addEventListener('click', deleteSelection);
+    }
+  }
+
+  function updateToolButtons() {
+    document.querySelectorAll('[data-tool]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.tool === tool);
+    });
+    svg.classList.toggle('tool-select', tool === 'select');
+    renderSubbar();
+  }
+  document.querySelectorAll('[data-tool]').forEach((b) => {
+    b.addEventListener('click', () => {
+      tool = b.dataset.tool;
+      hideEmptyOverlay = true;
+      updateToolButtons();
+      render();
+    });
+  });
+
+  document.getElementById('startDrawBtn').addEventListener('click', () => {
+    hideEmptyOverlay = true;
+    tool = 'wall';
+    updateToolButtons();
+    render();
+  });
+
+  undoBtn.addEventListener('click', () => {
+    if (!undoStack.length) return;
+    redoStack.push(JSON.stringify(plan));
+    plan = JSON.parse(undoStack.pop());
+    selection = null;
+    renderLayers();
+    render();
+    renderInspector();
+  });
+  redoBtn.addEventListener('click', () => {
+    if (!redoStack.length) return;
+    undoStack.push(JSON.stringify(plan));
+    plan = JSON.parse(redoStack.pop());
+    selection = null;
+    renderLayers();
+    render();
+    renderInspector();
+  });
+  dupBtn.addEventListener('click', duplicateSelection);
+
+  const snapBtn = document.getElementById('snapBtn');
+  snapBtn.addEventListener('click', () => {
+    snapStep = snapStep === 5 ? 10 : snapStep === 10 ? 1 : snapStep === 1 ? 0 : 5;
+    snapBtn.textContent = 'Snap: ' + (snapStep ? snapStep + 'px' : 'OFF');
+  });
+
+  const orthoBtn = document.getElementById('orthoBtn');
+  orthoBtn.addEventListener('click', () => {
+    ortho = !ortho;
+    orthoBtn.classList.toggle('active', ortho);
+    orthoBtn.textContent = 'Ortho: ' + (ortho ? 'ON' : 'OFF');
+  });
+
+  const gridBtn = document.getElementById('gridBtn');
+  gridBtn.addEventListener('click', () => {
+    showGrid = !showGrid;
+    gridBtn.classList.toggle('active', showGrid);
+    render();
+  });
+
+  document.getElementById('zoomOutBtn').addEventListener('click', () => applyZoom(zoom - 0.25));
+  document.getElementById('zoomInBtn').addEventListener('click', () => applyZoom(zoom + 0.25));
+  zoomResetBtn.addEventListener('click', () => applyZoom(1));
+  stageWrap.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    applyZoom(zoom + (e.deltaY < 0 ? 0.15 : -0.15));
+  }, { passive: false });
+  window.addEventListener('resize', () => applyZoom(zoom));
+
+  async function loadJsonFile(file) {
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (!Array.isArray(parsed.rooms) || !Array.isArray(parsed.walls)) {
+        alert('Invalid map-plan JSON (expected rooms & walls arrays).');
+        return;
+      }
+      pushUndo();
+      plan = {
+        version: parsed.version ?? 1,
+        canvas: parsed.canvas ?? BLANK_PLAN().canvas,
+        rooms: parsed.rooms ?? [],
+        walls: parsed.walls ?? [],
+        doors: parsed.doors ?? [],
+        furniture: parsed.furniture ?? [],
+        openings: parsed.openings ?? [],
+      };
+      hideEmptyOverlay = true;
+      selection = null;
+      fileNameBadge.textContent = file.name;
+      fileNameBadge.title = file.name;
+      renderLayers();
+      render();
+      renderInspector();
+      setStatus('Loaded ' + file.name);
+    } catch (err) {
+      alert('Failed to read JSON: ' + err.message);
+    }
+  }
+
+  document.getElementById('loadFile').addEventListener('change', async (e) => {
+    await loadJsonFile(e.target.files?.[0]);
+    e.target.value = '';
+  });
+
+  // Drag & drop JSON anywhere on stage
+  stageWrap.addEventListener('dragover', (e) => { e.preventDefault(); stageWrap.classList.add('is-dragover'); });
+  stageWrap.addEventListener('dragleave', () => stageWrap.classList.remove('is-dragover'));
+  stageWrap.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    stageWrap.classList.remove('is-dragover');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) await loadJsonFile(file);
+  });
+
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    if (!isPlanEmpty() && !confirm('Clear the canvas back to a blank slate?')) return;
+    pushUndo();
+    plan = BLANK_PLAN();
+    hideEmptyOverlay = false;
+    selection = null;
+    fileNameBadge.textContent = 'Blank slate';
+    renderLayers();
+    render();
+    renderInspector();
+    setStatus('Canvas cleared');
+  });
+
+  function exportJson() {
+    if (plan.rooms.length === 0) {
+      setStatus('Note: exported with 0 rooms (add at least 1 room before applying).');
+    } else {
+      setStatus('Exported map-plan.json');
+    }
+    const blob = new Blob([JSON.stringify(plan, null, 2) + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'map-plan.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+  document.getElementById('exportBtn').addEventListener('click', exportJson);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && document.activeElement?.tagName !== 'INPUT') {
+      if (!spaceDown) { spaceDown = true; stageWrap.style.cursor = 'grab'; }
+      e.preventDefault();
+      return;
+    }
+    if (document.activeElement?.tagName === 'INPUT') return;
+
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault(); undoBtn.click();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+      e.preventDefault(); redoBtn.click();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+      e.preventDefault(); duplicateSelection();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault(); exportJson();
+    } else if ((e.key === 'Delete' || e.key === 'Backspace') && selection) {
+      e.preventDefault(); deleteSelection();
+    } else if (e.key === 'ArrowUp' && selection) { e.preventDefault(); nudgeSelection(0, e.shiftKey ? -10 : -1); }
+    else if (e.key === 'ArrowDown' && selection) { e.preventDefault(); nudgeSelection(0, e.shiftKey ? 10 : 1); }
+    else if (e.key === 'ArrowLeft' && selection) { e.preventDefault(); nudgeSelection(e.shiftKey ? -10 : -1, 0); }
+    else if (e.key === 'ArrowRight' && selection) { e.preventDefault(); nudgeSelection(e.shiftKey ? 10 : 1, 0); }
+    else if (e.key === 'Escape') { selection = null; tool = 'select'; updateToolButtons(); render(); renderInspector(); }
+    else if (e.key.toLowerCase() === 'v') { tool = 'select'; updateToolButtons(); }
+    else if (e.key.toLowerCase() === 'w') { tool = 'wall'; updateToolButtons(); }
+    else if (e.key.toLowerCase() === 'd') { tool = 'door'; updateToolButtons(); }
+    else if (e.key.toLowerCase() === 'r') { tool = 'room'; updateToolButtons(); }
+    else if (e.key.toLowerCase() === 'f') { tool = 'furniture'; updateToolButtons(); }
+    else if (e.key === '=' || e.key === '+') { e.preventDefault(); applyZoom(zoom + 0.25); }
+    else if (e.key === '-') { e.preventDefault(); applyZoom(zoom - 0.25); }
+    else if (e.key === '0') { e.preventDefault(); applyZoom(1); }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'Space') { spaceDown = false; stageWrap.style.cursor = ''; }
+  });
+
+  applyZoom(1);
+  renderLayers();
+  renderSubbar();
+  render();
+})();
+</script>
+</body>
+</html>

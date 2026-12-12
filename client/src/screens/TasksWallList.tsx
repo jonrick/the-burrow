@@ -38,6 +38,7 @@ export type TasksWallListProps = {
   today: TasksToday;
   /** Her Burrow Koin from the board; null or absent when she does not earn. */
   koin?: TasksKoinBoard | null;
+  coinName?: string;
   /** How many things in the shop she can get now, from her list's own read; null or absent when it did not say. */
   canGet?: number | null;
   saving: (item: TaskItem, step?: string) => boolean;
@@ -149,7 +150,7 @@ function Hooray({ name }: { name: string }) {
  * Her card: her ring, her count, and her Burrow Koin when she earns. `shown` is the purse number on screen (counting up
  * to the balance); `celebrate` draws the all-done day (the gold ring and the crown), held while a tick's coins still fly.
  */
-function HerCard({ person, today, koin, canGet, onShop, shown, purse, celebrate }: Pick<TasksWallListProps, 'person' | 'today' | 'koin' | 'canGet' | 'onShop'> & { shown: number | null; purse: RefObject<HTMLSpanElement | null>; celebrate: boolean }) {
+function HerCard({ person, today, koin, coinName = 'Burrow Koin', canGet, onShop, shown, purse, celebrate }: Pick<TasksWallListProps, 'person' | 'today' | 'koin' | 'coinName' | 'canGet' | 'onShop'> & { shown: number | null; purse: RefObject<HTMLSpanElement | null>; celebrate: boolean }) {
   const total = today.items.length, done = today.items.filter((item) => item.done).length, all = allDone(today);
   const door = shopDoorWords(canGet);
   // The ring: a circle of radius 141 (300 px across, an 18 px stroke), its fill as long as the share done.
@@ -171,8 +172,8 @@ function HerCard({ person, today, koin, canGet, onShop, shown, purse, celebrate 
       <p className="twl-count" role="status">{all ? 'All done!' : <>{done} of {total} <small>done</small></>}</p>
       {koin ? <>
         <div className="twl-rule" />
-        <p className="label twl-label">My Burrow Koin <em>only mine</em></p>
-        <div className="twl-purse" role="img" aria-label={koin.balance < 0 ? `${person.name} owes ${-koin.balance} Burrow Koin` : `${person.name} has ${koin.balance} Burrow Koin to spend`}>
+        <p className="label twl-label">My {coinName} <em>only mine</em></p>
+        <div className="twl-purse" role="img" aria-label={koin.balance < 0 ? `${person.name} owes ${-koin.balance} ${coinName}` : `${person.name} has ${koin.balance} ${coinName} to spend`}>
           <span className="twl-purse-coin" data-picture="koin" ref={purse}><KitPicture place="root" name="koin" on="card" size={118} /></span>
           {koin.balance < 0
             ? <span className="twl-owes"><small>owes</small><b>{-koin.balance}</b></span>
@@ -351,7 +352,7 @@ export function flyCoins(root: HTMLElement, key: string, coins: (HTMLSpanElement
   return done;
 }
 
-export function TasksWallList({ person, today, koin, canGet, saving, onMark, onHear, onShop }: TasksWallListProps) {
+export function TasksWallList({ person, today, koin, coinName = 'Burrow Koin', canGet, saving, onMark, onHear, onShop }: TasksWallListProps) {
   const { first, pages } = useMemo(() => wallListPages(today), [today]);
   const [chosen, setChosen] = useState<TaskPart | null>(null);
   const shown = pages.find((page) => page.part === chosen) ?? pages.find((page) => page.part === first) ?? null;
@@ -480,7 +481,7 @@ export function TasksWallList({ person, today, koin, canGet, saving, onMark, onH
   const tilePicture = slots > 3 || stepped ? WALL_TILE_PICTURE.two : WALL_TILE_PICTURE.one;
   return (
     <div className="twl" data-young={young ? 'true' : undefined} data-all-done={all ? 'true' : undefined} ref={root}>
-      <HerCard person={person} today={today} koin={koin} canGet={doorCount} onShop={onShop} shown={purseShown} purse={purse} celebrate={all} />
+      <HerCard person={person} today={today} koin={koin} coinName={coinName} canGet={doorCount} onShop={onShop} shown={purseShown} purse={purse} celebrate={all} />
       <section className="card twl-list tasks-open-sheet" data-wall-list="" aria-label={`${person.name}’s list`}>
         {shown ? <>
           <header className="twl-head">

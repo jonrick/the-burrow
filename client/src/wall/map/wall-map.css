@@ -66,6 +66,7 @@
 .wall-map-left { left: 0; width: 560px; background-position: 0 0; transform-origin: 100% 50%; border-radius: 6px 0 0 6px; }
 .wall-map-floor-1 { left: 560px; width: 664px; background-position: -560px 0; }
 .wall-map-floor-2 { left: 1224px; width: 664px; background-position: -1224px 0; transform-origin: 0 50%; border-radius: 0 6px 6px 0; }
+.wall-map-floor-single { left: 560px; width: 1328px; background-position: -560px 0; border-radius: 0 6px 6px 0; }
 
 /* ── the fold (ISC-18): one tap folds the side panel to the strip, one tap on the strip brings it back ──
    The leaf is wiped from its right edge to the strip's width, the strip fades in over it, and the one

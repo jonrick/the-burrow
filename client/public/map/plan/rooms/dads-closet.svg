@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="210" viewBox="220 390 90 210" pointer-events="none">
+<rect x="0" y="0" width="1067" height="1067" fill="#f7f1e6"/>
+<g fill="none" stroke="#625647" stroke-width="1.25" opacity="0.72">
+  <rect x="70" y="205" width="115" height="95" rx="3"/>
+  <rect x="78" y="212" width="22" height="38" rx="2"/>
+  <rect x="70" y="163" width="25" height="32" rx="1"/>
+  <rect x="340" y="277" width="110" height="32" rx="2"/>
+  <circle cx="380" cy="201" r="35"/>
+  <rect x="598" y="168" width="45" height="90" rx="2"/>
+  <rect x="685" y="151" width="34" height="24" rx="2"/>
+  <circle cx="702" cy="163" r="3"/>
+  <rect x="726" y="210" width="28" height="44" rx="2"/>
+  <circle cx="735" cy="222" r="5"/>
+  <circle cx="747" cy="222" r="5"/>
+  <circle cx="735" cy="240" r="5"/>
+  <circle cx="747" cy="240" r="5"/>
+  <rect x="873" y="152" width="114" height="28" rx="2"/>
+  <rect x="905" y="260" width="84" height="165" rx="10"/>
+  <ellipse cx="142" cy="433" rx="14" ry="11"/>
+  <path d="M232 410L232 585"/>
+  <path d="M298 410L298 585"/>
+  <rect x="68" y="633" width="44" height="22" rx="2"/>
+  <ellipse cx="80" cy="605" rx="14" ry="11"/>
+  <rect x="115" y="790" width="105" height="120" rx="3"/>
+  <rect x="122" y="878" width="40" height="22" rx="2"/>
+  <rect x="172" y="878" width="40" height="22" rx="2"/>
+  <rect x="85" y="885" width="22" height="24" rx="1"/>
+  <rect x="440" y="705" width="65" height="155" rx="3"/>
+  <rect x="448" y="711" width="47" height="24" rx="2"/>
+  <rect x="303" y="861" width="22" height="49" rx="1"/>
+  <rect x="332" y="880" width="63" height="30" rx="2"/>
+  <rect x="578" y="775" width="42" height="25" rx="2"/>
+  <circle cx="662" cy="712" r="8"/>
+  <circle cx="662" cy="760" r="8"/>
+  <circle cx="737" cy="712" r="8"/>
+  <circle cx="737" cy="760" r="8"/>
+  <rect x="300" y="740" width="30" height="110" rx="2"/>
+  <rect x="915" y="505" width="35" height="75" rx="2"/>
+  <rect x="680" y="685" width="45" height="95" rx="2"/>
+  <rect x="650" y="140" width="20" height="145" rx="2"/>
+  <rect x="670" y="140" width="90" height="40" rx="2"/>
+  <rect x="720" y="180" width="40" height="145" rx="2"/>
+  <rect x="335" y="405" width="35" height="185" rx="2"/>
+  <rect x="370" y="405" width="130" height="30" rx="2"/>
+  <rect x="570" y="530" width="65" height="60" rx="2"/>
+  <rect x="70" y="405" width="25" height="55" rx="2"/>
+  <rect x="65" y="480" width="90" height="30" rx="2"/>
+  <rect x="70" y="525" width="80" height="40" rx="2"/>
+  <rect x="78" y="257" width="22" height="38" rx="2"/>
+  <rect x="70" y="308" width="25" height="32" rx="1"/>
+  <rect x="454" y="278" width="32" height="110" rx="2"/>
+  <rect x="225" y="885" width="22" height="24" rx="1"/>
+  <rect x="915" y="615" width="30" height="20" rx="3"/>
+  <ellipse cx="965" cy="525" rx="10" ry="10"/>
+  <circle cx="702" cy="795" r="8"/>
+  <circle cx="702" cy="670" r="8"/>
+  <rect x="568" y="610" width="77" height="30" rx="2"/>
+  <ellipse cx="485" cy="890" rx="15" ry="15"/>
+  <rect x="720" y="415" width="30" height="140" rx="3"/>
+  <rect x="720" y="565" width="30" height="45" rx="3"/>
+</g>
+<g fill="none" stroke="#2d2923" stroke-width="5" stroke-linecap="square">
+  <path data-wall="f1-north" d="M60 140L1000 140"/>
+  <path data-wall="f1-west" d="M60 140L60 920"/>
+  <path data-wall="f1-south-bedrooms" d="M60 920L510 920"/>
+  <path data-wall="f1-living-west-a" d="M510 660L510 915"/>
+  <path data-wall="f1-living-west-b" d="M510 800L510 810"/>
+  <path data-wall="f1-south-living-dining" d="M555 810L760 810"/>
+  <path data-wall="f1-east-dining" d="M760 580L760 810"/>
+  <path data-wall="f1-south-garage" d="M760 450L1000 450"/>
+  <path data-wall="f1-east-garage" d="M1000 140L1000 450"/>
+  <path data-wall="f1-dads-office-1" d="M910 500L1005 500"/>
+  <path data-wall="f1-dads-office-2" d="M1005 540L1005 640"/>
+  <path data-wall="f1-dads-office-3" d="M1005 640L910 640"/>
+  <path data-wall="f1-dads-office-4" d="M910 640L910 500"/>
+  <path data-wall="f1-dads-room-east" d="M310 140L310 390"/>
+  <path data-wall="f1-trader-east-a" d="M650 140L650 290"/>
+  <path data-wall="f1-trader-east-b" d="M650 330L650 390"/>
+  <path data-wall="f1-garage-west-a" d="M760 140L760 340"/>
+  <path data-wall="f1-garage-west-b" d="M760 385L760 580"/>
+  <path data-wall="f1-dads-bath-north" d="M120 390L155 390"/>
+  <path data-wall="f1-closet-north-a" d="M220 390L245 390"/>
+  <path data-wall="f1-closet-north-b" d="M285 390L650 390"/>
+  <path data-wall="f1-dads-bath-east-a" d="M160 390L160 525"/>
+  <path data-wall="f1-bath-divider" d="M60 515L160 515"/>
+  <path data-wall="f1-bath-east-a" d="M160 515L160 610"/>
+  <path data-wall="f1-bath-east-b" d="M160 650L160 660"/>
+  <path data-wall="f1-closet-west" d="M220 390L220 600"/>
+  <path data-wall="f1-closet-east" d="M310 390L310 600"/>
+  <path data-wall="f1-family-east-a" d="M650 390L650 460"/>
+  <path data-wall="f1-family-east-b" d="M650 530L650 600"/>
+  <path data-wall="f1-family-south-a" d="M220 600L510 600"/>
+  <path data-wall="f1-family-south-b" d="M560 600L650 600"/>
+  <path data-wall="f1-guest-north-a" d="M60 660L235 660"/>
+  <path data-wall="f1-guest-north-b" d="M275 660L305 660"/>
+  <path data-wall="f1-lizzies-north-b" d="M345 660L450 660"/>
+  <path data-wall="f1-guest-lizzies-divider" d="M290 660L290 920"/>
+  <path data-wall="wall-36" d="M60 390L90 390"/>
+  <path data-wall="wall-37" d="M350 695L350 660"/>
+  <path data-wall="wall-37-copy" d="M435 690L435 660"/>
+  <path data-wall="f1-lizzies-north-b-copy" d="M435 695L510 695"/>
+  <path data-wall="wall-40" d="M510 660L490 660"/>
+  <path data-wall="wall-41" d="M200 705L200 660"/>
+</g>
+<g fill="none" stroke="#625647" stroke-width="1.667">
+<g data-opening="trader_jons_door" data-kind="door">
+  <path data-door-leaf="trader_jons_door" d="M650 290L610 290" stroke-width="2.083"/>
+  <path data-door-swing="trader_jons_door" d="M650 330A40 40 0 0 1 610 290" stroke-width="0.917"/>
+  <circle cx="650" cy="290" r="1.417" fill="#625647"/>
+</g>
+<g data-opening="garage_doorway" data-kind="door">
+  <path data-door-leaf="garage_doorway" d="M760 340L715 340" stroke-width="2.083"/>
+  <path data-door-swing="garage_doorway" d="M760 385A45 45 0 0 1 715 340" stroke-width="0.917"/>
+  <circle cx="760" cy="340" r="1.417" fill="#625647"/>
+</g>
+<g data-opening="dads_closet_door" data-kind="door">
+  <path data-door-leaf="dads_closet_door" d="M245 390L245 430" stroke-width="2.083"/>
+  <path data-door-swing="dads_closet_door" d="M285 390A40 40 0 0 1 245 430" stroke-width="0.917"/>
+  <circle cx="245" cy="390" r="1.417" fill="#625647"/>
+</g>
+<g data-opening="guest_room_door" data-kind="door">
+  <path data-door-leaf="guest_room_door" d="M275 660L275 700" stroke-width="2.083"/>
+  <path data-door-swing="guest_room_door" d="M235 660A40 40 0 0 0 275 700" stroke-width="0.917"/>
+  <circle cx="275" cy="660" r="1.417" fill="#625647"/>
+</g>
+<g data-opening="lizzies_room_door" data-kind="door">
+  <path data-door-leaf="lizzies_room_door" d="M305 660L305 700" stroke-width="2.083"/>
+  <path data-door-swing="lizzies_room_door" d="M345 660A40 40 0 0 1 305 700" stroke-width="0.917"/>
+  <circle cx="305" cy="660" r="1.417" fill="#625647"/>
+</g>
+<g data-opening="front_door" data-kind="door">
+  <path data-door-leaf="front_door" d="M515 810L515 770" stroke-width="2.083"/>
+  <path data-door-swing="front_door" d="M555 810A40 40 0 0 0 515 770" stroke-width="0.917"/>
+  <circle cx="515" cy="810" r="1.417" fill="#625647"/>
+</g>
+<g data-opening="bathroom_door" data-kind="door">
+  <path data-door-leaf="bathroom_door" d="M160 650L120 650" stroke-width="2.083"/>
+  <path data-door-swing="bathroom_door" d="M160 610A40 40 0 0 0 120 650" stroke-width="0.917"/>
+  <circle cx="160" cy="650" r="1.417" fill="#625647"/>
+</g>
+<g data-opening="office_door" data-kind="door">
+  <path data-door-leaf="office_door" d="M1005 540L1045 540" stroke-width="2.083"/>
+  <path data-door-swing="office_door" d="M1005 500A40 40 0 0 1 1045 540" stroke-width="0.917"/>
+  <circle cx="1005" cy="540" r="1.417" fill="#625647"/>
+</g>
+<g data-opening="door_9" data-kind="door">
+  <path data-door-leaf="door_9" d="M450 660L450 620" stroke-width="2.083"/>
+  <path data-door-swing="door_9" d="M490 660A40 40 0 0 0 450 620" stroke-width="0.917"/>
+  <circle cx="450" cy="660" r="1.417" fill="#625647"/>
+</g>
+</g>
+</svg>

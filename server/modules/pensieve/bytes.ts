@@ -24,6 +24,8 @@ import { notFound } from '../../lib/http.ts';
 import { cacheForget, cacheKey, cacheRead, cacheWrite, imageType } from './cache.ts';
 import { assetImage, assetInfo, immichConfig, personFace, videoPlayback, type ImmichConfig } from './immich.ts';
 import { uuid, visible } from './items.ts';
+import { findLocalEntry, localAssetResponse, localPhotosDir, localVideoResponse } from './local.ts';
+import { findGooglePhotoEntry, googlePhotoAssetResponse, googlePhotosAlbumUrl } from './google-photos.ts';
 import { knownPerson } from './view.ts';
 
 export const VERDICT_MS = 5 * 60 * 1000;
@@ -100,6 +102,18 @@ export async function assetImageResponse(
 ): Promise<Response> {
   const id = uuid(rawId);
   const cfg = immichConfig();
+  const localDir = !cfg ? localPhotosDir() : null;
+  if (id && localDir) {
+    const localRes = localAssetResponse(localDir, id, opts);
+    if (localRes) return localRes;
+    throw notFound('no such photo');
+  }
+  const gphotosUrl = !cfg ? googlePhotosAlbumUrl() : null;
+  if (id && gphotosUrl) {
+    const gRes = await googlePhotoAssetResponse(db, gphotosUrl, id, size, signal);
+    if (gRes) return gRes;
+    throw notFound('no such photo');
+  }
   if (!id || !cfg) throw notFound('no such photo');
   const verdict = await verdictFor(db, cfg, id, signal, opts.wall ? WALL_VERDICT_GRACE_MS : undefined);
   if (!verdict?.show || (opts.wall && verdict.video)) throw notFound('no such photo');
@@ -127,7 +141,18 @@ export async function assetImageResponse(
  */
 export async function wallShowsPhoto(db: DB, id: string, signal?: AbortSignal): Promise<boolean> {
   const cfg = immichConfig();
-  if (!cfg) return false;
+  if (!cfg) {
+    const localDir = localPhotosDir();
+    if (localDir) {
+      const entry = findLocalEntry(localDir, id);
+      return !!entry && entry.kind === 'image';
+    }
+    const gphotosUrl = googlePhotosAlbumUrl();
+    if (gphotosUrl) {
+      return !!findGooglePhotoEntry(id);
+    }
+    return false;
+  }
   const verdict = await verdictFor(db, cfg, id, signal, WALL_VERDICT_GRACE_MS);
   return !!verdict?.show && !verdict.video;
 }
@@ -165,6 +190,12 @@ function rangeOf(value: string | null): string | null {
 export async function videoResponse(db: DB, rawId: unknown, req: Request): Promise<Response> {
   const id = uuid(rawId);
   const cfg = immichConfig();
+  const localDir = !cfg ? localPhotosDir() : null;
+  if (id && localDir) {
+    const localRes = localVideoResponse(localDir, id, req);
+    if (localRes) return localRes;
+    throw notFound('no such video');
+  }
   if (!id || !cfg) throw notFound('no such video');
   const verdict = await verdictFor(db, cfg, id, req.signal);
   if (!verdict?.show || !verdict.video) throw notFound('no such video');

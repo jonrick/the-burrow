@@ -46,6 +46,15 @@ export const WALL_MAP_FLOOR_BOX = {
 } as const;
 const FLOOR_LEFT = Math.round((FLOOR_W - WALL_MAP_FLOOR_BOX.width) / 2);
 
+const SINGLE_FLOOR_W = WALL_MAP_SHEET.width - LEFT_W;
+const SINGLE_SCALE = Math.min((SINGLE_FLOOR_W - 48) / MAP_HOUSE_BOX.w, FLOOR_H / MAP_HOUSE_BOX.h);
+export const WALL_MAP_SINGLE_FLOOR_BOX = {
+  width: Math.round(MAP_HOUSE_BOX.w * SINGLE_SCALE),
+  height: Math.round(MAP_HOUSE_BOX.h * SINGLE_SCALE),
+} as const;
+const SINGLE_FLOOR_LEFT = Math.round((SINGLE_FLOOR_W - WALL_MAP_SINGLE_FLOOR_BOX.width) / 2);
+const SINGLE_FLOOR_TOP = FLOOR_TOP + Math.round((FLOOR_H - WALL_MAP_SINGLE_FLOOR_BOX.height) / 2);
+
 /** The folded side panel's strip at the sheet's left edge: a finger's width and some (wall-map.css .wall-map-tab). */
 export const WALL_MAP_FOLD_STRIP = 72;
 /** How long the fold moves: the design's slow motion token (--motion-slow). Nothing takes a finger meanwhile. */
@@ -289,6 +298,7 @@ export function wallMapLit(state: MapPanelBlock, floor: 1 | 2): number {
 
 export type WallMapProps = {
   state: MapPanelBlock;
+  houseName?: string;
   busy: ReadonlySet<string>;
   ink: WallMapInk;
   /** Changes on "Draw it again", so every drawn layer starts over. */
@@ -336,7 +346,7 @@ function CastMoment({ cast }: { cast: WallMapCast }) {
 
 const CARD_W = 520;
 /** The card's top-left on the sheet; with the side panel folded it rides with the floors. */
-export function wallMapCardAt(place: WallMapCardPlace, folded = false): { left: number; top: number } {
+export function wallMapCardAt(place: WallMapCardPlace, folded = false, singleFloor = false): { left: number; top: number } {
   // Folded, the one floor shown is the sideways one (ISC-19): its anchors are in that floor's box.
   if (folded) {
     const box = WALL_MAP_SIDE_BOX;
@@ -347,10 +357,13 @@ export function wallMapCardAt(place: WallMapCardPlace, folded = false): { left: 
     const left = right + CARD_W <= WALL_MAP_SHEET.width - 8 ? right : x - 56 - CARD_W;
     return { left: Math.max(8, left), top: Math.min(Math.max(16, y - 110), 420) };
   }
-  const panel = LEFT_W + (place.floor === 1 ? 0 : FLOOR_W);
-  if (!place.anchor) return { left: panel + (FLOOR_W - CARD_W) / 2, top: 230 };
-  const x = panel + FLOOR_LEFT + place.anchor.x;
-  const y = FLOOR_TOP + place.anchor.y;
+  const panel = singleFloor ? LEFT_W : LEFT_W + (place.floor === 1 ? 0 : FLOOR_W);
+  const panelW = singleFloor ? SINGLE_FLOOR_W : FLOOR_W;
+  const fLeft = singleFloor ? SINGLE_FLOOR_LEFT : FLOOR_LEFT;
+  const fTop = singleFloor ? SINGLE_FLOOR_TOP : FLOOR_TOP;
+  if (!place.anchor) return { left: panel + (panelW - CARD_W) / 2, top: 230 };
+  const x = panel + fLeft + place.anchor.x;
+  const y = fTop + place.anchor.y;
   const right = x + 56;
   const left = right + CARD_W <= WALL_MAP_SHEET.width - 8 ? right : x - 56 - CARD_W;
   return { left: Math.max(8, left), top: Math.min(Math.max(16, y - 110), 420) };
@@ -440,12 +453,18 @@ function Chevron({ to }: { to: 'left' | 'right' }) {
 }
 
 export function WallMap(props: WallMapProps) {
-  const { state, busy, ink, round, onReplay, spellBusy, onCast, card, cardPlace, lostLine, refusalLine } = props;
+  const { state, houseName, busy, ink, round, onReplay, spellBusy, onCast, card, cardPlace, lostLine, refusalLine } = props;
+  const cartoucheTitle = houseName ? `Map of ${houseName}` : WALL_MAP_WORDS.cartoucheTitle;
   const fit = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
+  const activeFloors = ([1, 2] as const).filter((f) =>
+    state.floors.some((fl) => fl.floor === f && fl.rooms.length > 0),
+  );
+  const floorsToRender: readonly (1 | 2)[] = activeFloors.length > 0 ? activeFloors : [1];
+  const singleFloor = floorsToRender.length === 1;
   const fold = useWallMapFold();
   // Which floor the folded Map shows (ISC-19): per visit, never stored, kept through Draw it again and an unfold.
-  const [shownFloor, setShownFloor] = useState<1 | 2>(1);
+  const [shownFloor, setShownFloor] = useState<1 | 2>(floorsToRender[0] ?? 1);
   // The panel stays drawn while it folds away, so it is seen to go; folded and still, it is gone.
   const panelShown = !fold.folded || fold.moving;
   // Once the ink rests, lay out the folded floors ahead of a fold, one floor per pause: the first fold
@@ -455,7 +474,7 @@ export function WallMap(props: WallMapProps) {
   latest.current = state;
   useEffect(() => {
     if (ink !== 'rest' || fold.folded) return;
-    const timers = ([1, 2] as const).map((floor, i) => window.setTimeout(() => {
+    const timers = floorsToRender.map((floor, i) => window.setTimeout(() => {
       layoutFloor(latest.current, floor, WALL_MAP_SIDE_BOX.width, WALL_MAP_SIDE_BOX.height, 'sideways');
     }, 400 + i * 300));
     return () => timers.forEach((t) => window.clearTimeout(t));
@@ -469,7 +488,7 @@ export function WallMap(props: WallMapProps) {
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
   }, []);
-  const cardAt = cardPlace ? wallMapCardAt(cardPlace, fold.folded) : null;
+  const cardAt = cardPlace ? wallMapCardAt(cardPlace, fold.folded, singleFloor) : null;
   const cardShown = Boolean(card && cardAt && (!fold.folded || cardPlace?.floor === shownFloor));
   const toggleFold = () => {
     if (fold.toggle()) props.onCloseCard?.();
@@ -489,7 +508,7 @@ export function WallMap(props: WallMapProps) {
         data-wall-map-panel={fold.folded ? 'folded' : 'open'}
         data-wall-map-panel-moving={fold.moving ? '' : undefined}
         role="region"
-        aria-label={`${WALL_MAP_WORDS.cartoucheTop} ${WALL_MAP_WORDS.cartoucheTitle}`}
+        aria-label={`${WALL_MAP_WORDS.cartoucheTop} ${cartoucheTitle}`}
       >
         <div id={LEAF_ID} className={leafClass}>
         {panelShown ? (
@@ -501,7 +520,7 @@ export function WallMap(props: WallMapProps) {
               <path className="wall-map-inkd" pathLength={1} style={at(.9)} strokeWidth="1.6" d="M150 116 Q200 104 246 116 Q292 128 342 116" />
             </svg>
             <p className="wall-map-l1"><Written text={WALL_MAP_WORDS.cartoucheTop} start={.7} step={.012} /></p>
-            <h2 className="wall-map-l2"><Written text={WALL_MAP_WORDS.cartoucheTitle} start={.95} step={.04} /></h2>
+            <h2 className="wall-map-l2"><Written text={cartoucheTitle} start={.95} step={.04} /></h2>
             <p className="wall-map-l3"><Written text={WALL_MAP_WORDS.cartoucheSub} start={1.4} step={.014} /></p>
             <button type="button" className="wall-map-replay wall-map-late" style={at(1.75)} onClick={() => { fold.redraw(); onReplay(); }} data-wall-map-replay="">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" /></svg>
@@ -512,7 +531,7 @@ export function WallMap(props: WallMapProps) {
           <section className="wall-map-sec wall-map-key" aria-label="The key">
             <h3 className="wall-map-late" style={at(1.65)}><span>THE KEY</span><em>told by shape, not colour</em></h3>
             <div className="wall-map-rows wall-map-late" style={at(1.75)}>
-              {KEY.map((row) => (
+              {KEY.filter((row) => state.dogs || row.words !== 'the dogs').map((row) => (
                 <div key={row.words} className="wall-map-row">
                   <span className="wall-map-g">{row.glyph}</span>
                   <span>{row.words}</span>
@@ -574,7 +593,7 @@ export function WallMap(props: WallMapProps) {
                   <span><Written text={floorName(shownFloor)} start={.05} step={.02} /></span>
                   <em>{lit} {lit === 1 ? 'candle' : 'candles'} lit</em>
                 </h3>
-                <FloorSwitch shown={shownFloor} onPick={pickFloor} />
+                {singleFloor ? null : <FloorSwitch shown={shownFloor} onPick={pickFloor} />}
                 <button type="button" className="wall-map-side-replay" data-wall-map-side-replay="" onClick={() => { fold.redraw(); onReplay(); }}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" /></svg>
                   Draw it again
@@ -598,23 +617,27 @@ export function WallMap(props: WallMapProps) {
               </div>
             </section>
           );
-        })() : ([1, 2] as const).map((floor) => {
+        })() : floorsToRender.map((floor) => {
           const lit = wallMapLit(state, floor);
+          const boxLeft = singleFloor ? SINGLE_FLOOR_LEFT : FLOOR_LEFT;
+          const boxTop = singleFloor ? SINGLE_FLOOR_TOP : FLOOR_TOP;
+          const boxW = singleFloor ? WALL_MAP_SINGLE_FLOOR_BOX.width : WALL_MAP_FLOOR_BOX.width;
+          const boxH = singleFloor ? WALL_MAP_SINGLE_FLOOR_BOX.height : WALL_MAP_FLOOR_BOX.height;
           return (
-            <section key={floor} className={`wall-map-panel wall-map-floor-panel wall-map-floor-${floor}`} aria-label={floor === 1 ? WALL_MAP_WORDS.floor1 : WALL_MAP_WORDS.floor2}>
+            <section key={floor} className={`wall-map-panel wall-map-floor-panel ${singleFloor ? 'wall-map-floor-single' : `wall-map-floor-${floor}`}`} aria-label={floor === 1 ? WALL_MAP_WORDS.floor1 : WALL_MAP_WORDS.floor2}>
               <div className="wall-map-crease" aria-hidden="true" />
               <h3 className="wall-map-fhead" data-wall-map-floor-head={floor}>
                 <span><Written text={floor === 1 ? WALL_MAP_WORDS.floor1 : WALL_MAP_WORDS.floor2} start={.9} step={.03} /></span>
                 <em className="wall-map-late" style={at(1.75)}> · {lit} {lit === 1 ? 'candle' : 'candles'} lit</em>
               </h3>
-              <div className="wall-map-floor-box" style={{ left: FLOOR_LEFT, top: FLOOR_TOP, width: WALL_MAP_FLOOR_BOX.width, height: WALL_MAP_FLOOR_BOX.height }}>
+              <div className="wall-map-floor-box" style={{ left: boxLeft, top: boxTop, width: boxW, height: boxH }}>
                 <WallMapFloor
                   floor={floor}
                   state={state}
                   busy={busy}
                   ink={ink}
-                  width={WALL_MAP_FLOOR_BOX.width}
-                  height={WALL_MAP_FLOOR_BOX.height}
+                  width={boxW}
+                  height={boxH}
                   onLamp={props.onLamp}
                   onSwitch={props.onSwitch}
                   onCamera={props.onCamera}

@@ -9,13 +9,20 @@ export type MapRoom = {
 };
 
 const ROOM_LABELS = [
-  ['kitchen', 'Kitchen'], ['living', 'Living Room'], ['dining', 'Dining Room'],
-  ['entry', 'Entry'], ['study', 'Study'], ['pantry', 'Pantry'],
-  ['guest-bath', 'Guest Bath'], ['porch', 'Front Porch'], ['garage', 'Garage'],
-  ['stairs1', 'Stairs'],
-  ['hallway', 'Upstairs Hall'], ['master', 'Primary Bedroom'], ['master-bath', 'Primary Bath'],
-  ['kids-1', 'Kids Room 1'], ['kids-2', 'Kids Room 2'], ['bath', 'Family Bath'],
-  ['laundry', 'Laundry'], ['playroom', 'Playroom'], ['stairs2', 'Stairs'],
+  ["dads-room", "Dad's Room"],
+  ["trader-jons", "Trader Jon's"],
+  ["kitchen", "Kitchen"],
+  ["garage", "Garage"],
+  ["dads-office", "Dad's Office"],
+  ["dads-bath", "Dad's Bathroom"],
+  ["dads-closet", "Dad's Closet"],
+  ["family-room", "Family Room"],
+  ["hallway", "Hallway"],
+  ["bathroom", "Bathroom"],
+  ["guest-room", "Guest Room"],
+  ["lizzies-room", "Lizzie's Room"],
+  ["living", "Living Room"],
+  ["dining", "Dining Room"],
 ] as const;
 
 export const ROOMS: readonly MapRoom[] = ROOM_LABELS.map(([id, label]) => {

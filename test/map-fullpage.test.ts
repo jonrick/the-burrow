@@ -43,9 +43,9 @@ describe('full page map', () => {
       ...MAP_PLAN,
       rooms: {
         ...MAP_PLAN.rooms,
-        porch: {
-          ...MAP_PLAN.rooms.porch,
-          polygon: MAP_PLAN.rooms.porch.polygon.map((point) => ({ ...point, x: point.x - 600 })),
+        garage: {
+          ...MAP_PLAN.rooms.garage,
+          polygon: MAP_PLAN.rooms.garage.polygon.map((point) => ({ ...point, x: point.x - 600 })),
         },
       },
     };

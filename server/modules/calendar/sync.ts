@@ -25,11 +25,13 @@ import {
 import {
   accessToken,
   accountEmail,
+  fetchIcsText,
   getEvent,
   GoogleError,
   listEvents,
   type GoogleEvent,
 } from './google.ts';
+import { parseIcs } from './ics.ts';
 import { dayOf, shiftDay, startOfDay, tz } from './time.ts';
 import { FEED_IDS, type CalendarFeedId } from './types.ts';
 import { keepWindow, missingTracked, type Fetched, type KeepInput } from './write/keep.ts';
@@ -280,12 +282,39 @@ export function syncFeed(db: DB, feed: CalendarFeedId, at: number): Promise<Sync
 
 async function runSync(db: DB, feed: CalendarFeedId, at: number): Promise<SyncOutcome> {
   const config = feedConfig(feed);
-  if (!config.configured || !config.refreshToken || !config.calendarId) {
+  if (!config.configured) {
     return { feed, result: 'dormant' };
   }
 
   const row = feedRow(db, feed);
   if (row?.state === 'paused') return { feed, result: 'paused' };
+
+  const hasOAuth = !!config.refreshToken && !!config.calendarId;
+  if (!hasOAuth && config.icsUrl) {
+    try {
+      const window = syncWindow(at);
+      const items = parseIcs(await fetchIcsText(config.icsUrl), window);
+      const rows = items
+        .map((event) => toRow(feed, event))
+        .filter((item): item is EventRow => item !== null);
+      if (!replaceWindow(db, feed, rows, at)) return { feed, result: 'paused' };
+      return { feed, result: 'synced', events: rows.length };
+    } catch (error) {
+      const message =
+        error instanceof GoogleError ? error.message : 'the sync failed unexpectedly';
+      const kind = error instanceof GoogleError ? error.kind : 'other';
+      if (kind === 'auth' || kind === 'scope') {
+        markDisconnected(db, feed, message, at);
+        return { feed, result: 'disconnected', error: message };
+      }
+      markRetry(db, feed, message, at);
+      return { feed, result: 'retrying', error: message };
+    }
+  }
+
+  if (!config.refreshToken || !config.calendarId) {
+    return { feed, result: 'dormant' };
+  }
 
   // Credentials this feed can use, but no client to exchange them at. That is a
   // configuration mistake rather than nothing-configured, so it is named on the

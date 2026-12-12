@@ -57,30 +57,24 @@ const DOOR_CLASSES = new Set([
 const MOTION_CLASSES = new Set(['motion', 'occupancy']);
 
 const AREA_ROOMS: Readonly<Record<string, string>> = {
+  dads_room: 'dads-room',
+  bedroom: 'dads-room',
+  trader_jons: 'trader-jons',
   kitchen: 'kitchen',
+  garage: 'garage',
+  dads_office: 'dads-office',
+  office: 'dads-office',
+  dads_bathroom: 'dads-bath',
+  dads_bath: 'dads-bath',
+  dads_closet: 'dads-closet',
+  family_room: 'family-room',
+  hallway: 'hallway',
+  bathroom: 'bathroom',
+  guest_room: 'guest-room',
+  lizzies_room: 'lizzies-room',
+  nursery: 'lizzies-room',
   living_room: 'living',
   dining_room: 'dining',
-  entry: 'entry',
-  guest_bathroom: 'guest-bath',
-  pantry: 'pantry',
-  study: 'study',
-  porch: 'porch',
-  front_porch: 'porch',
-  garage: 'garage',
-  stairs: 'stairs1',
-  hallway: 'hallway',
-  upstairs_hall: 'hallway',
-  master_bedroom: 'master',
-  primary_bedroom: 'master',
-  master_bathroom: 'master-bath',
-  primary_bath: 'master-bath',
-  kids_room_1: 'kids-1',
-  kids_room_2: 'kids-2',
-  family_bath: 'bath',
-  kid_bathroom: 'bath',
-  laundry: 'laundry',
-  playroom: 'playroom',
-  g: 'master',
 };
 
 const ROOM_BY_ID: ReadonlyMap<string, MapRoom> = new Map(
@@ -327,12 +321,74 @@ function fixtureStates(): HAState[] {
   );
 }
 
+function isHAAreas(value: unknown): value is HAAreas {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const entries = Object.entries(value as Record<string, unknown>);
+  if (entries.length === 0) return false;
+  return entries.every(
+    ([, entityIds]) =>
+      Array.isArray(entityIds)
+      && entityIds.every((entityId) => typeof entityId === 'string'),
+  );
+}
+
+/** Query Home Assistant's template endpoint for live area→entity memberships. */
+async function fetchLiveAreas(
+  base: URL,
+  token: string,
+  fetchImpl: NonNullable<SeedSourceOptions['fetch']> = fetch,
+): Promise<HAAreas | null> {
+  try {
+    const response = await fetchImpl(new URL('/api/template', base.origin), {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        template:
+          '{% set ns = namespace(d={}) %}{% for a in areas() %}{% set ns.d = dict(ns.d, **{a: area_entities(a)}) %}{% endfor %}{{ ns.d | to_json }}',
+      }),
+      redirect: 'error',
+    });
+    if (!response.ok) return null;
+    const parsed = JSON.parse(await response.text()) as unknown;
+    return isHAAreas(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Fetch live Home Assistant area memberships when configured, falling back to fixtures. */
+export async function liveMapSeedAreas(
+  env: Record<string, string | undefined> = process.env,
+  fetchImpl?: SeedSourceOptions['fetch'],
+): Promise<HAAreas> {
+  const baseUrl = env.BURROW_HASS_URL;
+  const token = env.BURROW_HASS_TOKEN;
+  if (baseUrl && token) {
+    try {
+      const base = new URL(baseUrl);
+      if (
+        (base.protocol === 'http:' || base.protocol === 'https:')
+        && !base.username
+        && !base.password
+      ) {
+        const live = await fetchLiveAreas(base, token, fetchImpl);
+        if (live) return live;
+      }
+    } catch {
+      // Fall back to fixture areas below.
+    }
+  }
+  return fixtureAreas();
+}
+
 export async function loadMapSeedSource(
   options: SeedSourceOptions = {},
 ): Promise<MapSeedSource> {
-  const areas = fixtureAreas();
   if (!options.fromLive) {
-    return { states: fixtureStates(), areas };
+    return { states: fixtureStates(), areas: fixtureAreas() };
   }
 
   const env = options.env ?? process.env;
@@ -348,7 +404,8 @@ export async function loadMapSeedSource(
   if (base.username || base.password) {
     throw new Error('Home Assistant URL must not contain credentials');
   }
-  const response = await (options.fetch ?? fetch)(
+  const fetchImpl = options.fetch ?? fetch;
+  const response = await fetchImpl(
     new URL('/api/states', base.origin),
     {
       headers: { authorization: `Bearer ${token}` },
@@ -359,6 +416,7 @@ export async function loadMapSeedSource(
     throw new Error(`Home Assistant states request failed (${response.status})`);
   }
   const states = statesFrom(await response.json(), 'Home Assistant');
+  const areas = (await fetchLiveAreas(base, token, fetchImpl)) ?? fixtureAreas();
   return { states, areas };
 }
 

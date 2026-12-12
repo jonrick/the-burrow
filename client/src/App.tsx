@@ -303,6 +303,18 @@ export function App() {
   }, [moreOpen]);
 
   useEffect(() => {
+    let active = true;
+    api.branding().then((b) => {
+      if (active) setBranding((cur) => cur ?? b);
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!wallPage) document.title = branding?.houseName ?? 'The Burrow';
+  }, [wallPage, branding?.houseName]);
+
+  useEffect(() => {
     const refresh = () => { void loadSession(); };
     refresh();
     window.addEventListener('focus', refresh);
@@ -400,7 +412,7 @@ export function App() {
   }
 
   if (me === null) {
-    return <SignIn onDone={loadSession} />;
+    return <SignIn onDone={loadSession} houseName={branding?.houseName} />;
   }
 
   const door = oldRemembrallPath(path) ? remembrallDoor(path, window.location.search, me) : null;

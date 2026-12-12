@@ -623,6 +623,7 @@ export function WallHouse({ panel, panelAsked, answer, onHome }: { panel: WallPa
       <div className="wall-view-body wall-house" ref={houseRef}>
         <WallMap
           state={lost ? withoutSomeone(state) : state}
+          houseName={panel.branding?.houseName}
           busy={busy}
           ink={ink}
           round={round}

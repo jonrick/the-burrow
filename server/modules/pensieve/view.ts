@@ -12,6 +12,8 @@ import type { DB } from '../../db.ts';
 import { dayOf, tz } from '../calendar/time.ts';
 import { immichConfig, searchMetadata, searchMetadataPage, searchSmart, type ImmichConfig } from './immich.ts';
 import { agoWords, rankImages, renderItem, storedItems, uuid, type PensieveItem, type PensieveStatus, type StoredItem } from './items.ts';
+import { localDayItems, localPhotosDir, localYearItems } from './local.ts';
+import { googlePhotosAlbumUrl } from './google-photos.ts';
 import { familyPerson, mappedNames, mappedUsers, mappingRows } from './mapping.ts';
 import { pullDay, statusOf, storedPeople, storedToday, yearWindow, type LibraryYear } from './sync.ts';
 import { demoPensieveStoredView, isPensieveDemo } from '../../demo/index.ts';
@@ -46,7 +48,7 @@ type StoredView = {
 
 /** The stored set, or null when there is none to show (unconfigured counts as none unless demo mode is active). */
 function storedView(db: DB): StoredView | null {
-  if (!immichConfig()) {
+  if (!immichConfig() && !localPhotosDir() && !googlePhotosAlbumUrl()) {
     return isPensieveDemo(db) ? demoPensieveStoredView() : null;
   }
   const stored = storedToday(db);
@@ -159,6 +161,14 @@ export async function yearView(db: DB, rawYear: unknown, rawPage: string | null,
   if (page === null) throw notFound('no such page');
   const empty = (status: PensieveStatus): PensieveYearPage => ({ status, year, page, items: [], nextPage: null });
   const cfg = immichConfig();
+  const localDir = !cfg ? localPhotosDir() : null;
+  if (!cfg && localDir) {
+    if (!known) return empty('offline');
+    const items = localYearItems(localDir, year);
+    const slice = items.slice((page - 1) * YEAR_PAGE, page * YEAR_PAGE);
+    const nextPage = items.length > page * YEAR_PAGE ? page + 1 : null;
+    return { status: 'ok', year, page, items: rendered(db, slice, viewerId), nextPage };
+  }
   if (!cfg) return empty('not_connected');
   if (!known) return empty('offline');
   try {
@@ -184,6 +194,11 @@ export async function dayView(db: DB, rawYear: unknown, at: number, viewerId: st
   if (known && year >= thisYear) throw notFound('no such year');
   const empty = (status: PensieveStatus): PensieveDay => ({ status, date, year, ago: agoWords(thisYear - year), items: [] });
   const cfg = immichConfig();
+  const localDir = !cfg ? localPhotosDir() : null;
+  if (!cfg && localDir) {
+    if (!known) return empty('offline');
+    return { status: 'ok', date, year, ago: agoWords(thisYear - year), items: rendered(db, localDayItems(localDir, year, date), viewerId) };
+  }
   if (!cfg) return empty('not_connected');
   if (!known) return empty('offline');
   try {
@@ -207,12 +222,13 @@ function slidesFromStored(stored: StoredView, names: ReadonlyMap<string, string>
   // shortening names changes no photo's place in or out of this set.
   const named = (item: StoredItem) => item.kind === 'image' && renderItem(item, names).people.length > 0;
   const anyNamed = stored.years.some((year) => year.items.some(named));
+  const perYearLimit = Math.max(SLIDES_PER_YEAR, Math.ceil(MAX_SLIDES / Math.max(1, stored.years.length)));
   const perYear = stored.years.map((year) => ({
-    year, images: year.items.filter((item) => item.kind === 'image' && (!anyNamed || named(item))).slice(0, SLIDES_PER_YEAR),
+    year, images: year.items.filter((item) => item.kind === 'image' && (!anyNamed || named(item))).slice(0, perYearLimit),
   }));
   const slides: PensieveSlide[] = [];
   const ids = new Set<string>();
-  for (let round = 0; round < SLIDES_PER_YEAR && slides.length < MAX_SLIDES; round++) {
+  for (let round = 0; round < perYearLimit && slides.length < MAX_SLIDES; round++) {
     for (const { year, images } of perYear) {
       const image = images[round];
       if (!image || slides.length >= MAX_SLIDES) continue;
@@ -458,6 +474,13 @@ export async function wallDayView(db: DB, rawYear: unknown, at: number): Promise
       items: held.items.filter((i) => i.kind === 'image').map((item) => wallPhoto(item, names)),
     };
   }
+  if (stored && !cfg && localPhotosDir() && year !== null && held) {
+    const names = mappedNames(db, null);
+    const items = localDayItems(localPhotosDir()!, year, stored.day)
+      .filter((i) => i.kind === 'image')
+      .map((item) => wallPhoto(item, names));
+    return { status: 'ok', date: stored.day, year, ago: held.ago, items };
+  }
   if (!stored || !cfg || year === null || !held) throw notFound('no such year');
   const days = wallDaysFor(db, stored.day);
   const names = mappedNames(db, null);
@@ -509,8 +532,15 @@ export async function wallDayView(db: DB, rawYear: unknown, at: number): Promise
  */
 export async function wallDayHolds(db: DB, id: string, at: number): Promise<boolean> {
   const stored = storedView(db);
+  if (!stored) return false;
+  const localDir = !immichConfig() ? localPhotosDir() : null;
+  if (localDir) {
+    return stored.years.some((y) =>
+      localDayItems(localDir, y.year, stored.day).some((i) => i.kind === 'image' && i.id === id),
+    );
+  }
   const held = wallDays.get(db);
-  if (!stored || !held || held.day !== stored.day) return false;
+  if (!held || held.day !== stored.day) return false;
   for (const [year, kept] of held.years) {
     if (!kept.items.some((item) => item.id === id)) continue;
     if (at - kept.at < WALL_DAY_MS) return stored.years.some((one) => one.year === year && one.items.some((item) => item.kind === 'image'));

@@ -19,7 +19,7 @@ export function houseBox(plan: PlanShape): HouseBox {
   const margin = Math.max(maxX - minX, maxY - minY) * .008;
   const x = Math.max(0, minX - margin);
   const y = Math.max(0, minY - margin);
-  const right = Math.min(plan.canvas.width, maxX + margin);
+  const right = Math.min(plan.canvas.width, maxX + Math.max(margin, 48));
   const bottom = Math.min(plan.canvas.height, maxY + margin);
   return { x, y, w: right - x, h: bottom - y };
 }

@@ -35,8 +35,8 @@ export function VerseCard({
       <h2 className="wall-label">This week {verse?.reference ? <em>{verse.reference}</em> : null}</h2>
       {verse
         ? <p ref={text} className="wall-v">{verse.text}</p>
-        // The house sends null when no verse is set; a block the wall does not hold is not that.
-        : <p ref={text} className="wall-v wall-v-none">{verse === null ? 'No verse set for this week' : 'The verse is not on the wall'}</p>}
+        // The house sends null when no quote is set; a block the wall does not hold is not that.
+        : <p ref={text} className="wall-v wall-v-none">{verse === null ? 'No quote set for this week' : 'No quote on the wall'}</p>}
       {bread ? (
         <div className="wall-bread" aria-label="Today's Bread" data-paused={bread.paused ? 'true' : 'false'}>
           {/* Its name and the day's reading on one line of their own, the reading whole (never cut to

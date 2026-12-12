@@ -69,100 +69,6 @@
     "last_updated": "2026-11-01T12:00:00.000000+00:00"
   },
   {
-    "entity_id": "light.starter_patio",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Patio Lantern",
-      "supported_color_modes": [
-        "onoff"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.starter_entry",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "Entry Hall Light",
-      "brightness": 210,
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.entry_pendant",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Entry Pendant",
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.study_desk_lamp",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "Study Desk Lamp",
-      "brightness": 220,
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.starter_pantry_ceiling",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Pantry Light",
-      "supported_color_modes": [
-        "onoff"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.guest_bath_vanity",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Guest Bath Vanity",
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.starter_porch",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "Front Porch Lantern",
-      "brightness": 200,
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
     "entity_id": "light.starter_garage",
     "state": "off",
     "attributes": {
@@ -170,262 +76,6 @@
       "supported_color_modes": [
         "onoff"
       ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.starter_stairs_lower",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "Stairwell Sconces",
-      "brightness": 160,
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.starter_hall_north",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "Upstairs Hall North",
-      "brightness": 175,
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.starter_hall_south",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Upstairs Hall South",
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.starter_stairs_upper",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Upper Landing Light",
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.primary_bedroom_main",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Primary Bedroom Main",
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.primary_bed_north",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "North Bedside Lamp",
-      "brightness": 140,
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.primary_bed_south",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "South Bedside Lamp",
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.primary_bath_vanity",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Primary Bath Vanity",
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.kids_room_1_1",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "Kids Room 1 Ceiling",
-      "brightness": 200,
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.kids_room_1_2",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Kids Room 1 Nightlight",
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.kids_room_2_1",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Kids Room 2 Ceiling",
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.kids_room_2_2",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Kids Room 2 Desk Lamp",
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.family_bath_1",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Family Bath Vanity",
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.family_bath_2",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Family Bath Shower Light",
-      "supported_color_modes": [
-        "onoff"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.laundry_ceiling",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Laundry Ceiling Light",
-      "supported_color_modes": [
-        "onoff"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.playroom_ceiling",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "Playroom Main Lights",
-      "brightness": 240,
-      "supported_color_modes": [
-        "brightness"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "light.attic_workbench",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Attic Workbench Light",
-      "supported_color_modes": [
-        "onoff"
-      ]
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "switch.porch_string_lights",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "Porch String Lights"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "switch.study_fan",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Study Ceiling Fan"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "switch.playroom_fan",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Playroom Ceiling Fan"
     },
     "last_changed": "2026-11-01T12:00:00.000000+00:00",
     "last_reported": "2026-11-01T12:00:00.000000+00:00",
@@ -479,57 +129,6 @@
       "is_volume_muted": false,
       "group_members": [
         "media_player.starter_primary_bedroom"
-      ],
-      "supported_features": 4127295
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "media_player.starter_primary_bath",
-    "state": "idle",
-    "attributes": {
-      "friendly_name": "Primary Bath",
-      "device_class": "speaker",
-      "volume_level": 0.25,
-      "is_volume_muted": false,
-      "group_members": [
-        "media_player.starter_primary_bath"
-      ],
-      "supported_features": 4127295
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "media_player.starter_playroom",
-    "state": "idle",
-    "attributes": {
-      "friendly_name": "Playroom",
-      "device_class": "speaker",
-      "volume_level": 0.32,
-      "is_volume_muted": false,
-      "group_members": [
-        "media_player.starter_playroom"
-      ],
-      "supported_features": 4127295
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "media_player.starter_kids_2",
-    "state": "idle",
-    "attributes": {
-      "friendly_name": "Kids Room 2",
-      "device_class": "speaker",
-      "volume_level": 0.25,
-      "is_volume_muted": false,
-      "group_members": [
-        "media_player.starter_kids_2"
       ],
       "supported_features": 4127295
     },
@@ -595,101 +194,10 @@
     "last_updated": "2026-11-01T12:00:00.000000+00:00"
   },
   {
-    "entity_id": "camera.starter_porch",
-    "state": "idle",
-    "attributes": {
-      "friendly_name": "Front Porch Camera"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "camera.starter_kitchen",
-    "state": "idle",
-    "attributes": {
-      "friendly_name": "Kitchen Camera"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "camera.starter_dining",
-    "state": "idle",
-    "attributes": {
-      "friendly_name": "Dining Room Camera"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "camera.starter_stairs",
-    "state": "idle",
-    "attributes": {
-      "friendly_name": "Stairs Camera"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "camera.starter_entry",
-    "state": "idle",
-    "attributes": {
-      "friendly_name": "Entry Camera"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "camera.starter_hallway",
-    "state": "idle",
-    "attributes": {
-      "friendly_name": "Upstairs Hall Camera"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "camera.kids_room_1",
-    "state": "idle",
-    "attributes": {
-      "friendly_name": "Kids Room 1 Camera"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "camera.playroom",
-    "state": "idle",
-    "attributes": {
-      "friendly_name": "Playroom Camera"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
     "entity_id": "binary_sensor.front_door_opening",
     "state": "off",
     "attributes": {
       "friendly_name": "Front Door",
-      "device_class": "door"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "binary_sensor.back_door_opening",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Patio Door",
       "device_class": "door"
     },
     "last_changed": "2026-11-01T12:00:00.000000+00:00",
@@ -702,114 +210,6 @@
     "attributes": {
       "friendly_name": "Garage Door",
       "device_class": "garage_door"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "binary_sensor.starter_kitchen_motion",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "Kitchen Motion",
-      "device_class": "motion"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "binary_sensor.living_room_motion",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "Living Room Motion",
-      "device_class": "motion"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "binary_sensor.starter_guest_bath_motion",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Guest Bath Motion",
-      "device_class": "motion"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "binary_sensor.starter_pantry_motion",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Pantry Motion",
-      "device_class": "motion"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "binary_sensor.starter_primary_bath_motion",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Primary Bath Motion",
-      "device_class": "motion"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "binary_sensor.starter_stairs_occupancy",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Stairs Occupancy",
-      "device_class": "occupancy"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "binary_sensor.playroom_motion",
-    "state": "off",
-    "attributes": {
-      "friendly_name": "Playroom Motion",
-      "device_class": "motion"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "binary_sensor.kitchen_pet_occupancy",
-    "state": "on",
-    "attributes": {
-      "friendly_name": "Kitchen Pet Sensor",
-      "device_class": "occupancy"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "sensor.kitchen_dog_active_count",
-    "state": "2",
-    "attributes": {
-      "friendly_name": "Kitchen Pet Count"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "sensor.kitchen_person_active_count",
-    "state": "1",
-    "attributes": {
-      "friendly_name": "Kitchen Person Count"
     },
     "last_changed": "2026-11-01T12:00:00.000000+00:00",
     "last_reported": "2026-11-01T12:00:00.000000+00:00",
@@ -832,90 +232,6 @@
     "state": "72",
     "attributes": {
       "friendly_name": "Living Room Temperature",
-      "device_class": "temperature",
-      "unit_of_measurement": "°F"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "sensor.starter_guest_bath_temperature",
-    "state": "69",
-    "attributes": {
-      "friendly_name": "Guest Bath Temperature",
-      "device_class": "temperature",
-      "unit_of_measurement": "°F"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "sensor.starter_pantry_temperature",
-    "state": "67",
-    "attributes": {
-      "friendly_name": "Pantry Temperature",
-      "device_class": "temperature",
-      "unit_of_measurement": "°F"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "sensor.master_bedroom_temperature",
-    "state": "70",
-    "attributes": {
-      "friendly_name": "Primary Bedroom Temperature",
-      "device_class": "temperature",
-      "unit_of_measurement": "°F"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "sensor.starter_primary_bath_temperature",
-    "state": "72",
-    "attributes": {
-      "friendly_name": "Primary Bath Temperature",
-      "device_class": "temperature",
-      "unit_of_measurement": "°F"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "sensor.kids_room_1_temperature",
-    "state": "70",
-    "attributes": {
-      "friendly_name": "Kids Room 1 Temperature",
-      "device_class": "temperature",
-      "unit_of_measurement": "°F"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "sensor.kids_room_2_temperature",
-    "state": "70",
-    "attributes": {
-      "friendly_name": "Kids Room 2 Temperature",
-      "device_class": "temperature",
-      "unit_of_measurement": "°F"
-    },
-    "last_changed": "2026-11-01T12:00:00.000000+00:00",
-    "last_reported": "2026-11-01T12:00:00.000000+00:00",
-    "last_updated": "2026-11-01T12:00:00.000000+00:00"
-  },
-  {
-    "entity_id": "sensor.playroom_temperature",
-    "state": "71",
-    "attributes": {
-      "friendly_name": "Playroom Temperature",
       "device_class": "temperature",
       "unit_of_measurement": "°F"
     },
@@ -976,6 +292,215 @@
       "friendly_name": "Sun",
       "next_rising": "2026-11-28T12:45:00+00:00",
       "next_setting": "2026-11-27T23:30:00+00:00"
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.dads_room_main",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Dad's Room Main",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.dads_bedside_lamp",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Dad's Bedside Lamp",
+      "brightness": 160,
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.trader_jons_main",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Trader Jon's Overhead",
+      "brightness": 210,
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "switch.trader_jons_sign",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Trader Jon's Sign"
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.dads_office_overhead",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Dad's Office Overhead",
+      "brightness": 220,
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.dads_office_desk_lamp",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Dad's Office Desk Lamp",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "switch.dads_office_fan",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Dad's Office Fan"
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.dads_bath_vanity",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Dad's Bathroom Vanity",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.dads_closet_ceiling",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Dad's Closet Light",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.family_room_main",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Family Room Lights",
+      "brightness": 195,
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.hallway_main",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Hallway Lights",
+      "brightness": 175,
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.bathroom_vanity",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Bathroom Vanity",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.guest_room_main",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Guest Room Main",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.guest_room_lamp",
+    "state": "off",
+    "attributes": {
+      "friendly_name": "Guest Room Lamp",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.lizzies_room_main",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Lizzie's Room Lights",
+      "brightness": 210,
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-11-01T12:00:00.000000+00:00",
+    "last_reported": "2026-11-01T12:00:00.000000+00:00",
+    "last_updated": "2026-11-01T12:00:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.lizzies_reading_lamp",
+    "state": "on",
+    "attributes": {
+      "friendly_name": "Lizzie's Reading Lamp",
+      "brightness": 170,
+      "supported_color_modes": [
+        "brightness"
+      ]
     },
     "last_changed": "2026-11-01T12:00:00.000000+00:00",
     "last_reported": "2026-11-01T12:00:00.000000+00:00",

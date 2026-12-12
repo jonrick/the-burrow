@@ -30,11 +30,13 @@ export type FeedConfig = {
   id: CalendarFeedId;
   refreshToken: string | null;
   calendarId: string | null;
+  icsUrl: string | null;
   /**
    * Both halves of THIS FEED's own credentials — its refresh token and its
-   * calendar id. Deliberately says nothing about the OAuth client: a feed can
-   * be configured and still have nowhere to exchange its token, and conflating
-   * the two would make one missing setting look like the other.
+   * calendar id — or an `.ics` feed URL. Deliberately says nothing about the
+   * OAuth client: a feed can be configured and still have nowhere to exchange
+   * its token, and conflating the two would make one missing setting look like
+   * the other.
    */
   configured: boolean;
   /** The OAuth client this feed refreshes with: its own pair, else the shared one. */
@@ -108,11 +110,13 @@ export function feedConfig(id: CalendarFeedId): FeedConfig {
   if (id === 'family') {
     const refreshToken = envValue('BURROW_CAL_FAMILY_REFRESH_TOKEN');
     const calendarId = envValue('BURROW_CAL_FAMILY_CALENDAR_ID');
+    const icsUrl = envValue('BURROW_CAL_FAMILY_ICS_URL');
     return {
       id,
       refreshToken,
       calendarId,
-      configured: !!refreshToken && !!calendarId,
+      icsUrl,
+      configured: (!!refreshToken && !!calendarId) || !!icsUrl,
       client: oauthClientFor(id),
       username: null,
       labelOverride: null,
@@ -123,11 +127,13 @@ export function feedConfig(id: CalendarFeedId): FeedConfig {
   // default here, because 'primary' means "whatever this account's own calendar
   // is" and that is exactly what the work feed wants.
   const calendarId = envValue('BURROW_CAL_WORK_CALENDAR_ID') ?? 'primary';
+  const icsUrl = envValue('BURROW_CAL_WORK_ICS_URL');
   return {
     id,
     refreshToken,
     calendarId,
-    configured: !!refreshToken && !!calendarId,
+    icsUrl,
+    configured: (!!refreshToken && !!calendarId) || !!icsUrl,
     client: oauthClientFor(id),
     username: envValue('BURROW_CAL_WORK_PERSON') ?? DEFAULT_WORK_USERNAME,
     labelOverride: envValue('BURROW_CAL_WORK_LABEL'),
@@ -208,7 +214,7 @@ export function anyConfigured(): boolean {
  * perfectly good refresh token and have nowhere to take it.
  */
 export function liveFeeds(): FeedConfig[] {
-  return feedConfigs().filter(({ configured, client }) => configured && !!client);
+  return feedConfigs().filter(({ configured, client, icsUrl }) => configured && (!!client || !!icsUrl));
 }
 
 type FeedRow = {
@@ -423,7 +429,7 @@ export function seedFeeds(db: DB, at: number): void {
       // work feed bound to nobody keeps reporting that first — the binding is
       // the more specific error, and a client that is merely absent is named by
       // its own settings anyway.
-      const missingClient = config.configured && !config.client;
+      const missingClient = !!config.refreshToken && !!config.calendarId && !config.client;
       // Seeding runs at process start, which is the human act of restarting the
       // service — so it is also the moment a `disconnected` feed gets one more
       // chance. A pause is a deliberate choice and survives; a connection and

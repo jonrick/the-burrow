@@ -99,8 +99,8 @@
   --pat-glow-4:    #ffffff;
   --pat-wash:      rgba(246,201,90,.38);
   --pat-scrim:     rgba(10,2,3,.55);
-  --pat-door-1:    #1d5a56;
-  --pat-door-2:    #0d3b39;
+  --pat-door-1:    #24272b;
+  --pat-door-2:    #16181b;
   --pat-door-line: #ffe9a6;
   --pat-orb-1:     #fffbe8;
   --pat-orb-2:     #f6c95a;
@@ -144,8 +144,8 @@
 :root[data-theme="base"],
 :root:not([data-theme]) {
   /* ground */
-  --bg:         #0d3b39;   /* deep teal — the page */
-  --bg-2:       #0a302e;
+  --bg:         #141517;   /* almost-black charcoal — the page */
+  --bg-2:       #1c1e21;
 
   /* card surfaces */
   --surface:    #f8f0de;   /* cream — the printed card */
@@ -157,7 +157,7 @@
   --line-soft:  #d9c48f;
 
   /* ink ON A CARD */
-  --ink:        #1c2a29;
+  --ink:        #18191c;
   --ink-2:      #5c5340;
   --ink-3:      #7a6f56;   /* decoration only, never text */
 
@@ -171,7 +171,7 @@
   /* accents */
   --accent:     #8e2b2b;   /* oxblood — actions, counts, CTA */
   --accent-ink: #8e2b2b;   /* accent TEXT on cream, including surface-3 */
-  --accent-2:   #0f4c4a;   /* deep teal — success, secondary */
+  --accent-2:   #2a2d32;   /* charcoal — success, secondary */
   --gold:       #b8912a;
   --gold-ink:   #735614;   /* readable on the deepest cream */
   --disabled-bg: #e6d5b2;
@@ -182,7 +182,7 @@
      --cal-*    the feed's ink ON A CARD (a day cell, the day detail)
      --on-cal-* the same feed's ink ON THE GROUND (the legend, the masthead)
      family is derived from --accent-2 / --on-ok, work from --accent / --on-accent. */
-  --cal-family:    #0f4c4a;
+  --cal-family:    #2a2d32;
   --cal-work:      #8e2b2b;
   --cal-today:     #8e2b2b;
   --on-cal-family: #8fd0a8;
@@ -191,10 +191,10 @@
 
   --glow:       rgba(201,162,39,.22);
   --glow-2:     rgba(142,43,43,.18);
-  /* The page behind a pop-up: --bg at .78, the More sheet's backdrop as one colour. */
-  --backdrop:   rgba(13,59,57,.78);
-  --shadow:     5px 5px 0 rgba(12,44,42,.45);
-  --shadow-sm:  2px 2px 0 rgba(12,44,42,.45);
+  /* The page behind a pop-up: --bg at .82, the More sheet's backdrop as one colour. */
+  --backdrop:   rgba(18,19,22,.82);
+  --shadow:     5px 5px 0 rgba(0,0,0,.55);
+  --shadow-sm:  2px 2px 0 rgba(0,0,0,.55);
 
   /* Marauder's Map */
   --candle:      #e8b93f;
@@ -289,7 +289,7 @@
   --line-soft:  #e2cf9a;
 
   /* ink ON A CARD */
-  --ink:        #1c2a29;
+  --ink:        #18191c;
   --ink-2:      #5c5340;
   --ink-3:      #7a6f56;   /* decoration only, never text */
 

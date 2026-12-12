@@ -13,13 +13,15 @@ import { kitPicture, type KitLists } from '../kit/kit.ts';
 /** The masthead's size on the page, in CSS px: the kit's 1800 by 250 at 1400 wide. */
 export const MASTHEAD_PX = { width: 1400, height: 194 } as const;
 
-export function Masthead({ kit }: { kit?: KitLists }) {
+export function Masthead({ kit, dailyTitle = 'The Daily Burrow' }: { kit?: KitLists; dailyTitle?: string }) {
   const picture = kitPicture('root', 'masthead', 'card', kit);
   const [failed, setFailed] = useState<string | null>(null);
-  if (!picture || failed === picture.src) return <h1 className="wall-front-title">The Daily Burrow</h1>;
+  if (dailyTitle !== 'The Daily Burrow' || !picture || failed === picture.src) {
+    return <h1 className="wall-front-title">{dailyTitle}</h1>;
+  }
   return (
     <h1 className="wall-front-title">
-      <img className="wall-front-masthead" src={picture.src} alt="The Daily Burrow" width={MASTHEAD_PX.width} height={MASTHEAD_PX.height} draggable={false} onError={() => setFailed(picture.src)} />
+      <img className="wall-front-masthead" src={picture.src} alt={dailyTitle} width={MASTHEAD_PX.width} height={MASTHEAD_PX.height} draggable={false} onError={() => setFailed(picture.src)} />
     </h1>
   );
 }

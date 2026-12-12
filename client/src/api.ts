@@ -752,7 +752,7 @@ export type MapLiveState = {
     room: string;
     at: string | null;
     mode: 'awake' | 'resting' | 'den';
-  };
+  } | null;
   roomArt: Record<string, MapRoomArt>;
   spells: MapSpell[];
   spellZones: MapSpellZone[];
@@ -2940,6 +2940,7 @@ export const api = {
   gcSync: () => gcCall<GCSyncResponse>('/sync', { method: 'POST' }),
   ankiPublication: () => call<{ pending: boolean; error: string | null }>('/api/m/scriptorium/anki/publication'),
   retryAnkiPublication: () => call<{ pending: boolean; error: string | null }>('/api/m/scriptorium/anki/publication/retry', { method: 'POST', body: '{}' }),
+  branding: () => call<HouseBranding>('/api/branding'),
   session: () => call<SessionPayload>('/api/session'),
   signIn: (username: string, secret: string) =>
     call<Person>('/api/session', { method: 'POST', body: JSON.stringify({ username, secret }) }),
@@ -3711,6 +3712,7 @@ export const api = {
       /** The house season; the wall follows a parent's switch on its next read. */
       season?: SeasonPayload;
       branding?: HouseBranding;
+      pat?: boolean;
       blocks: {
         christmas?: ChristmasPanelBlock;
         scriptorium?: { people: PanelProgress[]; verse: { reference: string; text: string } | null };

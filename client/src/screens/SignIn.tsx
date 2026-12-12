@@ -4,7 +4,7 @@ import { Masthead } from '../ui.tsx';
 
 const LAST_USERNAME = 'burrow:last-username';
 
-export function SignIn({ onDone }: { onDone: () => void }) {
+export function SignIn({ onDone, houseName }: { onDone: () => void; houseName?: string }) {
   const [username, setUsername] = useState(() => localStorage.getItem(LAST_USERNAME) ?? '');
   const [password, setPassword] = useState('');
   const [note, setNote] = useState('');
@@ -30,7 +30,7 @@ export function SignIn({ onDone }: { onDone: () => void }) {
     <div className="app">
       <div className="weave" />
       <div className="inner touch">
-        <Masthead sub="sign in" />
+        <Masthead houseName={houseName} sub="sign in" />
         <div className="signin">
           <form
             aria-busy={busy}
