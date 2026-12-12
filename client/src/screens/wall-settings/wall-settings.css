@@ -1,0 +1,144 @@
+/* ============================================================
+   THE PARENTS' WALL SETTINGS — Hub
+   Tokens only, nothing transitions a colour, high-contrast
+   ink scales (--on-* on ground, --ink* on parchment cards).
+   ============================================================ */
+
+.wall-settings {
+  display: grid;
+  gap: 20px;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 12px var(--page-gutter) 40px;
+  color: var(--on-bg);
+}
+
+.wall-settings-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wall-settings-head h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--on-bg);
+}
+
+.wall-settings-sub {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--on-bg-2);
+}
+
+.wall-settings-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--gold);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.wall-settings-open:hover,
+.wall-settings-open:focus-visible {
+  background: var(--surface-2);
+  outline: none;
+}
+
+.wall-settings-open:focus-visible {
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+.wall-settings-group {
+  display: grid;
+  gap: 8px;
+}
+
+.wall-settings-kicker {
+  margin: 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.wall-settings-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line-soft);
+  box-shadow: var(--shadow-sm);
+  overflow: clip;
+}
+
+.wall-settings-list li {
+  border-bottom: 1.5px solid var(--surface-3);
+}
+
+.wall-settings-list li:last-child {
+  border-bottom: 0;
+}
+
+.wall-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding: 12px 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wall-settings-row:hover,
+.wall-settings-row:focus-visible {
+  background: var(--surface-2);
+  outline: none;
+}
+
+.wall-settings-row:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+.wall-settings-row-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wall-settings-row-label {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.wall-settings-row-desc {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+.wall-settings-chevron {
+  flex: none;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--gold-ink);
+  font-weight: 600;
+}

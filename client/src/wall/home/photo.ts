@@ -1,6 +1,14 @@
 import type { PensievePanelBlock } from '../../api.ts';
 import { statusLine } from '../../pensieve.ts';
 import { PENSIEVE_TURN_MS, wallSlides } from '../../screens/PensieveWall.tsx';
+import { HOUSE_TZ, houseDay } from './header.ts';
+
+const SHORT_DATE = new Intl.DateTimeFormat('en-US', {
+  timeZone: HOUSE_TZ,
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+});
 
 /** The photo card turns on the Pensieve's own interval (ISC-23). */
 export const PHOTO_TURN_MS = PENSIEVE_TURN_MS;
@@ -20,6 +28,25 @@ export function photoCard(block: PensievePanelBlock | null | undefined, index: n
   if (slides.length === 0) return { kind: 'empty', line: statusLine(block.status, false) ?? 'No photos from this day yet.' };
   const at = ((index % slides.length) + slides.length) % slides.length;
   const slide = slides[at]!;
+  const takenMs = slide.takenAt ? Date.parse(slide.takenAt) : NaN;
+  const today = houseDay(new Date());
+  const thisYear = Number(today.slice(0, 4));
+  if (Number.isFinite(takenMs)) {
+    const takenDate = new Date(takenMs);
+    const takenDay = houseDay(takenDate);
+    if (takenDay.slice(5, 10) === today.slice(5, 10) && slide.year < thisYear) {
+      return { kind: 'photo', src: slide.src, caption: `On this day, ${slide.year}`, ago: slide.ago };
+    }
+    return {
+      kind: 'photo',
+      src: slide.src,
+      caption: SHORT_DATE.format(takenDate),
+      ago: slide.place ?? (slide.ago && slide.ago !== 'this year' ? slide.ago : 'Family Album'),
+    };
+  }
+  if (slide.ago === 'this year') {
+    return { kind: 'photo', src: slide.src, caption: 'Family Album', ago: String(slide.year) };
+  }
   return { kind: 'photo', src: slide.src, caption: `On this day, ${slide.year}`, ago: slide.ago };
 }
 

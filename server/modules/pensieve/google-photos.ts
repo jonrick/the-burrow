@@ -53,19 +53,12 @@ export function parseGooglePhotosHtml(html: string, zone = tz()): GooglePhotoEnt
   const seen = new Set<string>();
   const entries: GooglePhotoEntry[] = [];
 
-  // Match Google Photos image base URLs (e.g. https://lh3.googleusercontent.com/pw/...)
-  // followed optionally by dimensions and a 13-digit millisecond timestamp in the JSON array.
-  const urlRe = /"(https:\/\/lh3\.googleusercontent\.com\/(?:pw\/)?[A-Za-z0-9_-]{20,})"(?:,\s*\d+,\s*\d+(?:,\s*null)*,\s*(\d{13}))?/g;
-  let match: RegExpExecArray | null;
-  while ((match = urlRe.exec(html)) !== null) {
-    const baseUrl = match[1]!;
-    if (seen.has(baseUrl)) continue;
-    // Skip tiny UI/avatar/icon URLs that lack /pw/ or are clearly non-photo
-    if (!baseUrl.includes('/pw/') && baseUrl.length < 60) continue;
+  const pushEntry = (baseUrl: string, ms: number | null, w: number, h: number) => {
+    if (seen.has(baseUrl)) return;
     seen.add(baseUrl);
 
-    const ms = match[2] ? Number(match[2]) : Date.now();
-    const d = Number.isFinite(ms) && ms > 946684800000 ? new Date(ms) : new Date();
+    const validMs = ms !== null && Number.isFinite(ms) && ms > 946684800000 ? ms : Date.now();
+    const d = new Date(validMs);
     const takenAt = d.toISOString();
     const day = dayOf(d.getTime(), zone);
     const year = Number(day.slice(0, 4));
@@ -84,11 +77,31 @@ export function parseGooglePhotosHtml(html: string, zone = tz()): GooglePhotoEnt
         place: null,
         kind: 'image',
         durationSec: null,
-        w: 1600,
-        h: 1200,
+        w,
+        h,
         people: [],
       },
     });
+  };
+
+  // Primary scan: Google Photos AF_initDataCallback photo arrays hold [baseUrl, w, h, ...], timestampMs
+  const jsonRe = /\["(https:\/\/lh3\.googleusercontent\.com\/pw\/[A-Za-z0-9_-]{20,})",(\d+),(\d+)/g;
+  let match: RegExpExecArray | null;
+  while ((match = jsonRe.exec(html)) !== null) {
+    const baseUrl = match[1]!;
+    const w = Number(match[2]) || 1600;
+    const h = Number(match[3]) || 1200;
+    const tail = html.slice(match.index + match[0].length, match.index + match[0].length + 220);
+    const tsMatch = /\],(\d{13}),/.exec(tail);
+    pushEntry(baseUrl, tsMatch ? Number(tsMatch[1]) : null, w, h);
+  }
+
+  // Fallback scan for any remaining /pw/ URLs not matched by the JSON array shape
+  const urlRe = /"(https:\/\/lh3\.googleusercontent\.com\/(?:pw\/)?[A-Za-z0-9_-]{20,})"(?:,\s*\d+,\s*\d+(?:,\s*null)*,\s*(\d{13}))?/g;
+  while ((match = urlRe.exec(html)) !== null) {
+    const baseUrl = match[1]!;
+    if (!baseUrl.includes('/pw/') && baseUrl.length < 60) continue;
+    pushEntry(baseUrl, match[2] ? Number(match[2]) : null, 1600, 1200);
   }
 
   return entries;

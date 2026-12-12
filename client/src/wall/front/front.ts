@@ -197,6 +197,7 @@ export function inWords(names: readonly string[]): string {
 }
 
 const MONTH_DAY = new Intl.DateTimeFormat('en-US', { timeZone: HOUSE_TZ, month: 'long', day: 'numeric' });
+const LONG_DATE = new Intl.DateTimeFormat('en-US', { timeZone: HOUSE_TZ, month: 'long', day: 'numeric', year: 'numeric' });
 
 /**
  * The caption under the lead (ISC-44, ISC-130): who is in it, as the Pensieve's
@@ -206,7 +207,12 @@ const MONTH_DAY = new Intl.DateTimeFormat('en-US', { timeZone: HOUSE_TZ, month: 
  */
 export function leadCaption(slide: PensieveSlide, now: Date): { who: string | null; when: string } {
   const who = slide.people.length ? inWords(slide.people) : null;
-  const when = [`${MONTH_DAY.format(now)}, ${slide.year}`, agoWords(slide.year, now), slide.place].filter(Boolean).join(' · ');
+  const takenMs = slide.takenAt ? Date.parse(slide.takenAt) : NaN;
+  const datePart = Number.isFinite(takenMs)
+    ? LONG_DATE.format(new Date(takenMs))
+    : `${MONTH_DAY.format(now)}, ${slide.year}`;
+  const agoPart = Number(houseDay(now).slice(0, 4)) > slide.year ? agoWords(slide.year, now) : null;
+  const when = [datePart, agoPart, slide.place].filter(Boolean).join(' · ');
   return { who, when };
 }
 
