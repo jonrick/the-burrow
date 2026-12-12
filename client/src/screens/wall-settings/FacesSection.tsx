@@ -110,32 +110,58 @@ export function NamesLine({ person, busy, onSave }: { person: Person; busy: bool
 }
 
 /** Screen 8: the faces the photo library knows, one tap to choose. */
-export function Chooser({ person, page, busy, problem, onPick, onBack }: {
+export function Chooser({ person, page, busy, problem, onPick, onUpload, onBack }: {
   person: Person;
   page: FacesPage;
   busy: boolean;
   problem: string | null;
   onPick: (personId: string | null) => void;
+  onUpload?: (file: File) => void;
   onBack: () => void;
 }) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const chosen = page.library.find((face) => face.id === person.photo) ?? null;
+  const previewFace = chosen?.face ?? (person.photo === 'uploaded' ? person.face : null);
   return (
     <section className="wsf" aria-label={`${person.name}'s face`}>
       <div className="wsf-bar">
         <BackButton label="Back to Faces" onBack={onBack} />
-        <div className="wsf-title"><h1>{person.name}'s face</h1><p>from the photo library</p></div>
+        <div className="wsf-title"><h1>{person.name}'s face</h1><p>on the kitchen wall</p></div>
       </div>
       <div className="wsf-card">
         <p className="wsf-label">On the wall</p>
         <div className="wsf-preview">
-          <Ring face={chosen?.face ?? null} name={person.name} big />
+          <Ring face={previewFace} name={person.name} big />
           <div><span>like this:</span><time>4:30 PM</time><b>{person.name}'s practice</b></div>
         </div>
       </div>
       <div className="wsf-card">
+        {onUpload ? (
+          <>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              hidden
+              onChange={(event) => {
+                const file = event.currentTarget.files?.[0];
+                event.currentTarget.value = '';
+                if (file) onUpload(file);
+              }}
+            />
+            <button
+              type="button"
+              className="wsf-btn wsf-wide"
+              disabled={busy}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              {person.photo === 'uploaded' ? 'Upload a different photo' : 'Upload a photo'}
+            </button>
+          </>
+        ) : null}
         <p className="wsf-label">Faces it knows <em>{page.library.length === 1 ? '1 person' : `${page.library.length} people`}</em></p>
         {page.library.length === 0 ? (
-          <p className="wsf-note">{page.library_connected ? 'The photo library knows no faces by name yet.' : 'The photo library is not connected, so it has no faces to choose from.'}</p>
+          <p className="wsf-note">{page.library_connected ? 'The photo library knows no faces by name yet.' : 'No Immich face library connected — upload a photo above or use the letter below.'}</p>
         ) : (
           <div className="wsf-library">
             {page.library.map((face) => {
@@ -204,6 +230,11 @@ export function FacesSection({ go }: WallSettingsSectionProps) {
           const userId = person.id;
           setPickProblem(null);
           void land(() => facesApi.choose(userId, personId)).then((problem) => { if (mounted.current) setPickProblem(problem); });
+        }}
+        onUpload={(file) => {
+          const userId = person.id;
+          setPickProblem(null);
+          void land(() => facesApi.upload(userId, file)).then((problem) => { if (mounted.current) setPickProblem(problem); });
         }}
       />
     );

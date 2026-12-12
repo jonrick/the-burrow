@@ -17,24 +17,84 @@
  * `/person/:id/face`. Never in an export, an audit row or a commit.
  */
 
+import { getUser } from '../../actor.ts';
 import { audit } from '../../audit.ts';
 import { demoFacePath, demoImageResponse, isPensieveDemo } from '../../demo/index.ts';
 import type { DB, Migration } from '../../db.ts';
-import { badRequest, HttpError, notFound } from '../../lib/http.ts';
+import { badRequest, forbidden, HttpError, notFound } from '../../lib/http.ts';
 import type { PanelAnswer } from '../../lib/lane-seams.ts';
-import { inNets } from '../../lib/nets.ts';
+import { inNets, wallNets } from '../../lib/nets.ts';
 import { nameFor } from '../../lib/guests.ts';
 import { exactKeys, fileText, jsonRows } from '../../lib/restore.ts';
+import { readRequestBody } from '../../lib/request-body.ts';
 import { hasLineBreak, type TextNormalization } from '../../lib/text.ts';
 import type { Ctx, ExportFile, PanelApiCtx, RestorePeople, Route, ViewCtx } from '../../module.ts';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { faceResponse } from './bytes.ts';
+import { imageType } from './cache.ts';
 import { immichConfig } from './immich.ts';
 import { uuid } from './items.ts';
 import { familyPerson, requireParent } from './mapping.ts';
 import { storedPeople } from './sync.ts';
 import { knownPerson, peopleList } from './view.ts';
+
+const FACES_DIR = resolve(import.meta.dir, '../../..', 'var', 'faces');
+const MAX_FACE_BYTES = 5 * 1024 * 1024;
+const SAFE_USER_ID = /^[A-Za-z0-9_-]{1,64}$/;
+
+function uploadedFacePath(userId: string): string | null {
+  return SAFE_USER_ID.test(userId) ? join(FACES_DIR, userId) : null;
+}
+
+function uploadedFaceVersion(userId: string): string | null {
+  const path = uploadedFacePath(userId);
+  if (!path || !existsSync(path)) return null;
+  try {
+    const stat = statSync(path);
+    return stat.isFile() && stat.size > 0 ? Math.trunc(stat.mtimeMs).toString(36) : null;
+  } catch {
+    return null;
+  }
+}
+
+function uploadedFaceResponse(userId: string): Response | null {
+  const path = uploadedFacePath(userId);
+  if (!path || !existsSync(path)) return null;
+  let bytes: Uint8Array;
+  try {
+    bytes = new Uint8Array(readFileSync(path));
+  } catch {
+    return null;
+  }
+  const type = imageType(bytes);
+  if (!type) return null;
+  return new Response(bytes as unknown as BodyInit, {
+    status: 200,
+    headers: {
+      'content-type': type,
+      'cache-control': 'private, max-age=3600',
+      'x-content-type-options': 'nosniff',
+    },
+  });
+}
+
+function deleteUploadedFace(userId: string): void {
+  const path = uploadedFacePath(userId);
+  if (!path || !existsSync(path)) return;
+  try {
+    unlinkSync(path);
+  } catch {
+    // Ignore ENOENT / already deleted
+  }
+}
+
+function familyReader(ctx: Ctx): string {
+  const id = ctx.actor.kind === 'user' ? ctx.actor.user.id : ctx.actor.kind === 'agent' ? ctx.actor.user_id : null;
+  const person = id ? getUser(ctx.db, id) : null;
+  if (!person || person.disabled_at || person.role === 'guest') throw forbidden('Pensieve is for the family.');
+  return person.id;
+}
 
 export const READY: boolean = true;
 
@@ -177,12 +237,19 @@ export function panelPeople(ctx: ViewCtx): WallPersonView[] | undefined {
   const demo = isPensieveDemo(ctx.db);
   return members(ctx.db).map((member) => {
     const row = rows.get(member.id);
-    const face = knownFace(ctx.db, row?.personId ?? null);
+    const uploaded = uploadedFaceVersion(member.id);
+    const face = uploaded ? null : knownFace(ctx.db, row?.personId ?? null);
     return {
       id: member.id,
       name: nameFor(ctx.db, member.id, member.name, null),
       names: namesOf(member, row?.names),
-      face: face ? wallFaceSrc(member.id, face) : demo ? wallFaceSrc(member.id, '00000000') : null,
+      face: uploaded
+        ? wallFaceSrc(member.id, uploaded)
+        : face
+          ? wallFaceSrc(member.id, face)
+          : demo
+            ? wallFaceSrc(member.id, '00000000')
+            : null,
     };
   });
 }
@@ -196,8 +263,12 @@ export function facesPanelApi({ db, req, ip, method, subPath }: PanelApiCtx): Pa
     const p = demoFacePath(match[1]!);
     if (p) return demoImageResponse(p);
   }
-  if (!inNets(ip, process.env.BURROW_WALL_NETS)) return null;
+  if (!inNets(ip, wallNets())) return null;
   const member = familyPerson(db, match[1]);
+  if (member) {
+    const uploaded = uploadedFaceResponse(member.id);
+    if (uploaded) return uploaded;
+  }
   const face = member ? knownFace(db, faceRows(db).get(member.id)?.personId ?? null) : null;
   if (!face) throw notFound('no such face');
   return faceResponse(db, face, req.signal);
@@ -232,6 +303,17 @@ function facesPage(db: DB, viewerId: string): FacesPage {
     library_connected: Boolean(immichConfig() && storedPeople(db)),
     people: members(db).map((member) => {
       const row = rows.get(member.id);
+      const uploaded = uploadedFaceVersion(member.id);
+      if (uploaded) {
+        return {
+          id: member.id,
+          name: nameFor(db, member.id, member.name, viewerId),
+          names: namesOf(member, row?.names),
+          first_name_only: firstNameOnly(member, row?.names),
+          photo: 'uploaded',
+          face: `/api/m/pensieve/faces/${encodeURIComponent(member.id)}/image?v=${uploaded}`,
+        };
+      }
       const photo = knownFace(db, row?.personId ?? null);
       return {
         id: member.id,
@@ -263,6 +345,36 @@ export const ROUTES: Route[] = [
     const viewer = requireParent(ctx);
     return facesPage(ctx.db, viewer);
   } },
+  // Serve a directly uploaded portrait photo for a family member.
+  { method: 'GET', path: '/faces/:id/image', scope: 'pensieve:read', handler: ctx => {
+    familyReader(ctx);
+    const member = target(ctx);
+    const res = uploadedFaceResponse(member.id);
+    if (!res) throw notFound('no uploaded face');
+    return res;
+  } },
+  // Upload a portrait photo directly for a family member (JPEG, PNG, or WebP up to 5 MB).
+  { method: 'POST', path: '/faces/:id/upload', scope: 'pensieve:write', admin: true, handler: async ctx => {
+    const viewer = requireParent(ctx);
+    const member = target(ctx);
+    const form = await readRequestBody(ctx.req, { format: 'multipart' });
+    const file = form.get('file');
+    if (!(file instanceof Blob) || file.size === 0 || file.size > MAX_FACE_BYTES) {
+      throw badRequest('Choose an image under 5 MB.');
+    }
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const type = imageType(bytes);
+    if (!type) throw badRequest('Choose a JPEG, PNG, or WebP photo.');
+    const path = uploadedFacePath(member.id);
+    if (!path) throw badRequest('Invalid person id.');
+    mkdirSync(FACES_DIR, { recursive: true });
+    writeFileSync(path, bytes);
+    ctx.db.transaction(() => {
+      write(ctx.db, member.id, null, faceRows(ctx.db).get(member.id)?.names ?? []);
+      audit(ctx.db, ctx.actor, 'pensieve.face.uploaded', member.id, { bytes: bytes.byteLength, type });
+    }).immediate();
+    return facesPage(ctx.db, viewer);
+  } },
   // Choose a face the photo library knows, or null to go back to the letter.
   { method: 'PUT', path: '/faces/:id/photo', scope: 'pensieve:write', admin: true, handler: async ctx => {
     const viewer = requireParent(ctx);
@@ -274,6 +386,7 @@ export const ROUTES: Route[] = [
       if (!personId || !knownPerson(ctx.db, personId, null)) throw badRequest('Choose a face the photo library knows.');
     }
     ctx.db.transaction(() => {
+      deleteUploadedFace(member.id);
       write(ctx.db, member.id, personId, faceRows(ctx.db).get(member.id)?.names ?? []);
       audit(ctx.db, ctx.actor, personId ? 'pensieve.face.chosen' : 'pensieve.face.cleared', member.id, {});
     }).immediate();

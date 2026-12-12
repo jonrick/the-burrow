@@ -27,6 +27,16 @@ export const facesApi = {
   /** A face the photo library knows, or null for the letter. */
   choose: (userId: string, personId: string | null) =>
     call<FacesPage>(`${BASE}/${encodeURIComponent(userId)}/photo`, { method: 'PUT', body: JSON.stringify({ personId }) }),
+  /** Upload a portrait photo directly for this person. */
+  upload: (userId: string, file: File) => {
+    const form = new FormData();
+    form.append('file', file);
+    return call<FacesPage>(`${BASE}/${encodeURIComponent(userId)}/upload`, {
+      method: 'POST',
+      headers: {},
+      body: form,
+    });
+  },
   /** The names a title may call this person; none goes back to their first name. */
   names: (userId: string, names: string[]) =>
     call<FacesPage>(`${BASE}/${encodeURIComponent(userId)}/names`, { method: 'PUT', body: JSON.stringify({ names }) }),
