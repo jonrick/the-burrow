@@ -10,6 +10,8 @@ import { problemOf, type TimerAnswer, type TimerStartAsk } from './flow.ts';
 
 export const TIMER_START_URL = '/api/panel/m/map/timer-start';
 export const TIMER_CANCEL_URL = '/api/panel/m/map/timer-cancel';
+export const TIMER_STOP_URL = '/api/panel/m/map/timer-stop';
+export const TIMER_ANNOUNCE_URL = '/api/panel/m/map/timer-announce';
 
 /** A fresh request id: 16 random bytes as hex. */
 export function requestId(): string {
@@ -39,5 +41,21 @@ export const sendTimerCancel: TimerSend = async (ask) => {
     const failed = error as { status?: unknown; body?: { reason?: unknown } };
     const status = typeof failed?.status === 'number' ? failed.status : null;
     return { kind: 'answer', ok: false, problem: problemOf(status, failed?.body?.reason) };
+  }
+};
+
+export const sendTimerStop = async (): Promise<void> => {
+  try {
+    await call<{ ok: true }>(TIMER_STOP_URL, { method: 'POST', body: JSON.stringify({}) });
+  } catch {
+    // Best-effort satellite alarm stop; the wall card already dismisses locally.
+  }
+};
+
+export const sendTimerAnnounce = async (name: string | null): Promise<void> => {
+  try {
+    await call<{ ok: true }>(TIMER_ANNOUNCE_URL, { method: 'POST', body: JSON.stringify({ name }) });
+  } catch {
+    // Best-effort one-shot announcement when a wall timer finishes.
   }
 };

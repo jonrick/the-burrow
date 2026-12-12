@@ -44,7 +44,7 @@ import type { Actor } from '../../auth.ts';
 import type { DB } from '../../db.ts';
 import { currentHomeAssistant } from '../../ha.ts';
 import { badRequest, json, notFound } from '../../lib/http.ts';
-import { inNets } from '../../lib/nets.ts';
+import { inNets, wallNets } from '../../lib/nets.ts';
 import type { PanelAnswer } from '../../lib/lane-seams.ts';
 import type { PanelApiCtx } from '../../module.ts';
 
@@ -196,6 +196,10 @@ export type TimerStartDeps = {
   /** `BURROW_WALL_NETS`, read on every request. */
   nets: () => string | undefined;
   now: () => number;
+  /** Optional best-effort handler to stop a ringing alarm on the wall satellite. */
+  stopAlarm?: (signal?: AbortSignal) => Promise<boolean>;
+  /** Optional best-effort handler to announce a finished wall timer once. */
+  announceDone?: (message: string, signal?: AbortSignal) => Promise<boolean>;
 };
 
 /** Every outcome the route can answer with, as the wall reads it. */
@@ -205,6 +209,8 @@ export type TimerStartAnswer = { ok: true } | { ok: false; reason: Exclude<Timer
 /** The routes' paths under the Map's wall mount. */
 export const TIMER_START_PATH = '/timer-start';
 export const TIMER_CANCEL_PATH = '/timer-cancel';
+export const TIMER_STOP_PATH = '/timer-stop';
+export const TIMER_ANNOUNCE_PATH = '/timer-announce';
 /** A repeat of the same request id inside this long gets the first answer, and nothing is sent again. */
 export const TIMER_REPEAT_MS = 5 * 60_000;
 /** At most this many timers started by touch inside TIMER_BURST_MS: a child pressing every button starts a few, not dozens. */
@@ -233,12 +239,42 @@ export function createTimerStartApi(deps: TimerStartDeps): (ctx: PanelApiCtx) =>
     audit(db, WALL, action, 'timer', { outcome, seconds, named });
 
   return async (ctx) => {
+    const isAnnounce = ctx.subPath === TIMER_ANNOUNCE_PATH;
+    const isStop = ctx.subPath === TIMER_STOP_PATH;
     const isStart = ctx.subPath === TIMER_START_PATH;
     const isCancel = ctx.subPath === TIMER_CANCEL_PATH;
-    if (!isStart && !isCancel) return null;
+    if (!isAnnounce && !isStop && !isStart && !isCancel) return null;
     if (ctx.method !== 'POST') return null;
     if (ctx.req.headers.has('cf-connecting-ip')) throw notFound();
     if (!inNets(ctx.ip, deps.nets())) throw notFound();
+
+    if (isAnnounce) {
+      const body = await ctx.body<unknown>();
+      if (!isRecord(body) || Object.keys(body).join() !== 'name') {
+        audit(ctx.db, WALL, 'map.panel.timer.announce', 'timer', { named: false, announced: false });
+        throw badRequest('expected { name }');
+      }
+      const name = body.name === null ? null : isName(body.name) ? body.name : undefined;
+      if (name === undefined) {
+        audit(ctx.db, WALL, 'map.panel.timer.announce', 'timer', { named: false, announced: false });
+        throw badRequest('that name is not on the list');
+      }
+      const label = name ? `${name[0]!.toUpperCase()}${name.slice(1)} timer` : 'Your timer';
+      const message = `${label} is done.`;
+      const announced = deps.announceDone
+        ? await deps.announceDone(message, AbortSignal.timeout(TIMER_SEND_MS)).catch(() => false)
+        : false;
+      audit(ctx.db, WALL, 'map.panel.timer.announce', 'timer', { named: Boolean(name), announced });
+      return json({ ok: true, announced });
+    }
+
+    if (isStop) {
+      const stopped = deps.stopAlarm
+        ? await deps.stopAlarm(AbortSignal.timeout(TIMER_SEND_MS)).catch(() => false)
+        : false;
+      audit(ctx.db, WALL, 'map.panel.timer.stop', 'timer', { stopped });
+      return json({ ok: true, stopped });
+    }
 
     const action = isCancel ? 'map.panel.timer.cancel' : 'map.panel.timer.start';
     const body = await ctx.body<unknown>();
@@ -338,10 +374,22 @@ function runStandaloneTimerIntent(body: TimerIntent): unknown {
 }
 
 const production = createTimerStartApi({
-  send: () => timerIntentSender() ?? (isStandaloneTimers() ? async (body) => runStandaloneTimerIntent(body) : null),
-  satellite: () => wallSatellite() ?? (isStandaloneTimers() ? STANDALONE_SATELLITE : null),
-  nets: () => process.env.BURROW_WALL_NETS,
+  send: () => (isStandaloneTimers() ? async (body) => runStandaloneTimerIntent(body) : timerIntentSender()),
+  satellite: () => (isStandaloneTimers() ? STANDALONE_SATELLITE : wallSatellite()),
+  nets: () => wallNets(),
   now: () => Date.now(),
+  stopAlarm: async (signal) => {
+    const house = currentHomeAssistant();
+    const sat = wallSatellite();
+    if (!house || !sat) return false;
+    return house.stopSatelliteAlarm(sat, signal);
+  },
+  announceDone: async (message, signal) => {
+    const house = currentHomeAssistant();
+    const entityId = process.env.BURROW_TIMER_ANNOUNCE_ENTITY?.trim();
+    if (!house || !entityId) return false;
+    return house.announceSatellite(entityId, message, signal);
+  },
 });
 
 /** The wall's start-a-timer route; null passes the request on. `index.ts` asks it only while READY. */

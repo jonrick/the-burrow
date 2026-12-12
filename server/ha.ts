@@ -686,6 +686,123 @@ export class HomeAssistantClient {
     return JSON.parse(new TextDecoder().decode(await boundedHABytes(response, 65_536)));
   }
 
+  /** Best-effort stop for a ringing timer/alarm on an Assist satellite device. */
+  async stopSatelliteAlarm(satelliteDeviceId: string, signal?: AbortSignal): Promise<boolean> {
+    if (!/^[0-9a-f]{32}$/.test(satelliteDeviceId)) return false;
+    let rawEntities: unknown;
+    try {
+      rawEntities = await this.registryRequest('config/entity_registry/list_for_display');
+    } catch {
+      return false;
+    }
+    const entries = Array.isArray(rawEntities)
+      ? rawEntities
+      : (rawEntities as { entities?: unknown })?.entities;
+    if (!Array.isArray(entries)) return false;
+
+    const deviceEntities = entries
+      .filter((e): e is Record<string, unknown> => Boolean(e && typeof e === 'object'))
+      .map((e) => ({
+        entity_id: (e.ei ?? e.entity_id) as unknown,
+        device_id: (e.di ?? e.device_id) as unknown,
+      }))
+      .filter(
+        (e): e is { entity_id: string; device_id: string } =>
+          typeof e.entity_id === 'string' && e.device_id === satelliteDeviceId,
+      );
+
+    let stopped = false;
+    const reqSignal = (ms: number) =>
+      signal ? AbortSignal.any([signal, AbortSignal.timeout(ms)]) : AbortSignal.timeout(ms);
+
+    for (const { entity_id } of deviceEntities) {
+      if (!entity_id.startsWith('media_player.')) continue;
+      try {
+        const res = await this.request('/api/services/media_player/media_stop', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ entity_id }),
+          signal: reqSignal(4_000),
+        });
+        if (res.ok) stopped = true;
+      } catch {
+        // Best-effort
+      }
+    }
+
+    for (const { entity_id } of deviceEntities) {
+      if (!entity_id.startsWith('timer_list.')) continue;
+      try {
+        const getRes = await this.request('/api/services/timer_list/get_timers?return_response', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ entity_id }),
+          signal: reqSignal(4_000),
+        });
+        if (!getRes.ok) continue;
+        const payload = JSON.parse(new TextDecoder().decode(await boundedHABytes(getRes, 65_536))) as {
+          service_response?: Record<string, unknown>;
+        };
+        const rawList = payload?.service_response?.[entity_id];
+        const timers = Array.isArray(rawList)
+          ? rawList
+          : rawList && typeof rawList === 'object' && Array.isArray((rawList as { timers?: unknown }).timers)
+            ? (rawList as { timers: unknown[] }).timers
+            : [];
+
+        for (const item of timers) {
+          if (!item || typeof item !== 'object') continue;
+          const rec = item as Record<string, unknown>;
+          const timerId = typeof rec.timer_id === 'string' ? rec.timer_id : typeof rec.id === 'string' ? rec.id : null;
+          if (!timerId) continue;
+          const st = typeof rec.status === 'string' ? rec.status : typeof rec.state === 'string' ? rec.state : '';
+          const rem = typeof rec.remaining === 'number' ? rec.remaining : typeof rec.seconds_left === 'number' ? rec.seconds_left : null;
+          if (st !== 'finished' && st !== 'ringing' && rem !== 0) continue;
+
+          const rmRes = await this.request('/api/services/timer_list/remove_timer', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ entity_id, timer_id: timerId }),
+            signal: reqSignal(4_000),
+          }).catch(() => null);
+          if (rmRes?.ok) {
+            stopped = true;
+            continue;
+          }
+          const cancelRes = await this.request('/api/services/timer_list/cancel_timer', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ entity_id, timer_id: timerId }),
+            signal: reqSignal(4_000),
+          }).catch(() => null);
+          if (cancelRes?.ok) stopped = true;
+        }
+      } catch {
+        // Best-effort
+      }
+    }
+
+    return stopped;
+  }
+
+  /** Send a one-shot spoken announcement to an Assist satellite entity. */
+  async announceSatellite(entityId: string, message: string, signal?: AbortSignal): Promise<boolean> {
+    if (!/^assist_satellite\.[a-z0-9_]+$/.test(entityId)) return false;
+    const clean = message.trim().slice(0, 120);
+    if (!clean) return false;
+    try {
+      const res = await this.request('/api/services/assist_satellite/announce', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ entity_id: entityId, message: clean }),
+        signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(5_000)]) : AbortSignal.timeout(5_000),
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  }
+
   async artwork(entityId: string): Promise<Response> {
     if (!/^media_player\.[a-z0-9_]+$/.test(entityId)) throw new Error('Invalid artwork entity');
     return this.request(`/api/media_player_proxy/${encodeURIComponent(entityId)}`, { method: 'GET', signal: AbortSignal.timeout(5_000) });

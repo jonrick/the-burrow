@@ -47,7 +47,7 @@ import {
   type TimersState,
   type WallTimer,
 } from './model.ts';
-import { sendTimerCancel } from '../timer-start/calls.ts';
+import { sendTimerAnnounce, sendTimerCancel, sendTimerStop } from '../timer-start/calls.ts';
 import { TIMER_NAME_CHOICES } from '../timer-start/presets.ts';
 import '../wall-timers.css';
 import { timersFront, type TimersFront } from './front.ts';
@@ -97,6 +97,23 @@ export function TimersProvider({ bridge, children }: { bridge: FeedBridge; child
   const ref = useRef<WallTimers | null>(null);
   // The newest state, written as it changes, so the fresh-reload watch reads it between renders.
   const stateRef = useRef(state);
+  const announcedAtRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const ringing = state.ringing;
+    if (
+      !ringing
+      || ringing.timers.length === 0
+      || !ringing.timers.every((t) => t.id.startsWith('local_'))
+    ) {
+      announcedAtRef.current = null;
+      return;
+    }
+    if (announcedAtRef.current === ringing.startedAt) return;
+    announcedAtRef.current = ringing.startedAt;
+    const { name } = cancelAskFor(ringing.timers[0]!);
+    void sendTimerAnnounce(name);
+  }, [state.ringing]);
 
   useEffect(() => {
     const timers = createWallTimers({
@@ -107,7 +124,20 @@ export function TimersProvider({ bridge, children }: { bridge: FeedBridge; child
         stateRef.current = next;
         setState(next);
       },
-      send: (command) => bridge.send(command),
+      send: (command) => {
+        if (bridge.send(command)) return true;
+        const ringing = stateRef.current.ringing;
+        if (
+          command === 'stop_timer_ringing'
+          && ringing
+          && ringing.timers.length > 0
+          && ringing.timers.every((t) => t.id.startsWith('local_'))
+        ) {
+          void sendTimerStop();
+          return true;
+        }
+        return false;
+      },
     });
     ref.current = timers;
     const off = bridge.listen(timers.frame);
